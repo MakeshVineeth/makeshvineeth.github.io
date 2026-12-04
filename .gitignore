@@ -37,6 +37,7 @@ local.properties
 .pub/
 /build/
 coverage/
+.widget_preview/
 
 # Symbolication & obfuscation related
 *.symbols

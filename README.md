@@ -1,6 +1,6 @@
 # MakeshTech Home Page
 
-Official Flutter Web portfolio and project hub for **MakeshTech** ([makeshvineeth.github.io](https://makeshvineeth.github.io/)).
+Official Flutter Web engineering portfolio and project hub for **MakeshTech** ([makeshvineeth.github.io](https://makeshvineeth.github.io/)).
 
 ## Featured Projects
 
@@ -14,36 +14,46 @@ Official Flutter Web portfolio and project hub for **MakeshTech** ([makeshvineet
 
 ---
 
-## Architecture & Engineering
+## Architecture & Design
 
-Built with **Feature-First Clean Architecture**, pure-Flutter Dart 3 animations (zero legacy UI animation packages), strict Dart static analysis, OWASP Web security hardening (Content Security Policy, `strict-origin-when-cross-origin` referrer policy, and strict `https`/`mailto` URI validation), and automated architecture/unit/widget/responsive overflow tests.
+Built with **Layered MVVM Architecture** (`core`, `domain`, `data`, `ui`), **Material 3** Light & Dark theming, **Google Fonts** (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`), pure-Flutter reduced-motion-aware animations, `dart2wasm` + `dart2js` Web compilation, and OWASP Web security hardening.
 
-### C4 Architecture Diagrams
+### C4 Architecture Model
+
+Structurizr DSL definitions live in [docs/architecture/c4/](docs/architecture/c4/workspace.dsl).
 
 #### System Context
-![System Context Diagram](.docs/architecture/context.svg)
+![C4 System Context Diagram](docs/architecture/images/c4-context.png)
 
 #### Container Diagram
-![Container Diagram](.docs/architecture/container.svg)
+![C4 Container Diagram](docs/architecture/images/c4-container.png)
 
 #### Component Diagram
-![Component Diagram](.docs/architecture/component.svg)
+![C4 Component Diagram](docs/architecture/images/c4-component.png)
 
 #### Deployment Diagram
-![Deployment Diagram](.docs/architecture/deployment.svg)
+![C4 Deployment Diagram](docs/architecture/images/c4-deployment.png)
 
-### Architecture Decision Records (ADRs)
+### Documentation (MkDocs)
 
-- [0001 — Feature-First Clean Architecture](.docs/adr/0001-feature-first-clean-architecture.md)
-- [0002 — Pure-Flutter Animations & Zero Legacy Dependencies](.docs/adr/0002-pure-flutter-animations-zero-legacy-deps.md)
-- [0003 — Modern Flutter Web Bootstrap, Wasm Readiness & CI/CD](.docs/adr/0003-modern-flutter-web-bootstrap-and-wasm.md)
-- [0004 — Web Security Hardening & Content Security Policy](.docs/adr/0004-web-security-hardening-and-csp.md)
+- [Documentation Home](docs/index.md) (`mkdocs.yml`)
+- [C4 Overview & Structurizr DSLs](docs/architecture/index.md)
+- [Architecture Decision Records (ADRs)](docs/adr/index.md)
+- [Design System & Typography](docs/design-system.md)
+- [Web Security & Hardening](docs/security.md)
+- [Development, Testing & Skills](docs/development.md)
+
+### Workspace Agent Skills
+
+- [Conventional Commits Skill](.agents/skills/conventional-commits/SKILL.md)
+- [PII & Secrets Scan Skill](.agents/skills/pii-scan/SKILL.md)
 
 ## Development & Verification
 
 ```bash
 flutter pub get
-flutter analyze
-flutter test
-flutter build web --release
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze --fatal-infos
+flutter test --coverage
+flutter build web --release --wasm
 ```

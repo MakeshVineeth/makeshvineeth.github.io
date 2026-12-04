@@ -1,0 +1,129 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../../domain/models/social_link.dart';
+import '../../../../core/theme/portfolio_palette.dart';
+import '../../../../core/widgets/max_width_section.dart';
+import '../../view_models/portfolio_view_model.dart';
+
+/// Editorial dark-slate footer containing curated links and copyright notice.
+class PortfolioFooterSection extends StatelessWidget {
+  /// Creates a [PortfolioFooterSection].
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final PortfolioColors colors = PortfolioColors.of(context);
+    final String brandName = context.select(
+      (PortfolioViewModel vm) => vm.snapshot.brandName,
+    );
+    final List<SocialLink> links = context.select(
+      (PortfolioViewModel vm) => vm.snapshot.socialLinks,
+    );
+
+    final List<SocialLink> navigableLinks = links
+        .where((SocialLink link) => link.isNavigable)
+        .toList(growable: false);
+    final List<SocialLink> notices = links
+        .where((SocialLink link) => !link.isNavigable)
+        .toList(growable: false);
+
+    return ColoredBox(
+      color: colors.footerBg,
+      child: MaxWidthSection(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 36),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Semantics(
+                header: true,
+                child: Text(
+                  brandName,
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(color: colors.footerText),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Engineering clean mobile and web software with Flutter & Dart.',
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colors.footerMuted),
+              ),
+              const SizedBox(height: 20),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: navigableLinks
+                    .map(
+                      (SocialLink link) =>
+                          _FooterActionButton(link: link, colors: colors),
+                    )
+                    .toList(growable: false),
+              ),
+              const SizedBox(height: 20),
+              Divider(
+                height: 1,
+                color: colors.footerMuted.withValues(alpha: 0.25),
+              ),
+              const SizedBox(height: 16),
+              for (final SocialLink notice in notices)
+                Text(
+                  notice.label,
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colors.footerMuted, fontSize: 13),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FooterActionButton extends StatelessWidget {
+  final SocialLink link;
+  final PortfolioColors colors;
+
+  const new({required this.link, required this.colors});
+
+  IconData _iconForKind(SocialLinkKind kind) {
+    return switch (kind) {
+      SocialLinkKind.email => Icons.mail_outline_rounded,
+      SocialLinkKind.privacy => Icons.shield_outlined,
+      SocialLinkKind.playStore => Icons.shop_outlined,
+      SocialLinkKind.linkedIn => Icons.work_outline_rounded,
+      SocialLinkKind.copyright => Icons.copyright_rounded,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final String hint = link.kind == SocialLinkKind.email
+        ? 'Opens email client'
+        : 'Opens external link';
+
+    return Semantics(
+      hint: hint,
+      child: TextButton.icon(
+        onPressed: () => unawaited(
+          context.read<PortfolioViewModel>().openExternalLink(link.url),
+        ),
+        style: TextButton.styleFrom(
+          foregroundColor: colors.footerText,
+          minimumSize: const Size(48, 48),
+          tapTargetSize: MaterialTapTargetSize.padded,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+            side: BorderSide(color: colors.footerMuted.withValues(alpha: 0.28)),
+          ),
+        ),
+        icon: ExcludeSemantics(child: Icon(_iconForKind(link.kind), size: 16)),
+        label: Text(link.label),
+      ),
+    );
+  }
+}

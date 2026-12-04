@@ -6,12 +6,16 @@ analyzer:
     strict-inference: true
     strict-raw-types: true
   errors:
+    avoid_print: error
+    comment_references: error
     unawaited_futures: error
     use_build_context_synchronously: error
-    avoid_print: error
   exclude:
     - build/**
     - web/**
+
+formatter:
+  page_width: 80
 
 linter:
   rules:
@@ -27,6 +31,7 @@ linter:
     prefer_final_fields: true
     prefer_final_locals: true
     prefer_single_quotes: true
+    public_member_api_docs: true
     sort_child_properties_last: true
     unawaited_futures: true
     use_build_context_synchronously: true

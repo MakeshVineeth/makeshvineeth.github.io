@@ -1,39 +1,59 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import 'core/constants/app_constants.dart';
-import 'core/theme/app_theme.dart';
-import 'features/portfolio/data/repositories/static_portfolio_repository.dart';
-import 'features/portfolio/data/services/url_launcher_service.dart';
-import 'features/portfolio/domain/repositories/portfolio_repository.dart';
-import 'features/portfolio/domain/services/external_link_launcher.dart';
-import 'features/portfolio/presentation/controllers/portfolio_controller.dart';
-import 'features/portfolio/presentation/screens/home_screen.dart';
+import 'data/repositories/curated_portfolio_repository.dart';
+import 'data/services/url_launcher_gateway.dart';
+import 'domain/repositories/portfolio_catalog_repository.dart';
+import 'domain/services/external_link_gateway.dart';
+import 'ui/core/theme/portfolio_theme.dart';
+import 'ui/features/portfolio/view_models/portfolio_view_model.dart';
+import 'ui/features/portfolio/views/portfolio_home_view.dart';
 
-/// Root widget configuring dependency injection, theme, and portfolio home.
+/// Root portfolio application configuring MVVM dependencies and Material 3 themes.
 class PortfolioApp extends StatelessWidget {
-  const PortfolioApp({
-    this.repository = const StaticPortfolioRepository(),
-    this.linkLauncher = const UrlLauncherService(),
+  /// Catalog repository providing curated projects and social links.
+  final PortfolioCatalogRepository repository;
+
+  /// External link gateway handling validated outbound URI launches.
+  final ExternalLinkGateway linkGateway;
+
+  /// Initial theme preference applied on application startup.
+  final ThemeMode initialThemeMode;
+
+  /// Creates a [PortfolioApp].
+  const new({
+    this.repository = const CuratedPortfolioRepository(),
+    this.linkGateway = const UrlLauncherGateway(),
+    this.initialThemeMode = ThemeMode.light,
     super.key,
   });
 
-  final PortfolioRepository repository;
-  final ExternalLinkLauncher linkLauncher;
-
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<PortfolioController>(
-      create: (_) => PortfolioController(
+    return ChangeNotifierProvider<PortfolioViewModel>(
+      create: (_) => PortfolioViewModel(
         repository: repository,
-        linkLauncher: linkLauncher,
+        linkGateway: linkGateway,
+        initialThemeMode: initialThemeMode,
       ),
-      child: MaterialApp(
-        title: AppConstants.appTitle,
-        themeMode: ThemeMode.light,
-        theme: AppTheme.light(),
-        debugShowCheckedModeBanner: false,
-        home: const HomeScreen(),
+      child: Builder(
+        builder: (BuildContext context) {
+          final String appTitle = context.select(
+            (PortfolioViewModel vm) => vm.snapshot.appTitle,
+          );
+          final ThemeMode themeMode = context.select(
+            (PortfolioViewModel vm) => vm.themeMode,
+          );
+
+          return MaterialApp(
+            title: appTitle,
+            themeMode: themeMode,
+            theme: PortfolioTheme.buildLightTheme(),
+            darkTheme: PortfolioTheme.buildDarkTheme(),
+            debugShowCheckedModeBanner: false,
+            home: const PortfolioHomeView(),
+          );
+        },
       ),
     );
   }

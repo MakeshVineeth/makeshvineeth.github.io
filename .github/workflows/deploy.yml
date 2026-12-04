@@ -26,8 +26,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Verify code formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
       - name: Run static analysis
-        run: flutter analyze
+        run: flutter analyze --fatal-infos
 
       - name: Run test suite
         run: flutter test

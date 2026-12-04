@@ -1,0 +1,50 @@
+site_name: MakeshTech Hub Documentation
+site_description: Architecture, C4 diagrams, ADRs, design system, and security documentation for MakeshTech Hub.
+site_url: https://makeshvineeth.github.io/
+repo_url: https://github.com/MakeshVineeth/makeshvineeth.github.io
+repo_name: MakeshVineeth/makeshvineeth.github.io
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: light blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: light blue
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Architecture:
+      - Overview & C4 Diagrams: architecture/index.md
+  - Architecture Decisions:
+      - Overview: adr/index.md
+      - 0001 Clean MVVM Architecture: adr/0001-feature-first-clean-architecture.md
+      - 0002 Pure-Flutter Animations & Modern Deps: adr/0002-pure-flutter-animations-zero-legacy-deps.md
+      - 0003 Modern Web Bootstrap & Wasm: adr/0003-modern-flutter-web-bootstrap-and-wasm.md
+      - 0004 Web Security & CSP: adr/0004-web-security-hardening-and-csp.md
+      - 0005 Editorial UI Redesign & Typography: adr/0005-editorial-ui-redesign-mvvm-and-typography.md
+  - Design System: design-system.md
+  - Security: security.md
+  - Development & Skills: development.md
