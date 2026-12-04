@@ -1,19 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+    <base href="$FLUTTER_BASE_HREF" />
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://www.gstatic.com https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-  -->
-    <base href="/" />
+    <title>MakeshTech Hub</title>
+    <meta
+      name="description"
+      content="MakeshTech Hub — Software Engineering Portfolio & Projects by Makesh Vineeth."
+    />
+    <meta name="theme-color" content="#2196F3" />
+    <link rel="canonical" href="https://makeshvineeth.github.io/" />
+
+    <!-- Open Graph / Social metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MakeshTech Hub" />
+    <meta
+      property="og:description"
+      content="MakeshTech Hub — Software Engineering Portfolio & Projects by Makesh Vineeth."
+    />
+    <meta property="og:url" content="https://makeshvineeth.github.io/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MakeshTech Hub" />
+    <meta
+      name="twitter:description"
+      content="MakeshTech Hub — Software Engineering Portfolio & Projects by Makesh Vineeth."
+    />
+
+    <!-- Favicon & PWA icons -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="MakeshTech Hub" />
+    <link rel="apple-touch-icon" href="icons/Icon-192.png" />
+    <link rel="manifest" href="manifest.json" />
 
     <style type="text/css">
+      body {
+        margin: 0;
+        background-color: #ffffff;
+      }
+
       .loading {
         display: flex;
         justify-content: center;
@@ -22,128 +58,43 @@
         position: absolute;
         top: 50%;
         left: 50%;
-        -ms-transform: translate(-50%, -50%);
         transform: translate(-50%, -50%);
       }
 
       .loader {
         border: 6px solid #000000;
         border-radius: 50%;
-        border-left: 6px solid white;
+        border-left: 6px solid #ffffff;
         width: 40px;
         height: 40px;
-        -webkit-animation: spin 1s linear infinite;
         animation: spin 1s linear infinite;
-      }
-
-      @-webkit-keyframes spin {
-        0% {
-          -webkit-transform: rotate(0deg);
-        }
-
-        100% {
-          -webkit-transform: rotate(360deg);
-        }
       }
 
       @keyframes spin {
         0% {
           transform: rotate(0deg);
         }
-
         100% {
           transform: rotate(360deg);
         }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        .loader {
+          animation: none;
+        }
+      }
     </style>
-
-    <meta charset="UTF-8" />
-    <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
-    <meta name="description" content="A new Flutter project." />
-
-    <!-- iOS meta tags & icons -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta
-      name="apple-mobile-web-app-title"
-      content="makeshvineeth_github_website"
-    />
-    <link rel="apple-touch-icon" href="icons/Icon-192.png" />
-
-    <title>MakeshTech Hub</title>
-    <link rel="manifest" href="manifest.json" />
   </head>
   <body>
-    <div class="loading">
+    <div class="loading" role="status" aria-label="Loading MakeshTech Hub">
       <div class="loader"></div>
     </div>
-
-    <!-- This script installs service_worker.js to provide PWA functionality to
-       application. For more information, see:
-       https://developers.google.com/web/fundamentals/primers/service-workers -->
-    <script>
-      var serviceWorkerVersion = null;
-      var scriptLoaded = false;
-      function loadMainDartJs() {
-        if (scriptLoaded) {
-          return;
-        }
-        scriptLoaded = true;
-        var scriptTag = document.createElement("script");
-        scriptTag.src = "main.dart.js";
-        scriptTag.type = "application/javascript";
-        document.body.append(scriptTag);
-      }
-
-      if ("serviceWorker" in navigator) {
-        // Service workers are supported. Use them.
-        window.addEventListener("load", function () {
-          // Wait for registration to finish before dropping the <script> tag.
-          // Otherwise, the browser will load the script multiple times,
-          // potentially different versions.
-          var serviceWorkerUrl =
-            "flutter_service_worker.js?v=" + serviceWorkerVersion;
-          navigator.serviceWorker.register(serviceWorkerUrl).then((reg) => {
-            function waitForActivation(serviceWorker) {
-              serviceWorker.addEventListener("statechange", () => {
-                if (serviceWorker.state == "activated") {
-                  console.log("Installed new service worker.");
-                  loadMainDartJs();
-                }
-              });
-            }
-            if (!reg.active && (reg.installing || reg.waiting)) {
-              // No active web worker and we have installed or are installing
-              // one for the first time. Simply wait for it to activate.
-              waitForActivation(reg.installing ?? reg.waiting);
-            } else if (!reg.active.scriptURL.endsWith(serviceWorkerVersion)) {
-              // When the app updates the serviceWorkerVersion changes, so we
-              // need to ask the service worker to update.
-              console.log("New service worker available.");
-              reg.update();
-              waitForActivation(reg.installing);
-            } else {
-              // Existing service worker is still good.
-              console.log("Loading app from service worker.");
-              loadMainDartJs();
-            }
-          });
-
-          // If service worker doesn't succeed in a reasonable amount of time,
-          // fallback to plaint <script> tag.
-          setTimeout(() => {
-            if (!scriptLoaded) {
-              console.warn(
-                "Failed to load app from service worker. Falling back to plain <script> tag."
-              );
-              loadMainDartJs();
-            }
-          }, 4000);
-        });
-      } else {
-        // Service workers not supported. Just drop the <script> tag.
-        loadMainDartJs();
-      }
-    </script>
+    <noscript>
+      <p style="font-family: sans-serif; text-align: center; padding: 2rem;">
+        MakeshTech Hub requires JavaScript enabled to run.
+      </p>
+    </noscript>
+    <script src="flutter_bootstrap.js" async></script>
   </body>
 </html>

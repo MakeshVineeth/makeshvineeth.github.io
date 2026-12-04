@@ -8,17 +8,23 @@
 .buildlog/
 .history
 .svn/
+device_*.png
+
+# Secrets & signing material
+*.jks
+*.keystore
+*.p12
+*.key
+key.properties
+local.properties
+.env
+.env.*
 
 # IntelliJ related
 *.iml
 *.ipr
 *.iws
 .idea/
-
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
 
 # Flutter/Dart/Pub related
 **/doc/api/
@@ -30,16 +36,10 @@
 .pub-cache/
 .pub/
 /build/
+coverage/
 
-# Web related
-
-# Symbolication related
+# Symbolication & obfuscation related
+*.symbols
 app.*.symbols
-
-# Obfuscation related
 app.*.map.json
-
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+*.js.map

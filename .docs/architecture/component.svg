@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-label="C4 Component Diagram for MakeshTech Hub">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#455A64"/>
+    </marker>
+    <style>
+      .title { font: 700 18px system-ui, -apple-system, Segoe UI, sans-serif; fill: #0F172A; }
+      .sub { font: 400 12px system-ui, -apple-system, Segoe UI, sans-serif; fill: #475569; }
+      .layer { font: 700 12px system-ui, -apple-system, Segoe UI, sans-serif; fill: #1E3A8A; }
+      .box-title { font: 700 13px system-ui, -apple-system, Segoe UI, sans-serif; fill: #FFFFFF; }
+      .box-meta { font: 400 11px system-ui, -apple-system, Segoe UI, sans-serif; fill: #E2E8F0; }
+      .edge-label { font: 600 10px system-ui, -apple-system, Segoe UI, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+  <rect width="920" height="500" rx="12" fill="#F8FAFC"/>
+  <text x="28" y="36" class="title">C4 Level 3 — Component Diagram: Feature-First Clean Architecture</text>
+  <text x="28" y="56" class="sub">Strict dependency rule: Presentation and Data depend on Domain contracts; Domain and Core Security have zero UI/plugin imports.</text>
+
+  <!-- Presentation Layer -->
+  <rect x="28" y="80" width="864" height="120" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="44" y="102" class="layer">Presentation Layer (lib/src/features/portfolio/presentation + core/widgets)</text>
+
+  <rect x="44" y="114" width="230" height="70" rx="8" fill="#1D4ED8"/>
+  <text x="159" y="142" text-anchor="middle" class="box-title">HomeScreen &amp; Sections</text>
+  <text x="159" y="160" text-anchor="middle" class="box-meta">Header, ProjectsSection, Footer</text>
+
+  <rect x="320" y="114" width="230" height="70" rx="8" fill="#1D4ED8"/>
+  <text x="435" y="142" text-anchor="middle" class="box-title">Core Animation Widgets</text>
+  <text x="435" y="160" text-anchor="middle" class="box-meta">FadeInBox, StaggeredSlideFade, TyperText</text>
+
+  <rect x="596" y="114" width="276" height="70" rx="8" fill="#1E40AF"/>
+  <text x="734" y="142" text-anchor="middle" class="box-title">PortfolioController (Provider)</text>
+  <text x="734" y="160" text-anchor="middle" class="box-meta">ChangeNotifier + openUrl() orchestration</text>
+
+  <!-- Domain & Core Security -->
+  <rect x="28" y="222" width="864" height="120" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="44" y="244" class="layer" style="fill:#065F46;">Domain &amp; Core Security (Pure Dart — 0 Flutter UI / Plugin Imports)</text>
+
+  <rect x="44" y="256" width="240" height="70" rx="8" fill="#047857"/>
+  <text x="164" y="284" text-anchor="middle" class="box-title">Domain Entities</text>
+  <text x="164" y="302" text-anchor="middle" class="box-meta">PortfolioContent, Project, FooterLink</text>
+
+  <rect x="320" y="256" width="260" height="70" rx="8" fill="#047857"/>
+  <text x="450" y="284" text-anchor="middle" class="box-title">Domain Interfaces</text>
+  <text x="450" y="302" text-anchor="middle" class="box-meta">PortfolioRepository, ExternalLinkLauncher</text>
+
+  <rect x="616" y="256" width="256" height="70" rx="8" fill="#0F766E"/>
+  <text x="744" y="284" text-anchor="middle" class="box-title">UrlValidator</text>
+  <text x="744" y="302" text-anchor="middle" class="box-meta">https &amp; mailto allowlist + length guard</text>
+
+  <!-- Data Layer -->
+  <rect x="28" y="364" width="864" height="112" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="44" y="386" class="layer" style="fill:#334155;">Data &amp; Platform Layer (lib/src/features/portfolio/data + core/utils)</text>
+
+  <rect x="120" y="398" width="290" height="64" rx="8" fill="#475569"/>
+  <text x="265" y="424" text-anchor="middle" class="box-title">StaticPortfolioRepository</text>
+  <text x="265" y="442" text-anchor="middle" class="box-meta">Curated MakeshTech Hub project &amp; footer data</text>
+
+  <rect x="490" y="398" width="320" height="64" rx="8" fill="#475569"/>
+  <text x="650" y="424" text-anchor="middle" class="box-title">UrlLauncherService + AppLogger</text>
+  <text x="650" y="442" text-anchor="middle" class="box-meta">package:url_launcher (_blank) + kDebugMode logs</text>
+
+  <!-- Dependency Arrows -->
+  <line x1="274" y1="149" x2="316" y2="149" stroke="#455A64" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="596" y1="149" x2="278" y2="149" stroke="#455A64" stroke-width="0" />
+  <line x1="274" y1="134" x2="592" y2="134" stroke="#455A64" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="435" y="128" text-anchor="middle" class="edge-label">select / openUrl</text>
+
+  <line x1="700" y1="184" x2="500" y2="252" stroke="#455A64" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="744" y1="184" x2="744" y2="252" stroke="#455A64" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="265" y1="398" x2="390" y2="330" stroke="#455A64" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="305" y="358" text-anchor="middle" class="edge-label">implements</text>
+  <line x1="650" y1="398" x2="510" y2="330" stroke="#455A64" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="605" y="358" text-anchor="middle" class="edge-label">implements</text>
+</svg>
