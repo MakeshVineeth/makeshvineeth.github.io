@@ -4,13 +4,16 @@ Official Flutter Web engineering portfolio and project hub for **MakeshTech** ([
 
 ## Featured Projects
 
-- **PORTFOLIO** — Interactive Flutter portfolio supporting Light, Dark, and System Default themes.
-- **CoWIN Track Availability** — Open-source vaccine availability tracker using CoWIN Public APIs.
-- **FLUTTER CLOCK** — Online World Clock app displaying real-time data and flags via WorldTimeAPI.
-- **LINE BALANCING USING RPW** — Ranked Positional Weight Method (RPW) calculator for assembly line balancing.
-- **SCCL Logging** — Field-to-cloud geophysical GP logging tool for Exploration Geophysicists.
-- **Solid Color Fills** — Open-source solid color device wallpaper utility.
-- **Calculator Lite** — Lightweight open-source calculator with History and Currency tabs.
+### Google Play Store Releases
+- **ContourGen: Survey Contour Map** — Survey contour map generator building TIN/Delaunay surfaces from Excel data with DXF, AutoLISP, and Civil 3D export.
+- **Calculate RPW: Line Balancing** — Offline assembly line balancing calculator using the Helgeson-Birnie Ranked Positional Weight (RPW) method.
+- **Calculator Lite** — Fast, privacy-focused open-source calculator with History and live Currency Conversion tabs.
+- **Solid Color Fills** — Minimal open-source wallpaper utility for crafting custom solid color Home and Lock screens.
+- **Flutter Clock** — Online World Clock displaying real-time global time zones and country flags via WorldTimeAPI.
+- **SCCL Logging** — Field-to-cloud geophysical GP logging tool built for Exploration Geophysicists.
+
+### Desktop / Windows
+- **FluentPad** — Lightweight modern Notepad application built with C# and Universal Windows Platform (UWP).
 
 ---
 

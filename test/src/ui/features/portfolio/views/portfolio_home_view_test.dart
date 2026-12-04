@@ -22,7 +22,7 @@ void main() {
 
   group('PortfolioHomeView widget & interaction tests', () {
     testWidgets(
-      'renders hero, projects, category filters, theme toggle, and footer links',
+      'renders hero, 7 flagship projects, category filters, secondary links, and a11y guidelines',
       (WidgetTester tester) async {
         tester.view.physicalSize = const Size(1280, 900);
         tester.view.devicePixelRatio = 1.0;
@@ -41,22 +41,50 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('MakeshTech Hub'), findsOneWidget);
+        expect(find.text('6 Apps'), findsOneWidget);
+        expect(find.text('6 Open Source'), findsOneWidget);
         expect(find.text('OUR PROJECTS'), findsOneWidget);
-        expect(find.text('PORTFOLIO'), findsOneWidget);
-        expect(find.text('CoWIN Track Availability'), findsOneWidget);
-        expect(find.text('Calculator Lite'), findsOneWidget);
+        expect(find.text('ContourGen: Survey Contour Map'), findsOneWidget);
+        expect(find.text('Calculate RPW: Line Balancing'), findsOneWidget);
 
-        // Filter by Web Apps
-        await tester.tap(find.byKey(const ValueKey<String>('filter-webApps')));
+        // Negative assertions: removed unmaintained side projects must not appear
+        expect(find.text('CoWIN Track Availability'), findsNothing);
+        expect(find.text('WikiPreview Fluent Plugin'), findsNothing);
+        expect(find.text('DuckDuckGo Fluent Plugin'), findsNothing);
+        expect(find.text('UsbEject Fluent Plugin'), findsNothing);
+        expect(find.text('Grade Calculator'), findsNothing);
+
+        // Filter by Utilities (Calculator Lite, Solid Color Fills, Flutter Clock, FluentPad)
+        await tester.tap(
+          find.byKey(const ValueKey<String>('filter-utilities')),
+        );
         await tester.pumpAndSettle();
-        expect(find.text('PORTFOLIO'), findsOneWidget);
-        expect(find.text('LINE BALANCING USING RPW'), findsOneWidget);
-        expect(find.text('Calculator Lite'), findsNothing);
+        final Finder scrollable = find.byType(Scrollable).first;
+        await tester.scrollUntilVisible(
+          find.text('FluentPad'),
+          250,
+          scrollable: scrollable,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Calculator Lite'), findsOneWidget);
+        expect(find.text('Solid Color Fills'), findsOneWidget);
+        expect(find.text('Flutter Clock'), findsOneWidget);
+        expect(find.text('FluentPad'), findsOneWidget);
+        expect(find.text('ContourGen: Survey Contour Map'), findsNothing);
 
         // Reset filter to All
-        await tester.tap(find.byKey(const ValueKey<String>('filter-all')));
+        final Finder allFilter = find.byKey(
+          const ValueKey<String>('filter-all'),
+        );
+        await tester.scrollUntilVisible(
+          allFilter,
+          -250,
+          scrollable: scrollable,
+        );
         await tester.pumpAndSettle();
-        expect(find.text('Calculator Lite'), findsOneWidget);
+        await tester.tap(allFilter);
+        await tester.pumpAndSettle();
+        expect(find.text('ContourGen: Survey Contour Map'), findsOneWidget);
 
         // Toggle dark theme
         expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
@@ -64,24 +92,34 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
 
-        // Tap project card to launch URI
-        final Finder portfolioCard = find.byKey(
-          const ValueKey<String>('project-card-portfolio'),
+        // Tap primary Play Store card link
+        final Finder contourCard = find.byKey(
+          const ValueKey<String>('project-card-contourgen'),
         );
-        await tester.ensureVisible(portfolioCard);
+        await tester.ensureVisible(contourCard);
         await tester.pumpAndSettle();
-        await tester.tap(portfolioCard);
+        await tester.tap(contourCard);
         await tester.pump();
         expect(
           spyGateway.launched.last.toString(),
-          'https://makeshvineeth.github.io/portfolio/',
+          'https://play.google.com/store/apps/details?id=com.makeshtech.survey_contour_generator',
         );
 
-        // Scroll to footer and tap Contact Us (non-clickable copyright stays passive)
+        // Tap secondary GitHub link on the same card
+        await tester.tap(
+          find.byKey(const ValueKey<String>('secondary-link-contourgen')),
+        );
+        await tester.pump();
+        expect(
+          spyGateway.launched.last.toString(),
+          'https://github.com/MakeshVineeth/survey-contour-generator',
+        );
+
+        // Scroll to footer and tap Contact Us (copyright notice stays passive)
         await tester.scrollUntilVisible(
           find.text('Contact Us'),
-          300,
-          scrollable: find.byType(Scrollable).first,
+          400,
+          scrollable: scrollable,
         );
         await tester.pumpAndSettle();
         await tester.tap(find.text('Contact Us'));
@@ -94,7 +132,7 @@ void main() {
         await tester.scrollUntilVisible(
           find.text('© 2025 MakeshTech Inc.'),
           200,
-          scrollable: find.byType(Scrollable).first,
+          scrollable: scrollable,
         );
         await tester.pumpAndSettle();
         final int launchedBeforeCopyright = spyGateway.launched.length;
@@ -102,7 +140,7 @@ void main() {
         await tester.pump();
         expect(spyGateway.launched.length, launchedBeforeCopyright);
 
-        // WCAG accessibility guidelines (tap targets, labels, text contrast)
+        // WCAG accessibility guidelines
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -7,46 +8,35 @@ import '../../../../../domain/models/project_category.dart';
 import '../../../../../domain/models/project_entry.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
-import '../../../../core/widgets/entrance_fade_slide.dart';
 import '../../../../core/widgets/max_width_section.dart';
 import '../../view_models/portfolio_view_model.dart';
 import 'portfolio_project_card.dart';
 
-/// Filterable, responsive showcase grid displaying curated engineering works.
-class ProjectsShowcaseSection extends StatelessWidget {
-  /// Creates a [ProjectsShowcaseSection].
+/// Header and category filter chips positioned above [ProjectsShowcaseSliver].
+class ProjectsShowcaseHeader extends StatelessWidget {
+  /// Creates a [ProjectsShowcaseHeader].
   const new({super.key});
 
   @override
   Widget build(BuildContext context) {
     final PortfolioColors colors = PortfolioColors.of(context);
+    final PortfolioTextStyles monoStyles = PortfolioTextStyles.of(context);
     final ProjectCategory selectedCategory = context.select(
       (PortfolioViewModel vm) => vm.selectedCategory,
-    );
-    final List<ProjectEntry> visibleProjects = context.select(
-      (PortfolioViewModel vm) => vm.visibleProjects,
     );
 
     return MaxWidthSection(
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 56),
+        padding: const EdgeInsets.only(bottom: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(
-              'OUR PROJECTS',
-              style: PortfolioTypography.mono(
-                color: colors.accent,
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-              ),
-            ),
+            Text('OUR PROJECTS', style: monoStyles.monoKicker),
             const SizedBox(height: 8),
             Semantics(
               header: true,
               child: Text(
-                'Selected Applications & Open Source',
+                'Production Google Play & Open-Source Releases',
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
@@ -55,23 +45,102 @@ class ProjectsShowcaseSection extends StatelessWidget {
               selectedCategory: selectedCategory,
               colors: colors,
             ),
-            const SizedBox(height: 24),
-            LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints constraints) {
-                final int columns = switch (constraints.maxWidth) {
-                  >= 1040 => 3,
-                  >= 640 => 2,
-                  _ => 1,
-                };
-                return _ResponsiveProjectsGrid(
-                  projects: visibleProjects,
-                  columns: columns,
-                );
-              },
-            ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Lazy sliver grid/list displaying visible [ProjectEntry] cards.
+class ProjectsShowcaseSliver extends StatelessWidget {
+  /// Creates a [ProjectsShowcaseSliver].
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final List<ProjectEntry> projects = context.select(
+      (PortfolioViewModel vm) => vm.visibleProjects,
+    );
+    final double textScale = MediaQuery.textScalerOf(context)
+        .scale(1.0)
+        .clamp(1.0, 1.8);
+
+    return SliverLayoutBuilder(
+      builder: (BuildContext context, SliverConstraints constraints) {
+        final double width = constraints.crossAxisExtent;
+        final double basePadding = switch (width) {
+          < 600 => 20.0,
+          < 1024 => 32.0,
+          _ => 48.0,
+        };
+        const double maxContentWidth = MaxWidthSection.defaultMaxWidth;
+        final double sidePadding = width > maxContentWidth
+            ? ((width - maxContentWidth) / 2) + basePadding
+            : basePadding;
+        final double contentWidth = width - (sidePadding * 2);
+
+        final int columns = switch (contentWidth) {
+          >= 960 => 3,
+          >= 580 => 2,
+          _ => 1,
+        };
+
+        if (columns == 1) {
+          return SliverPadding(
+            padding: EdgeInsets.fromLTRB(sidePadding, 0, sidePadding, 56),
+            sliver: SliverList.builder(
+              itemCount: projects.length,
+              addAutomaticKeepAlives: false,
+              itemBuilder: (BuildContext context, int index) {
+                final ProjectEntry project = projects[index];
+                return Padding(
+                  padding: EdgeInsets.only(
+                    bottom: index == projects.length - 1 ? 0 : 16,
+                  ),
+                  child: _buildCard(context, project, boundedHeight: false),
+                );
+              },
+            ),
+          );
+        }
+
+        final double cellExtent = (324.0 * textScale).clamp(324.0, 560.0);
+
+        return SliverPadding(
+          padding: EdgeInsets.fromLTRB(sidePadding, 0, sidePadding, 56),
+          sliver: SliverGrid.builder(
+            itemCount: projects.length,
+            addAutomaticKeepAlives: false,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              mainAxisSpacing: 18,
+              crossAxisSpacing: 18,
+              mainAxisExtent: cellExtent,
+            ),
+            itemBuilder: (BuildContext context, int index) {
+              return _buildCard(context, projects[index], boundedHeight: true);
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildCard(
+    BuildContext context,
+    ProjectEntry project, {
+    required bool boundedHeight,
+  }) {
+    final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
+    return PortfolioProjectCard(
+      key: ValueKey<String>('project-card-${project.id}'),
+      project: project,
+      boundedHeight: boundedHeight,
+      onTap: () => unawaited(viewModel.openExternalLink(project.url)),
+      onSecondaryTap: project.hasSecondaryLink
+          ? () => unawaited(viewModel.openExternalLink(project.secondaryUrl!))
+          : null,
     );
   }
 }
@@ -96,7 +165,6 @@ class _CategoryFilterBar extends StatelessWidget {
             return FilterChip(
               key: ValueKey<String>('filter-${category.name}'),
               selected: isSelected,
-              showCheckmark: true,
               checkmarkColor: colors.badgeText,
               materialTapTargetSize: MaterialTapTargetSize.padded,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -120,73 +188,6 @@ class _CategoryFilterBar extends StatelessWidget {
             );
           })
           .toList(growable: false),
-    );
-  }
-}
-
-class _ResponsiveProjectsGrid extends StatelessWidget {
-  final List<ProjectEntry> projects;
-  final int columns;
-
-  const new({required this.projects, required this.columns});
-
-  @override
-  Widget build(BuildContext context) {
-    if (columns <= 1) {
-      return Column(
-        children: List<Widget>.generate(projects.length, (int index) {
-          final ProjectEntry project = projects[index];
-          return Padding(
-            padding: EdgeInsets.only(
-              bottom: index == projects.length - 1 ? 0 : 16,
-            ),
-            child: _buildCardItem(context, project, index),
-          );
-        }),
-      );
-    }
-
-    final int rowCount = (projects.length / columns).ceil();
-    return Column(
-      children: List<Widget>.generate(rowCount, (int rowIndex) {
-        final int start = rowIndex * columns;
-        return Padding(
-          padding: EdgeInsets.only(bottom: rowIndex == rowCount - 1 ? 0 : 18),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: List<Widget>.generate(columns, (int colIndex) {
-                final int itemIndex = start + colIndex;
-                final Widget child = itemIndex < projects.length
-                    ? _buildCardItem(context, projects[itemIndex], itemIndex)
-                    : const SizedBox.shrink();
-                return Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      right: colIndex == columns - 1 ? 0 : 18,
-                    ),
-                    child: child,
-                  ),
-                );
-              }),
-            ),
-          ),
-        );
-      }),
-    );
-  }
-
-  Widget _buildCardItem(BuildContext context, ProjectEntry project, int index) {
-    return EntranceFadeSlide(
-      key: ValueKey<String>('entrance-${project.id}'),
-      index: index,
-      child: PortfolioProjectCard(
-        key: ValueKey<String>('project-card-${project.id}'),
-        project: project,
-        onTap: () => unawaited(
-          context.read<PortfolioViewModel>().openExternalLink(project.url),
-        ),
-      ),
     );
   }
 }

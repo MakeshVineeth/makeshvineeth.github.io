@@ -39,6 +39,10 @@ abstract final class PortfolioTheme {
     );
 
     final TextTheme textTheme = PortfolioTypography.buildTextTheme(colors);
+    final PortfolioTextStyles monoStyles = PortfolioTextStyles.fromColors(
+      colors: colors,
+      onPrimary: onPrimary,
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -47,9 +51,9 @@ abstract final class PortfolioTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: colors.canvas,
       textTheme: textTheme,
-      extensions: <ThemeExtension<dynamic>>[colors],
+      extensions: <ThemeExtension<dynamic>>[colors, monoStyles],
       appBarTheme: AppBarTheme(
-        backgroundColor: colors.canvas.withValues(alpha: 0.98),
+        backgroundColor: colors.canvas,
         foregroundColor: colors.inkPrimary,
         surfaceTintColor: Colors.transparent,
         elevation: 0,

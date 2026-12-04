@@ -60,16 +60,24 @@ Widget previewFeaturedProjectCard() {
       padding: EdgeInsets.all(16),
       child: PortfolioProjectCard(
         project: ProjectEntry(
-          id: 'preview-portfolio',
-          title: 'PORTFOLIO',
-          summary: 'Portfolio made using Flutter. Supports both Dark and Light Modes.',
-          url: 'https://makeshvineeth.github.io/portfolio/',
-          category: ProjectCategory.webApps,
-          tags: <String>['Flutter Web', 'Theming'],
-          platformLabel: 'Web App',
+          id: 'preview-contourgen',
+          title: 'ContourGen: Survey Contour Map',
+          summary: 'Survey contour map generator building TIN and Delaunay surfaces from Excel data with DXF export.',
+          url: 'https://play.google.com/store/apps/details?id=com.makeshtech.survey_contour_generator',
+          primaryCategory: ProjectCategory.engineering,
+          categories: <ProjectCategory>{
+            ProjectCategory.engineering,
+            ProjectCategory.openSource,
+          },
+          tags: <String>['Flutter', 'TIN/Delaunay'],
+          platformLabel: 'Play Store',
+          secondaryUrl:
+              'https://github.com/MakeshVineeth/survey-contour-generator',
+          secondaryLabel: 'GitHub',
           isFeatured: true,
         ),
         onTap: _noOpTap,
+        onSecondaryTap: _noOpTap,
       ),
     ),
   );

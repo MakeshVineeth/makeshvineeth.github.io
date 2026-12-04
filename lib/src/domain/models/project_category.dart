@@ -3,12 +3,12 @@ enum const ProjectCategory(final String label) {
   /// Displays every curated project regardless of domain.
   all('All'),
 
-  /// Native and cross-platform Android or mobile applications.
-  mobileApps('Mobile Apps'),
+  /// Technical engineering, field logging, and industrial calculation apps.
+  engineering('Engineering'),
 
-  /// Browser-first Flutter Web tools and applications.
-  webApps('Web Apps'),
+  /// Focused everyday productivity and customization utilities.
+  utilities('Utilities'),
 
-  /// Publicly source-available engineering projects.
+  /// Publicly source-available Flutter applications on GitHub.
   openSource('Open Source'),
 }

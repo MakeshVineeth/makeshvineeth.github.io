@@ -12,7 +12,7 @@ workspace "MakeshTech Hub" "Software engineering portfolio built with Flutter We
                 homeView = component "PortfolioHomeView & Sections" "Sticky top bar, hero, category filter showcase, project cards, and footer." "Flutter Material UI"
                 viewModel = component "PortfolioViewModel" "Manages category filtering, theme mode, and outbound link outcomes." "ChangeNotifier / Provider"
                 domainCore = component "Domain Models & Security Policy" "Pure-Dart entities, sealed LaunchOutcome, and UrlSecurityPolicy." "Pure Dart 3"
-                curatedRepo = component "CuratedPortfolioRepository" "Single source of truth for curated project entries and social links." "Dart Repository"
+                curatedRepo = component "CuratedPortfolioRepository" "Single source of truth for 7 flagship apps (6 Google Play + FluentPad) and 5 social links." "Dart Repository"
                 launcherGateway = component "UrlLauncherGateway" "Validates and opens external HTTPS (_blank) and mailto URIs." "url_launcher"
             }
         }

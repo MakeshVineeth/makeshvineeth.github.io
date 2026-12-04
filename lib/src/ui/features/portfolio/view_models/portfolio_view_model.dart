@@ -16,7 +16,7 @@ class PortfolioViewModel extends ChangeNotifier {
 
   PortfolioSnapshot _snapshot;
   ProjectCategory _selectedCategory = ProjectCategory.all;
-  ThemeMode _themeMode = ThemeMode.light;
+  ThemeMode _themeMode;
 
   /// Creates a [PortfolioViewModel] backed by [_repository] and [_linkGateway].
   PortfolioViewModel({
@@ -41,7 +41,7 @@ class PortfolioViewModel extends ChangeNotifier {
       return _snapshot.projects;
     }
     return _snapshot.projects
-        .where((ProjectEntry entry) => entry.category == _selectedCategory)
+        .where((ProjectEntry entry) => entry.matchesCategory(_selectedCategory))
         .toList(growable: false);
   }
 
@@ -51,7 +51,7 @@ class PortfolioViewModel extends ChangeNotifier {
       return _snapshot.projects.length;
     }
     return _snapshot.projects
-        .where((ProjectEntry entry) => entry.category == category)
+        .where((ProjectEntry entry) => entry.matchesCategory(category))
         .length;
   }
 

@@ -24,6 +24,7 @@ class PortfolioTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final PortfolioColors colors = PortfolioColors.of(context);
+    final PortfolioTextStyles monoStyles = PortfolioTextStyles.of(context);
     final String brandName = context.select(
       (PortfolioViewModel vm) => vm.snapshot.brandName,
     );
@@ -42,7 +43,11 @@ class PortfolioTopBar extends StatelessWidget {
         child: Row(
           children: <Widget>[
             Expanded(
-              child: _BrandBadge(brandName: brandName, colors: colors),
+              child: _BrandBadge(
+                brandName: brandName,
+                colors: colors,
+                monoMonogram: monoStyles.monoMonogram,
+              ),
             ),
             if (showNavLinks) ...<Widget>[
               TextButton(
@@ -96,8 +101,13 @@ class PortfolioTopBar extends StatelessWidget {
 class _BrandBadge extends StatelessWidget {
   final String brandName;
   final PortfolioColors colors;
+  final TextStyle monoMonogram;
 
-  const new({required this.brandName, required this.colors});
+  const new({
+    required this.brandName,
+    required this.colors,
+    required this.monoMonogram,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -113,14 +123,7 @@ class _BrandBadge extends StatelessWidget {
               color: colors.accent,
               borderRadius: BorderRadius.circular(9),
             ),
-            child: Text(
-              'MT',
-              style: PortfolioTypography.mono(
-                color: Theme.of(context).colorScheme.onPrimary,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+            child: Text('MT', style: monoMonogram),
           ),
         ),
         const SizedBox(width: 10),

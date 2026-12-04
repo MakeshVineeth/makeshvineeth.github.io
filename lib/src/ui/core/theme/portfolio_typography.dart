@@ -3,6 +3,145 @@ import 'package:material_ui/material_ui.dart';
 
 import 'portfolio_palette.dart';
 
+/// Precomputed monospace text styles stored on [ThemeData] to avoid
+/// per-frame `GoogleFonts` allocations during widget builds and scrolling.
+class PortfolioTextStyles extends ThemeExtension<PortfolioTextStyles> {
+  /// Monospace style for hero eyebrow chips.
+  final TextStyle monoEyebrow;
+
+  /// Monospace style for section kickers.
+  final TextStyle monoKicker;
+
+  /// Monospace style for platform badges on project cards.
+  final TextStyle monoPlatform;
+
+  /// Monospace style for project tag pills.
+  final TextStyle monoTag;
+
+  /// Monospace style for hero metric numbers and highlights.
+  final TextStyle monoMetric;
+
+  /// Monospace style for the top-bar `MT` monogram.
+  final TextStyle monoMonogram;
+
+  /// Creates a [PortfolioTextStyles] theme extension.
+  const new({
+    required this.monoEyebrow,
+    required this.monoKicker,
+    required this.monoPlatform,
+    required this.monoTag,
+    required this.monoMetric,
+    required this.monoMonogram,
+  });
+
+  /// Builds precomputed monospace styles for [colors] and [onPrimary].
+  factory PortfolioTextStyles.fromColors({
+    required PortfolioColors colors,
+    required Color onPrimary,
+  }) {
+    const List<FontFeature> tabular = <FontFeature>[
+      FontFeature.tabularFigures(),
+    ];
+    return PortfolioTextStyles(
+      monoEyebrow: GoogleFonts.jetBrainsMono(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.8,
+        color: colors.badgeText,
+        fontFeatures: tabular,
+      ),
+      monoKicker: GoogleFonts.jetBrainsMono(
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 1.2,
+        color: colors.accent,
+        fontFeatures: tabular,
+      ),
+      monoPlatform: GoogleFonts.jetBrainsMono(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.4,
+        color: colors.inkSecondary,
+        fontFeatures: tabular,
+      ),
+      monoTag: GoogleFonts.jetBrainsMono(
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.3,
+        color: colors.inkSecondary,
+        fontFeatures: tabular,
+      ),
+      monoMetric: GoogleFonts.jetBrainsMono(
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.3,
+        color: colors.inkPrimary,
+        fontFeatures: tabular,
+      ),
+      monoMonogram: GoogleFonts.jetBrainsMono(
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.4,
+        color: onPrimary,
+        fontFeatures: tabular,
+      ),
+    );
+  }
+
+  /// Convenience accessor returning [PortfolioTextStyles] from [context].
+  static PortfolioTextStyles of(BuildContext context) {
+    final PortfolioTextStyles? ext = Theme.of(context)
+        .extension<PortfolioTextStyles>();
+    if (ext != null) {
+      return ext;
+    }
+    return PortfolioTextStyles.fromColors(
+      colors: PortfolioColors.light,
+      onPrimary: Colors.white,
+    );
+  }
+
+  @override
+  PortfolioTextStyles copyWith({
+    TextStyle? monoEyebrow,
+    TextStyle? monoKicker,
+    TextStyle? monoPlatform,
+    TextStyle? monoTag,
+    TextStyle? monoMetric,
+    TextStyle? monoMonogram,
+  }) {
+    return PortfolioTextStyles(
+      monoEyebrow: monoEyebrow ?? this.monoEyebrow,
+      monoKicker: monoKicker ?? this.monoKicker,
+      monoPlatform: monoPlatform ?? this.monoPlatform,
+      monoTag: monoTag ?? this.monoTag,
+      monoMetric: monoMetric ?? this.monoMetric,
+      monoMonogram: monoMonogram ?? this.monoMonogram,
+    );
+  }
+
+  @override
+  PortfolioTextStyles lerp(
+    covariant ThemeExtension<PortfolioTextStyles>? other,
+    double t,
+  ) {
+    if (other is! PortfolioTextStyles) {
+      return this;
+    }
+    return PortfolioTextStyles(
+      monoEyebrow:
+          TextStyle.lerp(monoEyebrow, other.monoEyebrow, t) ?? monoEyebrow,
+      monoKicker: TextStyle.lerp(monoKicker, other.monoKicker, t) ?? monoKicker,
+      monoPlatform:
+          TextStyle.lerp(monoPlatform, other.monoPlatform, t) ?? monoPlatform,
+      monoTag: TextStyle.lerp(monoTag, other.monoTag, t) ?? monoTag,
+      monoMetric: TextStyle.lerp(monoMetric, other.monoMetric, t) ?? monoMetric,
+      monoMonogram:
+          TextStyle.lerp(monoMonogram, other.monoMonogram, t) ?? monoMonogram,
+    );
+  }
+}
+
 /// Typography scale pairing `Plus Jakarta Sans`, `Inter`, and `JetBrains Mono`.
 abstract final class PortfolioTypography {
   /// Builds the full Material [TextTheme] configured for [colors].
@@ -50,7 +189,7 @@ abstract final class PortfolioTypography {
       bodyMedium: GoogleFonts.inter(
         fontSize: 14,
         fontWeight: FontWeight.w400,
-        height: 1.6,
+        height: 1.55,
         color: colors.inkSecondary,
         fontFeatures: tabular,
       ),
@@ -60,22 +199,6 @@ abstract final class PortfolioTypography {
         height: 1.2,
         color: colors.inkPrimary,
       ),
-    );
-  }
-
-  /// Returns a monospace [TextStyle] for eyebrows, tags, and metric counters.
-  static TextStyle mono({
-    required Color color,
-    double fontSize = 12,
-    FontWeight fontWeight = FontWeight.w500,
-    double letterSpacing = 0.4,
-  }) {
-    return GoogleFonts.jetBrainsMono(
-      fontSize: fontSize,
-      fontWeight: fontWeight,
-      letterSpacing: letterSpacing,
-      color: color,
-      fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
     );
   }
 }

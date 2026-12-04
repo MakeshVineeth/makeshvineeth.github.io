@@ -23,7 +23,6 @@ class UrlLauncherGateway implements ExternalLinkGateway {
       final bool isHttps = validated.scheme.toLowerCase() == 'https';
       final bool launched = await launchUrl(
         validated,
-        mode: LaunchMode.platformDefault,
         webOnlyWindowName: isHttps ? '_blank' : null,
       );
       if (!launched) {

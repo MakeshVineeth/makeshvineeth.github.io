@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../domain/models/portfolio_snapshot.dart';
+import '../../../../../domain/models/project_category.dart';
+import '../../../../../domain/models/project_entry.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/entrance_fade_slide.dart';
@@ -22,8 +24,16 @@ class PortfolioHeroSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final PortfolioColors colors = PortfolioColors.of(context);
+    final PortfolioTextStyles monoStyles = PortfolioTextStyles.of(context);
     final PortfolioSnapshot snapshot = context.select(
       (PortfolioViewModel vm) => vm.snapshot,
+    );
+    final int playStoreCount = snapshot.projects
+        .where((ProjectEntry entry) => entry.platformLabel == 'Play Store')
+        .length;
+    final int openSourceCount = context.select(
+      (PortfolioViewModel vm) =>
+          vm.countProjectsInCategory(ProjectCategory.openSource),
     );
     final double viewportWidth = MediaQuery.sizeOf(context).width;
     final double headlineSize = switch (viewportWidth) {
@@ -32,121 +42,128 @@ class PortfolioHeroSection extends StatelessWidget {
       _ => 48.0,
     };
 
-    return MaxWidthSection(
-      child: Padding(
-        padding: EdgeInsets.only(
-          top: viewportWidth < 600 ? 28 : 48,
-          bottom: viewportWidth < 600 ? 28 : 44,
-        ),
-        child: EntranceFadeSlide(
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(viewportWidth < 600 ? 24 : 40),
-            decoration: BoxDecoration(
-              color: colors.surface,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: colors.border),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: <Color>[
-                  colors.surface,
-                  colors.accentSoft.withValues(alpha: 0.45),
-                ],
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                _EyebrowChip(label: snapshot.eyebrowLabel, colors: colors),
-                const SizedBox(height: 18),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    snapshot.headline,
-                    style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                      fontSize: headlineSize,
-                      color: colors.inkPrimary,
-                    ),
-                  ),
+    return RepaintBoundary(
+      child: MaxWidthSection(
+        child: Padding(
+          padding: EdgeInsets.only(
+            top: viewportWidth < 600 ? 28 : 44,
+            bottom: viewportWidth < 600 ? 28 : 40,
+          ),
+          child: EntranceFadeSlide(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: colors.border),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: <Color>[
+                    colors.surface,
+                    colors.accentSoft.withValues(alpha: 0.45),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: viewportWidth < 480 ? 52 : 32,
-                  ),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: TypewriterTagline(
-                      messages: snapshot.taglineMessages,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: colors.accent,
-                        fontWeight: FontWeight.w600,
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(viewportWidth < 600 ? 24 : 40),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    _EyebrowChip(
+                      label: snapshot.eyebrowLabel,
+                      colors: colors,
+                      style: monoStyles.monoEyebrow,
+                    ),
+                    const SizedBox(height: 18),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        snapshot.headline,
+                        style: Theme.of(context).textTheme.displayMedium
+                            ?.copyWith(
+                              fontSize: headlineSize,
+                              color: colors.inkPrimary,
+                            ),
                       ),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 680),
-                  child: Text(
-                    snapshot.subtitle,
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                ),
-                const SizedBox(height: 26),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: <Widget>[
-                    FilledButton.icon(
-                      onPressed: onExploreProjects,
-                      icon: const Icon(Icons.apps_rounded, size: 18),
-                      label: const Text('Explore Projects'),
-                    ),
-                    if (snapshot.projects.isNotEmpty)
-                      Semantics(
-                        hint: 'Opens external portfolio site',
-                        child: OutlinedButton.icon(
-                          onPressed: () => unawaited(
-                            context.read<PortfolioViewModel>().openExternalLink(
-                              snapshot.projects.first.url,
-                            ),
-                          ),
-                          icon: const Icon(
-                            Icons.arrow_outward_rounded,
-                            size: 18,
-                          ),
-                          label: const Text('Visit Portfolio'),
+                    const SizedBox(height: 12),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: viewportWidth < 480 ? 52 : 32,
+                      ),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: TypewriterTagline(
+                          messages: snapshot.taglineMessages,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(
+                                color: colors.accent,
+                                fontWeight: FontWeight.w600,
+                              ),
                         ),
                       ),
+                    ),
+                    const SizedBox(height: 12),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 680),
+                      child: Text(
+                        snapshot.subtitle,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                    ),
+                    const SizedBox(height: 26),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: <Widget>[
+                        FilledButton.icon(
+                          onPressed: onExploreProjects,
+                          icon: const Icon(Icons.apps_rounded, size: 18),
+                          label: const Text('Explore Projects'),
+                        ),
+                        Semantics(
+                          hint: 'Opens Google Play developer catalog',
+                          child: OutlinedButton.icon(
+                            onPressed: () => unawaited(
+                              context
+                                  .read<PortfolioViewModel>()
+                                  .openExternalLink(
+                                    'https://play.google.com/store/apps/dev?id=6977904785627641800',
+                                  ),
+                            ),
+                            icon: const Icon(Icons.shop_outlined, size: 18),
+                            label: const Text('Play Store Apps'),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 28),
+                    Divider(height: 1, color: colors.border),
+                    const SizedBox(height: 20),
+                    Wrap(
+                      spacing: 28,
+                      runSpacing: 14,
+                      children: <Widget>[
+                        _HeroMetric(
+                          value: '$playStoreCount Apps',
+                          label: 'Live on Google Play',
+                          valueStyle: monoStyles.monoMetric,
+                        ),
+                        _HeroMetric(
+                          value: '$openSourceCount Open Source',
+                          label: 'Public on GitHub',
+                          valueStyle: monoStyles.monoMetric,
+                        ),
+                        _HeroMetric(
+                          value: 'Flutter & .NET',
+                          label: 'Android, Web & Desktop',
+                          valueStyle: monoStyles.monoMetric,
+                        ),
+                      ],
+                    ),
                   ],
                 ),
-                const SizedBox(height: 28),
-                Divider(height: 1, color: colors.border),
-                const SizedBox(height: 20),
-                Wrap(
-                  spacing: 28,
-                  runSpacing: 14,
-                  children: <Widget>[
-                    _HeroMetric(
-                      value: '${snapshot.projects.length}',
-                      label: 'Curated Projects',
-                      colors: colors,
-                    ),
-                    _HeroMetric(
-                      value: 'Open Source',
-                      label: '& Play Store Releases',
-                      colors: colors,
-                    ),
-                    _HeroMetric(
-                      value: 'Flutter Web',
-                      label: 'Wasm + Clean MVVM',
-                      colors: colors,
-                    ),
-                  ],
-                ),
-              ],
+              ),
             ),
           ),
         ),
@@ -158,8 +175,9 @@ class PortfolioHeroSection extends StatelessWidget {
 class _EyebrowChip extends StatelessWidget {
   final String label;
   final PortfolioColors colors;
+  final TextStyle style;
 
-  const new({required this.label, required this.colors});
+  const new({required this.label, required this.colors, required this.style});
 
   @override
   Widget build(BuildContext context) {
@@ -170,15 +188,7 @@ class _EyebrowChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: colors.accent.withValues(alpha: 0.25)),
       ),
-      child: Text(
-        label,
-        style: PortfolioTypography.mono(
-          color: colors.badgeText,
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.8,
-        ),
-      ),
+      child: Text(label, style: style),
     );
   }
 }
@@ -186,9 +196,13 @@ class _EyebrowChip extends StatelessWidget {
 class _HeroMetric extends StatelessWidget {
   final String value;
   final String label;
-  final PortfolioColors colors;
+  final TextStyle valueStyle;
 
-  const new({required this.value, required this.label, required this.colors});
+  const new({
+    required this.value,
+    required this.label,
+    required this.valueStyle,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -196,14 +210,7 @@ class _HeroMetric extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Text(
-          value,
-          style: PortfolioTypography.mono(
-            color: colors.inkPrimary,
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
+        Text(value, style: valueStyle),
         const SizedBox(height: 2),
         Text(label, style: Theme.of(context).textTheme.bodyMedium),
       ],

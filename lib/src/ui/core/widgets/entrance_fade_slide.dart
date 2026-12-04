@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-/// Staggered fade and subtle vertical entrance animation for section items.
+/// Composited fade and subtle vertical entrance animation for hero content.
 class EntranceFadeSlide extends StatefulWidget {
   /// Target widget to animate into view.
   final Widget child;
@@ -13,15 +13,15 @@ class EntranceFadeSlide extends StatefulWidget {
   /// Total duration of the opacity and slide transition.
   final Duration duration;
 
-  /// Initial vertical pixel offset before settling at zero.
-  final double verticalOffset;
+  /// Initial fractional vertical offset before settling at zero.
+  final double fractionalOffset;
 
   /// Creates an [EntranceFadeSlide].
   const new({
     required this.child,
     this.index = 0,
-    this.duration = const Duration(milliseconds: 420),
-    this.verticalOffset = 16.0,
+    this.duration = const Duration(milliseconds: 380),
+    this.fractionalOffset = 0.04,
     super.key,
   });
 
@@ -39,6 +39,10 @@ class _EntranceFadeSlideState extends State<EntranceFadeSlide>
     parent: _controller,
     curve: Curves.easeOutCubic,
   );
+  late final Animation<Offset> _slide = Tween<Offset>(
+    begin: Offset(0, widget.fractionalOffset),
+    end: Offset.zero,
+  ).animate(_curved);
   Timer? _delayTimer;
   bool _hasStarted = false;
 
@@ -77,19 +81,9 @@ class _EntranceFadeSlideState extends State<EntranceFadeSlide>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _curved,
-      child: widget.child,
-      builder: (BuildContext context, Widget? child) {
-        final double t = _curved.value;
-        return Opacity(
-          opacity: t,
-          child: Transform.translate(
-            offset: Offset(0.0, widget.verticalOffset * (1.0 - t)),
-            child: child,
-          ),
-        );
-      },
+    return FadeTransition(
+      opacity: _curved,
+      child: SlideTransition(position: _slide, child: widget.child),
     );
   }
 }

@@ -26,7 +26,7 @@ void main() {
           .listSync(recursive: true)
           .whereType<File>()
           .where((File file) {
-            final String normalized = file.path.replaceAll('\\', '/');
+            final String normalized = file.path.replaceAll(r'\', '/');
             return normalized.endsWith('.dart') &&
                 (normalized.contains('/domain/') ||
                     normalized.contains('/core/security/'));

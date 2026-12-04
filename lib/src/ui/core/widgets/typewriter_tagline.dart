@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-/// Typewriter animation cycling through [messages] with reduced-motion parity.
+/// Typewriter animation cycling through [messages] a finite number of times.
 class TypewriterTagline extends StatefulWidget {
   /// Ordered list of phrases typed sequentially.
   final List<String> messages;
@@ -13,14 +13,18 @@ class TypewriterTagline extends StatefulWidget {
   /// Pause duration after each completed message.
   final Duration pauseDuration;
 
+  /// Number of full cycles before resting on the primary tagline.
+  final int totalRepeatCount;
+
   /// Optional text style applied to the active message.
   final TextStyle? style;
 
   /// Creates a [TypewriterTagline].
   const new({
     required this.messages,
-    this.characterInterval = const Duration(milliseconds: 55),
+    this.characterInterval = const Duration(milliseconds: 45),
     this.pauseDuration = const Duration(milliseconds: 2200),
+    this.totalRepeatCount = 2,
     this.style,
     super.key,
   });
@@ -33,6 +37,7 @@ class _TypewriterTaglineState extends State<TypewriterTagline> {
   Timer? _timer;
   int _messageIndex = 0;
   int _visibleChars = 0;
+  int _completedCycles = 0;
   bool _initialized = false;
   bool _reducedMotion = false;
 
@@ -71,9 +76,18 @@ class _TypewriterTaglineState extends State<TypewriterTagline> {
     if (_visibleChars < total) {
       _scheduleTick();
     } else {
-      _timer?.cancel();
-      _timer = Timer(widget.pauseDuration, _advanceMessage);
+      _scheduleAdvanceIfRemaining();
     }
+  }
+
+  void _scheduleAdvanceIfRemaining() {
+    final bool isLastMessage = _messageIndex >= widget.messages.length - 1;
+    final bool hasMoreCycles = _completedCycles + 1 < widget.totalRepeatCount;
+    if (isLastMessage && !hasMoreCycles) {
+      return;
+    }
+    _timer?.cancel();
+    _timer = Timer(widget.pauseDuration, _advanceMessage);
   }
 
   void _advanceMessage() {
@@ -81,7 +95,12 @@ class _TypewriterTaglineState extends State<TypewriterTagline> {
       return;
     }
     setState(() {
-      _messageIndex = (_messageIndex + 1) % widget.messages.length;
+      if (_messageIndex < widget.messages.length - 1) {
+        _messageIndex++;
+      } else {
+        _completedCycles++;
+        _messageIndex = 0;
+      }
       _visibleChars = 0;
     });
     _scheduleTick();
@@ -97,7 +116,7 @@ class _TypewriterTaglineState extends State<TypewriterTagline> {
     }
     _timer?.cancel();
     setState(() => _visibleChars = total);
-    _timer = Timer(widget.pauseDuration, _advanceMessage);
+    _scheduleAdvanceIfRemaining();
   }
 
   @override
@@ -116,12 +135,14 @@ class _TypewriterTaglineState extends State<TypewriterTagline> {
         .take(_visibleChars.clamp(0, graphemes.length))
         .join();
 
-    return Semantics(
-      label: widget.messages.join('. '),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: _revealFullMessage,
-        child: ExcludeSemantics(child: Text(shown, style: widget.style)),
+    return RepaintBoundary(
+      child: Semantics(
+        label: widget.messages.join('. '),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _revealFullMessage,
+          child: ExcludeSemantics(child: Text(shown, style: widget.style)),
+        ),
       ),
     );
   }

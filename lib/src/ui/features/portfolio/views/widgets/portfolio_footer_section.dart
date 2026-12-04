@@ -30,52 +30,54 @@ class PortfolioFooterSection extends StatelessWidget {
         .where((SocialLink link) => !link.isNavigable)
         .toList(growable: false);
 
-    return ColoredBox(
-      color: colors.footerBg,
-      child: MaxWidthSection(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 36),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Semantics(
-                header: true,
-                child: Text(
-                  brandName,
-                  style: Theme.of(context).textTheme.titleLarge
-                      ?.copyWith(color: colors.footerText),
+    return RepaintBoundary(
+      child: ColoredBox(
+        color: colors.footerBg,
+        child: MaxWidthSection(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 36),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Semantics(
+                  header: true,
+                  child: Text(
+                    brandName,
+                    style: Theme.of(context).textTheme.titleLarge
+                        ?.copyWith(color: colors.footerText),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                'Engineering clean mobile and web software with Flutter & Dart.',
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: colors.footerMuted),
-              ),
-              const SizedBox(height: 20),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: navigableLinks
-                    .map(
-                      (SocialLink link) =>
-                          _FooterActionButton(link: link, colors: colors),
-                    )
-                    .toList(growable: false),
-              ),
-              const SizedBox(height: 20),
-              Divider(
-                height: 1,
-                color: colors.footerMuted.withValues(alpha: 0.25),
-              ),
-              const SizedBox(height: 16),
-              for (final SocialLink notice in notices)
+                const SizedBox(height: 6),
                 Text(
-                  notice.label,
+                  'Engineering clean Android, Web, and Windows software with Flutter & .NET.',
                   style: Theme.of(context).textTheme.bodyMedium
-                      ?.copyWith(color: colors.footerMuted, fontSize: 13),
+                      ?.copyWith(color: colors.footerMuted),
                 ),
-            ],
+                const SizedBox(height: 20),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: navigableLinks
+                      .map(
+                        (SocialLink link) =>
+                            _FooterActionButton(link: link, colors: colors),
+                      )
+                      .toList(growable: false),
+                ),
+                const SizedBox(height: 20),
+                Divider(
+                  height: 1,
+                  color: colors.footerMuted.withValues(alpha: 0.25),
+                ),
+                const SizedBox(height: 16),
+                for (final SocialLink notice in notices)
+                  Text(
+                    notice.label,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: colors.footerMuted, fontSize: 13),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

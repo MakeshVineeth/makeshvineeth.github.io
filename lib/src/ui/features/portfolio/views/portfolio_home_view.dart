@@ -21,7 +21,7 @@ class PortfolioHomeView extends StatefulWidget {
 
 class _PortfolioHomeViewState extends State<PortfolioHomeView> {
   final ScrollController _scrollController = ScrollController();
-  final GlobalKey _projectsSectionKey = GlobalKey();
+  final GlobalKey _projectsHeaderKey = GlobalKey();
 
   @override
   void dispose() {
@@ -30,13 +30,13 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
   }
 
   void _scrollToProjects() {
-    final BuildContext? targetContext = _projectsSectionKey.currentContext;
+    final BuildContext? targetContext = _projectsHeaderKey.currentContext;
     if (targetContext == null) {
       return;
     }
     final Duration duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero
-        : const Duration(milliseconds: 450);
+        : const Duration(milliseconds: 420);
     unawaited(
       Scrollable.ensureVisible(
         targetContext,
@@ -72,16 +72,11 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
               child: PortfolioHeroSection(onExploreProjects: _scrollToProjects),
             ),
             SliverToBoxAdapter(
-              key: _projectsSectionKey,
-              child: const ProjectsShowcaseSection(),
+              key: _projectsHeaderKey,
+              child: const ProjectsShowcaseHeader(),
             ),
-            const SliverFillRemaining(
-              hasScrollBody: false,
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: PortfolioFooterSection(),
-              ),
-            ),
+            const ProjectsShowcaseSliver(),
+            const SliverToBoxAdapter(child: PortfolioFooterSection()),
           ],
         ),
       ),

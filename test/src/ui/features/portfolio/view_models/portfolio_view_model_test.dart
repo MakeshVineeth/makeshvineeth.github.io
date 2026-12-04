@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:makesh_gitpage/src/data/repositories/curated_portfolio_repository.dart';
 import 'package:makesh_gitpage/src/domain/models/launch_outcome.dart';
 import 'package:makesh_gitpage/src/domain/models/project_category.dart';
+import 'package:makesh_gitpage/src/domain/models/project_entry.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/view_models/portfolio_view_model.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,22 +36,25 @@ void main() {
 
     tearDown(() => viewModel.dispose());
 
-    test('filters projects accurately by category and exposes counts', () {
+    test('filters projects accurately across all 4 categories', () {
       expect(viewModel.selectedCategory, ProjectCategory.all);
       expect(viewModel.visibleProjects.length, 7);
       expect(viewModel.countProjectsInCategory(ProjectCategory.all), 7);
-      expect(viewModel.countProjectsInCategory(ProjectCategory.webApps), 2);
-      expect(viewModel.countProjectsInCategory(ProjectCategory.mobileApps), 2);
-      expect(viewModel.countProjectsInCategory(ProjectCategory.openSource), 3);
+      expect(viewModel.countProjectsInCategory(ProjectCategory.engineering), 3);
+      expect(viewModel.countProjectsInCategory(ProjectCategory.utilities), 4);
+      expect(viewModel.countProjectsInCategory(ProjectCategory.openSource), 6);
 
-      viewModel.selectCategory(ProjectCategory.webApps);
-      expect(viewModel.visibleProjects.length, 2);
+      viewModel.selectCategory(ProjectCategory.engineering);
+      expect(viewModel.visibleProjects.length, 3);
       expect(
         viewModel.visibleProjects.every(
-          (p) => p.category == ProjectCategory.webApps,
+          (ProjectEntry p) => p.matchesCategory(ProjectCategory.engineering),
         ),
         isTrue,
       );
+
+      viewModel.selectCategory(ProjectCategory.utilities);
+      expect(viewModel.visibleProjects.length, 4);
     });
 
     test('toggles theme mode between light and dark', () {
@@ -65,7 +69,7 @@ void main() {
       'returns sealed LaunchOutcome for allowed, rejected, and failed URIs',
       () async {
         final LaunchOutcome ok = await viewModel.openExternalLink(
-          'https://makeshvineeth.github.io/portfolio/',
+          'https://play.google.com/store/apps/details?id=com.makeshtech.survey_contour_generator',
         );
         expect(ok, isA<LaunchSucceeded>());
         expect(gateway.openedUris.length, 1);
