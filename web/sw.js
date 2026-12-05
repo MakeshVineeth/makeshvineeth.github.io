@@ -1,7 +1,32 @@
-const CACHE_NAME = 'makeshtech-hub-v9-8-3';
+const CACHE_NAME = 'makeshtech-hub-v9-8-4';
+const NAVIGATE_TIMEOUT_MS = 1800;
+const APP_SHELL_URLS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './flutter_bootstrap.js',
+  './pwa_register.js',
+];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(self.skipWaiting());
+  event.waitUntil(
+    (async () => {
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        await Promise.allSettled(
+          APP_SHELL_URLS.map(async (shellUrl) => {
+            const response = await fetch(shellUrl, { cache: 'no-cache' });
+            if (response && response.ok && response.type === 'basic') {
+              await cache.put(shellUrl, response);
+            }
+          })
+        );
+      } catch (_) {
+        // Ignore transient offline pre-cache failures; skipWaiting proceeds.
+      }
+      await self.skipWaiting();
+    })()
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -18,32 +43,25 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-function shouldBypassHttpCache(request, url) {
+function isNavigationRequest(request, url) {
   if (request.mode === 'navigate') {
     return true;
   }
   const path = url.pathname;
-  return (
-    path.endsWith('/') ||
-    path.endsWith('.html') ||
-    path.endsWith('.js') ||
-    path.endsWith('.mjs') ||
-    path.endsWith('.json') ||
-    path.endsWith('.wasm')
-  );
+  return path.endsWith('/') || path.endsWith('.html');
 }
 
-function isStaticAsset(url) {
-  const path = url.pathname;
-  return (
-    path.includes('/assets/') &&
-    (path.endsWith('.webp') ||
-      path.endsWith('.png') ||
-      path.endsWith('.jpg') ||
-      path.endsWith('.otf') ||
-      path.endsWith('.ttf') ||
-      path.endsWith('.svg'))
-  );
+async function fetchWithTimeout(request, options, timeoutMs) {
+  const controller = new AbortController();
+  const timerId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(request, {
+      ...options,
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timerId);
+  }
 }
 
 async function cachePutSafely(request, response) {
@@ -58,15 +76,15 @@ async function cachePutSafely(request, response) {
   }
 }
 
-async function fetchAndCache(event, bypassHttpCache) {
-  const networkResponse = bypassHttpCache
-    ? await fetch(event.request, { cache: 'no-cache' })
-    : await fetch(event.request);
-
-  if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
-    event.waitUntil(cachePutSafely(event.request, networkResponse.clone()));
-  }
-  return networkResponse;
+async function matchAppShell(cache, request) {
+  return (
+    (await cache.match(request)) ||
+    (await cache.match('./index.html')) ||
+    (await cache.match('./')) ||
+    (await caches.match(request)) ||
+    (await caches.match('./index.html')) ||
+    (await caches.match('./'))
+  );
 }
 
 self.addEventListener('fetch', (event) => {
@@ -79,18 +97,31 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (isStaticAsset(url)) {
+  if (isNavigationRequest(event.request, url)) {
     event.respondWith(
       (async () => {
+        const cache = await caches.open(CACHE_NAME);
         try {
-          const cached = await caches.match(event.request);
-          if (cached) {
-            return cached;
+          const networkResponse = await fetchWithTimeout(
+            event.request,
+            { cache: 'no-cache' },
+            NAVIGATE_TIMEOUT_MS
+          );
+          if (
+            networkResponse &&
+            networkResponse.ok &&
+            networkResponse.type === 'basic'
+          ) {
+            event.waitUntil(
+              cachePutSafely(event.request, networkResponse.clone())
+            );
+            return networkResponse;
           }
-          return await fetchAndCache(event, false);
+          const shellFallback = await matchAppShell(cache, event.request);
+          return shellFallback || networkResponse;
         } catch (_) {
-          const fallback = await caches.match(event.request);
-          return fallback || Response.error();
+          const shellFallback = await matchAppShell(cache, event.request);
+          return shellFallback || Response.error();
         }
       })()
     );
@@ -99,22 +130,28 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     (async () => {
-      const bypassCache = shouldBypassHttpCache(event.request, url);
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(event.request);
+      if (cached) {
+        return cached;
+      }
       try {
-        return await fetchAndCache(event, bypassCache);
-      } catch (_) {
-        const cached = await caches.match(event.request);
-        if (cached) {
-          return cached;
-        }
-        if (event.request.mode === 'navigate') {
-          return (
-            (await caches.match('./index.html')) ||
-            (await caches.match('./')) ||
-            Response.error()
+        const networkResponse = await fetch(event.request);
+        if (
+          networkResponse &&
+          networkResponse.ok &&
+          networkResponse.type === 'basic'
+        ) {
+          event.waitUntil(
+            cachePutSafely(event.request, networkResponse.clone())
           );
         }
-        return Response.error();
+        return networkResponse;
+      } catch (_) {
+        const fallback =
+          (await cache.match(event.request)) ||
+          (await caches.match(event.request));
+        return fallback || Response.error();
       }
     })()
   );

@@ -48,7 +48,7 @@ void main() {
       expect(File('assets/logos/makeshtech-logo.png').existsSync(), isTrue);
       expect(File('assets/logos/tcs-ion.png').existsSync(), isTrue);
 
-      expect(snapshot.releaseMetadata.siteVersion, '9.8.3');
+      expect(snapshot.releaseMetadata.siteVersion, '9.8.4');
       expect(snapshot.currentRole?.organization, 'Saxo Bank');
       expect(snapshot.highestEducation?.organization, 'Amity University');
       expect(snapshot.recruiterPreferences.locations.first.label, 'Hyderabad');
@@ -144,8 +144,8 @@ void main() {
           'Firebase (Firestore)',
           'OWASP ZAP',
           'Nessus',
-          'Spec-driven development',
-          'Custom MCP servers',
+          'Spec-Driven Development',
+          'Custom MCP Servers',
           'MCP (Elasticsearch)',
           'MCP (Databricks)',
           'MCP (SonarQube)',

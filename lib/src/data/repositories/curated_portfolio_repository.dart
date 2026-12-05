@@ -32,7 +32,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         'Built for engineers, surveyors, and everyday utility.',
       ],
       releaseMetadata: ReleaseMetadata(
-        siteVersion: '9.8.3',
+        siteVersion: '9.8.4',
         siteUpdatedLabel: 'Dec 5, 2026',
         resumeFileName: 'Vineeth_Makesh_Resume_Nov-2026.pdf',
         resumeUpdatedLabel: 'Nov 27, 2026',
@@ -523,7 +523,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           metric: '5 jurisdictions',
           title: 'Global regulatory & KDE3 delivery',
           organization: 'Saxo Bank',
-          categoryTag: 'Fintech compliance',
+          categoryTag: 'Fintech Compliance',
           impact: 'Shipped multi-region releases including **~1,000 production position loads** and built the **KDE3 XSD/XML module** from scratch in **one sprint**.',
         ),
         OrgAchievement(
@@ -531,7 +531,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           metric: 'AI Studio',
           title: 'Agentic spec-to-ADO delivery pipeline',
           organization: 'Saxo Bank',
-          categoryTag: 'AI-native dev',
+          categoryTag: 'AI-Native Dev',
           impact: 'Built an internal **agentic pipeline** converting specs of any format, scanning **PII**, publishing docs, and creating **Azure DevOps stories**.',
         ),
         OrgAchievement(
@@ -547,7 +547,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           metric: '20+ blocks',
           title: 'OutSystems low-code foundation',
           organization: 'Saxo Bank',
-          categoryTag: 'Platform adoption',
+          categoryTag: 'Platform Adoption',
           impact: 'Built **20+ reusable UI and logic components**, retiring legacy desktop forms and powering **every subsequent team application**.',
         ),
         OrgAchievement(
@@ -555,14 +555,14 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           metric: 'Area-level CI',
           title: 'RenovateBot dependency automation',
           organization: 'Saxo Bank',
-          categoryTag: 'DevOps & security',
+          categoryTag: 'DevOps & Security',
           impact: 'Proposed and rolled out multi-repo **RenovateBot** with **automerge policies**, grouped package rules, release-note PR bodies, and resolved branch-update permission blockers.',
         ),
       ],
       skillCategories: <SkillCategoryGroup>[
         SkillCategoryGroup(
           id: 'ai-native-dev',
-          title: 'AI-native dev',
+          title: 'AI-Native Dev',
           subtitle: 'Agentic UI protocols, workflows, evaluations, and MCP integrations',
           skills: <String>[
             'A2UI',
@@ -572,9 +572,9 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
             'LiteLLM',
             'GitHub Copilot',
             'RAG',
-            'Spec-driven development',
-            'Agent skills & evals',
-            'Custom MCP servers',
+            'Spec-Driven Development',
+            'Agent Skills & Evals',
+            'Custom MCP Servers',
             'MCP (Azure DevOps)',
             'MCP (Confluence)',
             'MCP (SonarQube)',
@@ -584,20 +584,20 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ),
         SkillCategoryGroup(
           id: 'backend-messaging',
-          title: 'Backend & messaging',
+          title: 'Backend & Messaging',
           subtitle: 'Distributed services, streaming workers, and automation',
           skills: <String>[
             'C#',
             '.NET (6 / 8 / 10)',
             'gRPC',
             'Apache Kafka',
-            'Microservices & distributed systems',
+            'Microservices & Distributed Systems',
             'PowerShell',
           ],
         ),
         SkillCategoryGroup(
           id: 'apis-data',
-          title: 'APIs & data',
+          title: 'APIs & Data',
           subtitle: 'Contracts, relational tuning, and cloud storage',
           skills: <String>[
             'OpenAPI',
@@ -608,13 +608,13 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ),
         SkillCategoryGroup(
           id: 'devops-platform',
-          title: 'DevOps & platform',
+          title: 'DevOps & Platform',
           subtitle: 'Container orchestration, packaging, and CI/CD pipelines',
           skills: <String>[
             'Docker',
-            'Kubernetes (AKS & on-prem)',
+            'Kubernetes (AKS & On-Prem)',
             'k9s',
-            'Helm charts',
+            'Helm Charts',
             'Azure DevOps CI/CD',
             'Git',
             'Linux (WSL)',
@@ -622,7 +622,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ),
         SkillCategoryGroup(
           id: 'gitops-policy',
-          title: 'GitOps & policy',
+          title: 'GitOps & Policy',
           subtitle:
               'Declarative cluster state, policy enforcement, and secrets',
           skills: <String>[
@@ -648,40 +648,40 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ),
         SkillCategoryGroup(
           id: 'app-security',
-          title: 'Application security',
+          title: 'Application Security',
           subtitle: 'SAST scanning, CVE patching, identity, and pen-test prep',
           skills: <String>[
             'Veracode (SAST)',
             'Sysdig',
             'SonarQube',
-            'CVE remediation',
+            'CVE Remediation',
             'OWASP Top 10',
             'OWASP ZAP',
-            'BurpSuite',
+            'Burp Suite',
             'Nessus',
             'Kali Linux',
             'VAPT',
             'SailPoint / OAuth SSO',
-            'Entra ID (app registrations)',
+            'Entra ID (App Registrations)',
           ],
         ),
         SkillCategoryGroup(
           id: 'engineering-practices',
-          title: 'Engineering practices',
+          title: 'Engineering Practices',
           subtitle:
               'Modular design, documentation, and internal developer portals',
           skills: <String>[
             'SOLID',
-            'Design patterns',
-            'Secure coding',
+            'Design Patterns',
+            'Secure Coding',
             'ADRs',
             'C4 Model',
-            'Backstage (catalog & TechDocs)',
+            'Backstage (Catalog & TechDocs)',
           ],
         ),
         SkillCategoryGroup(
           id: 'frontend-mobile',
-          title: 'Frontend & mobile',
+          title: 'Frontend & Mobile',
           subtitle:
               'Cross-platform apps, responsive web, and enterprise low-code',
           skills: <String>[

@@ -90,7 +90,7 @@ void main() {
                 : 'bottom-tab-skills';
             await tester.tap(find.byKey(ValueKey<String>(skillsKey)));
             await tester.pumpAndSettle();
-            expect(find.text('AI-native dev'), findsOneWidget);
+            expect(find.text('AI-Native Dev'), findsOneWidget);
 
             final String quickFactsKey = size.width >= 860
                 ? 'nav-tab-quickFacts'

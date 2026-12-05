@@ -80,7 +80,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('9 outcomes'), findsOneWidget);
         expect(find.text('6 certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.8.3)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.8.4)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(
@@ -632,10 +632,10 @@ void main() {
         // Switch to dedicated Skills tab: verifies A2UI, AG-UI, OutSystems, certs & O11 link
         await tester.tap(find.byKey(const ValueKey<String>('nav-tab-skills')));
         await tester.pumpAndSettle();
-        expect(find.text('AI-native dev'), findsOneWidget);
+        expect(find.text('AI-Native Dev'), findsOneWidget);
         expect(find.text('A2UI'), findsOneWidget);
         expect(find.text('AG-UI (AGUI)'), findsOneWidget);
-        expect(find.text('Custom MCP servers'), findsOneWidget);
+        expect(find.text('Custom MCP Servers'), findsOneWidget);
         expect(find.text('MCP (Elasticsearch)'), findsOneWidget);
         expect(find.text('MCP (Databricks)'), findsOneWidget);
         expect(find.text('Firebase (Firestore)'), findsOneWidget);
