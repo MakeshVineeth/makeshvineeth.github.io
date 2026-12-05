@@ -3,6 +3,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:makesh_gitpage/src/app.dart';
 import 'package:makesh_gitpage/src/domain/models/launch_outcome.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
+import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/certification_card.dart';
+import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/contact_options_dialog.dart';
+import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/portfolio_top_bar.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/project_screenshot_gallery_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,12 +34,13 @@ void main() {
 
         final _SpyExternalLinkGateway spyGateway = _SpyExternalLinkGateway();
         await tester.pumpWidget(
-          MediaQuery(
-            data: const MediaQueryData(
-              size: Size(1280, 1000),
-              disableAnimations: true,
-            ),
-            child: PortfolioApp(linkGateway: spyGateway),
+          Builder(
+            builder: (BuildContext context) {
+              return MediaQuery(
+                data: MediaQuery.of(context).copyWith(disableAnimations: true),
+                child: PortfolioApp(linkGateway: spyGateway),
+              );
+            },
           ),
         );
         await tester.pumpAndSettle();
@@ -235,12 +239,81 @@ void main() {
           'https://github.com/MakeshVineeth/survey-contour-generator',
         );
 
-        // Switch to dedicated Experience tab: verifies timeline, org links & achievements, no projects
+        // Top bar renders MakeshTech brand image and Contact opens multi-channel options
+        expect(
+          find.descendant(
+            of: find.byType(PortfolioTopBar),
+            matching: find.byType(Image),
+          ),
+          findsOneWidget,
+        );
+        await tester.tap(
+          find.byKey(const ValueKey<String>('nav-contact-button')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(ContactOptionsDialog), findsOneWidget);
+        expect(find.text('Email'), findsAtLeastNWidgets(1));
+        expect(find.text('LinkedIn'), findsAtLeastNWidgets(1));
+        expect(find.text('X (Twitter)'), findsOneWidget);
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('contact-option-x')),
+        );
+        await tester.pump();
+        expect(
+          spyGateway.launched.last.toString(),
+          'https://x.com/makesh_vineeth',
+        );
+
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('contact-dialog-close')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(ContactOptionsDialog), findsNothing);
+
+        // Jump back to top, verify fuzzy search filters projects, and check cross-tab jump chips
+        await tester.tap(
+          find.byKey(const ValueKey<String>('scroll-to-top-button')),
+        );
+        await tester.pumpAndSettle();
+
+        final Finder searchField = find.byKey(
+          const ValueKey<String>('portfolio-search-input'),
+        );
+        await tester.enterText(searchField, 'contor');
+        await tester.pumpAndSettle();
+        expect(find.text('ContourGen: Survey Contour Map'), findsOneWidget);
+        expect(find.text('Calculate RPW: Line Balancing'), findsNothing);
+
+        await tester.enterText(searchField, 'a2ui');
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('search-jump-skills')),
+          findsOneWidget,
+        );
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('portfolio-search-clear')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Calculate RPW: Line Balancing'), findsOneWidget);
+
+        // Switch to dedicated Experience tab: verifies split Sr. Associate & Associate cards
         await tester.tap(
           find.byKey(const ValueKey<String>('nav-tab-experience')),
         );
         await tester.pumpAndSettle();
         expect(find.text('Vineeth Makesh'), findsOneWidget);
+        expect(
+          find.text('Senior Associate Software Developer'),
+          findsOneWidget,
+        );
+        expect(find.text('Associate Software Developer'), findsOneWidget);
         expect(find.text('Promoted · Jul 2026'), findsOneWidget);
         expect(find.text('Amity University'), findsOneWidget);
         expect(find.text('Calculator Lite'), findsNothing);
@@ -265,36 +338,62 @@ void main() {
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
 
-        // Switch to dedicated Skills tab: verifies categorized skills & certifications
+        // Switch to dedicated Skills tab: verifies A2UI, AG-UI, OutSystems, certs & O11 link
         await tester.tap(find.byKey(const ValueKey<String>('nav-tab-skills')));
         await tester.pumpAndSettle();
         expect(find.text('AI-Native Dev'), findsOneWidget);
-        expect(find.text('Backend & Messaging'), findsOneWidget);
-        expect(find.text('GitOps & Policy'), findsOneWidget);
+        expect(find.text('A2UI'), findsOneWidget);
+        expect(find.text('AG-UI (AGUI)'), findsOneWidget);
+        expect(find.text('OutSystems (O11)'), findsOneWidget);
         expect(find.text('Calculator Lite'), findsNothing);
+
         await tester.scrollUntilVisible(
-          find.text('Cisco Cyber Security Essentials'),
+          find.byKey(const ValueKey<String>('cert-link-outsystems-o11')),
           300,
           scrollable: find.byType(Scrollable).first,
         );
         await tester.pumpAndSettle();
-        expect(find.text('Cisco Cyber Security Essentials'), findsOneWidget);
+        await tester.tap(
+          find.byKey(const ValueKey<String>('cert-link-outsystems-o11')),
+        );
+        await tester.pump();
+        expect(
+          spyGateway.launched.last.toString(),
+          'https://www.outsystems.com/profile/mce6annazf/learn',
+        );
+
+        // Open certificate lightbox preview and verify close button
+        await tester.ensureVisible(
+          find.byKey(const ValueKey<String>('cert-preview-outsystems-o11')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('cert-preview-outsystems-o11')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(CertificationPreviewDialog), findsOneWidget);
+        await tester.tap(
+          find.byKey(const ValueKey<String>('cert-dialog-close')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(CertificationPreviewDialog), findsNothing);
+
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
 
-        // Return to Projects tab and verify footer links + bottom WCAG checks
+        // Return to Projects tab and test floating bottom/top jump controls & footer
         await tester.tap(
           find.byKey(const ValueKey<String>('nav-tab-projects')),
         );
         await tester.pumpAndSettle();
 
-        // Scroll cleanly to the footer bottom and tap Contact Us (copyright stays passive)
-        final Finder projectScroll = find.byType(Scrollable).first;
-        await tester.drag(projectScroll, const Offset(0, -2000));
+        await tester.tap(
+          find.byKey(const ValueKey<String>('scroll-to-bottom-button')),
+        );
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('Contact Us'));
+        await tester.ensureVisible(find.text('Email'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Contact Us'));
+        await tester.tap(find.text('Email'));
         await tester.pump();
         expect(
           spyGateway.launched.last.toString(),
@@ -308,7 +407,19 @@ void main() {
         await tester.pump();
         expect(spyGateway.launched.length, launchedBeforeCopyright);
 
-        // WCAG accessibility guidelines across visible showcase cards & footer
+        // Jump back to top using floating control
+        await tester.tap(
+          find.byKey(const ValueKey<String>('scroll-to-top-button')),
+        );
+        await tester.pumpAndSettle();
+
+        // Jump to bottom on a 1280x920 desktop viewport so Row 3 & footer render cleanly
+        tester.view.physicalSize = const Size(1280, 920);
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('scroll-to-bottom-button')),
+        );
+        await tester.pumpAndSettle();
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));

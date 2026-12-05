@@ -26,6 +26,9 @@ class PortfolioColors extends ThemeExtension<PortfolioColors> {
   /// Primary interactive brand accent color.
   final Color accent;
 
+  /// Secondary brand accent harmonizing with the logo violet stop.
+  final Color accentSecondary;
+
   /// Soft tinted surface paired with [accent].
   final Color accentSoft;
 
@@ -54,6 +57,7 @@ class PortfolioColors extends ThemeExtension<PortfolioColors> {
     required this.inkPrimary,
     required this.inkSecondary,
     required this.accent,
+    required this.accentSecondary,
     required this.accentSoft,
     required this.badgeBg,
     required this.badgeText,
@@ -62,40 +66,42 @@ class PortfolioColors extends ThemeExtension<PortfolioColors> {
     required this.footerMuted,
   });
 
-  /// Curated light palette with high-contrast slate ink and electric cobalt.
+  /// Logo-derived light palette with slate ink, indigo cobalt, and violet accent.
   static const PortfolioColors light = PortfolioColors(
-    canvas: Color(0xFFF8FAFC),
+    canvas: Color(0xFFF7F8FC),
     surface: Color(0xFFFFFFFF),
-    surfaceMuted: Color(0xFFF1F5F9),
-    border: Color(0xFFE2E8F0),
-    borderHover: Color(0xFF2563EB),
-    inkPrimary: Color(0xFF0F172A),
-    inkSecondary: Color(0xFF475569),
-    accent: Color(0xFF2563EB),
-    accentSoft: Color(0xFFEFF6FF),
-    badgeBg: Color(0xFFEFF6FF),
-    badgeText: Color(0xFF1D4ED8),
-    footerBg: Color(0xFF0F172A),
-    footerText: Color(0xFFF8FAFC),
-    footerMuted: Color(0xFF94A3B8),
+    surfaceMuted: Color(0xFFEEF1F9),
+    border: Color(0xFFDCE1F0),
+    borderHover: Color(0xFF3A56A3),
+    inkPrimary: Color(0xFF14192B),
+    inkSecondary: Color(0xFF4A526B),
+    accent: Color(0xFF3A56A3),
+    accentSecondary: Color(0xFF6B4E9B),
+    accentSoft: Color(0xFFEAEFFB),
+    badgeBg: Color(0xFFE8EEFA),
+    badgeText: Color(0xFF2D4791),
+    footerBg: Color(0xFF111629),
+    footerText: Color(0xFFF7F8FC),
+    footerMuted: Color(0xFFA3ADC8),
   );
 
-  /// Curated dark palette with deep navy surfaces and crisp sky-blue accents.
+  /// Logo-derived dark palette with deep indigo surfaces and soft periwinkle accents.
   static const PortfolioColors dark = PortfolioColors(
-    canvas: Color(0xFF0B1120),
-    surface: Color(0xFF111827),
-    surfaceMuted: Color(0xFF1E293B),
-    border: Color(0xFF1E293B),
-    borderHover: Color(0xFF38BDF8),
-    inkPrimary: Color(0xFFF8FAFC),
-    inkSecondary: Color(0xFFCBD5E1),
-    accent: Color(0xFF38BDF8),
-    accentSoft: Color(0xFF0C4A6E),
-    badgeBg: Color(0xFF1E293B),
-    badgeText: Color(0xFF7DD3FC),
-    footerBg: Color(0xFF060913),
-    footerText: Color(0xFFF8FAFC),
-    footerMuted: Color(0xFF94A3B8),
+    canvas: Color(0xFF0D101B),
+    surface: Color(0xFF151A2B),
+    surfaceMuted: Color(0xFF1E243B),
+    border: Color(0xFF28304D),
+    borderHover: Color(0xFF9AB5FF),
+    inkPrimary: Color(0xFFF4F6FC),
+    inkSecondary: Color(0xFFC1C8DF),
+    accent: Color(0xFF9AB5FF),
+    accentSecondary: Color(0xFFC9AEF5),
+    accentSoft: Color(0xFF1D294D),
+    badgeBg: Color(0xFF1E2847),
+    badgeText: Color(0xFFBFD1FF),
+    footerBg: Color(0xFF080A12),
+    footerText: Color(0xFFF4F6FC),
+    footerMuted: Color(0xFFA3ADC8),
   );
 
   /// Convenience accessor returning the active [PortfolioColors] from [context].
@@ -113,6 +119,7 @@ class PortfolioColors extends ThemeExtension<PortfolioColors> {
     Color? inkPrimary,
     Color? inkSecondary,
     Color? accent,
+    Color? accentSecondary,
     Color? accentSoft,
     Color? badgeBg,
     Color? badgeText,
@@ -129,6 +136,7 @@ class PortfolioColors extends ThemeExtension<PortfolioColors> {
       inkPrimary: inkPrimary ?? this.inkPrimary,
       inkSecondary: inkSecondary ?? this.inkSecondary,
       accent: accent ?? this.accent,
+      accentSecondary: accentSecondary ?? this.accentSecondary,
       accentSoft: accentSoft ?? this.accentSoft,
       badgeBg: badgeBg ?? this.badgeBg,
       badgeText: badgeText ?? this.badgeText,
@@ -157,6 +165,9 @@ class PortfolioColors extends ThemeExtension<PortfolioColors> {
       inkSecondary:
           Color.lerp(inkSecondary, other.inkSecondary, t) ?? inkSecondary,
       accent: Color.lerp(accent, other.accent, t) ?? accent,
+      accentSecondary:
+          Color.lerp(accentSecondary, other.accentSecondary, t) ??
+          accentSecondary,
       accentSoft: Color.lerp(accentSoft, other.accentSoft, t) ?? accentSoft,
       badgeBg: Color.lerp(badgeBg, other.badgeBg, t) ?? badgeBg,
       badgeText: Color.lerp(badgeText, other.badgeText, t) ?? badgeText,

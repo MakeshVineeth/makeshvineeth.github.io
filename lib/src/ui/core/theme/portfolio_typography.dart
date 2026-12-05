@@ -3,25 +3,25 @@ import 'package:material_ui/material_ui.dart';
 
 import 'portfolio_palette.dart';
 
-/// Precomputed monospace text styles stored on [ThemeData] to avoid
+/// Precomputed Google Sans secondary styles stored on [ThemeData] to avoid
 /// per-frame `GoogleFonts` allocations during widget builds and scrolling.
 class PortfolioTextStyles extends ThemeExtension<PortfolioTextStyles> {
-  /// Monospace style for hero eyebrow chips.
+  /// Compact style for hero eyebrow chips.
   final TextStyle monoEyebrow;
 
-  /// Monospace style for section kickers.
+  /// Compact style for section kickers.
   final TextStyle monoKicker;
 
-  /// Monospace style for platform badges on project cards.
+  /// Compact style for platform badges on project cards.
   final TextStyle monoPlatform;
 
-  /// Monospace style for project tag pills.
+  /// Compact style for tag and skill pills.
   final TextStyle monoTag;
 
-  /// Monospace style for hero metric numbers and highlights.
+  /// Compact style for hero metric numbers and highlights.
   final TextStyle monoMetric;
 
-  /// Monospace style for the top-bar `MT` monogram.
+  /// Compact style for brand monograms and inverted pill badges.
   final TextStyle monoMonogram;
 
   /// Creates a [PortfolioTextStyles] theme extension.
@@ -34,7 +34,7 @@ class PortfolioTextStyles extends ThemeExtension<PortfolioTextStyles> {
     required this.monoMonogram,
   });
 
-  /// Builds precomputed monospace styles for [colors] and [onPrimary].
+  /// Builds precomputed badge and kicker styles for [colors] and [onPrimary].
   factory PortfolioTextStyles.fromColors({
     required PortfolioColors colors,
     required Color onPrimary,
@@ -43,45 +43,45 @@ class PortfolioTextStyles extends ThemeExtension<PortfolioTextStyles> {
       FontFeature.tabularFigures(),
     ];
     return PortfolioTextStyles(
-      monoEyebrow: GoogleFonts.jetBrainsMono(
+      monoEyebrow: GoogleFonts.googleSans(
         fontSize: 11,
         fontWeight: FontWeight.w600,
-        letterSpacing: 0.8,
+        letterSpacing: 0.9,
         color: colors.badgeText,
         fontFeatures: tabular,
       ),
-      monoKicker: GoogleFonts.jetBrainsMono(
+      monoKicker: GoogleFonts.googleSans(
         fontSize: 12,
         fontWeight: FontWeight.w700,
-        letterSpacing: 1.2,
+        letterSpacing: 1.1,
         color: colors.accent,
         fontFeatures: tabular,
       ),
-      monoPlatform: GoogleFonts.jetBrainsMono(
+      monoPlatform: GoogleFonts.googleSans(
         fontSize: 11,
         fontWeight: FontWeight.w600,
-        letterSpacing: 0.4,
-        color: colors.inkSecondary,
-        fontFeatures: tabular,
-      ),
-      monoTag: GoogleFonts.jetBrainsMono(
-        fontSize: 11,
-        fontWeight: FontWeight.w500,
         letterSpacing: 0.3,
         color: colors.inkSecondary,
         fontFeatures: tabular,
       ),
-      monoMetric: GoogleFonts.jetBrainsMono(
+      monoTag: GoogleFonts.googleSans(
+        fontSize: 11.5,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.2,
+        color: colors.inkSecondary,
+        fontFeatures: tabular,
+      ),
+      monoMetric: GoogleFonts.googleSans(
         fontSize: 15,
         fontWeight: FontWeight.w700,
-        letterSpacing: 0.3,
+        letterSpacing: 0.2,
         color: colors.inkPrimary,
         fontFeatures: tabular,
       ),
-      monoMonogram: GoogleFonts.jetBrainsMono(
+      monoMonogram: GoogleFonts.googleSans(
         fontSize: 13,
         fontWeight: FontWeight.w700,
-        letterSpacing: 0.4,
+        letterSpacing: 0.3,
         color: onPrimary,
         fontFeatures: tabular,
       ),
@@ -142,60 +142,60 @@ class PortfolioTextStyles extends ThemeExtension<PortfolioTextStyles> {
   }
 }
 
-/// Typography scale pairing `Plus Jakarta Sans`, `Inter`, and `JetBrains Mono`.
+/// Editorial typography scale built with `Google Sans` for calm readability.
 abstract final class PortfolioTypography {
   /// Builds the full Material [TextTheme] configured for [colors].
   static TextTheme buildTextTheme(PortfolioColors colors) {
-    final TextTheme interBase = GoogleFonts.interTextTheme();
+    final TextTheme googleSansBase = GoogleFonts.googleSansTextTheme();
     const List<FontFeature> tabular = <FontFeature>[
       FontFeature.tabularFigures(),
     ];
 
-    return interBase.copyWith(
-      displayMedium: GoogleFonts.plusJakartaSans(
+    return googleSansBase.copyWith(
+      displayMedium: GoogleFonts.googleSans(
         fontSize: 44,
-        fontWeight: FontWeight.w800,
+        fontWeight: FontWeight.w700,
         height: 1.12,
-        letterSpacing: -0.8,
+        letterSpacing: -0.6,
         color: colors.inkPrimary,
       ),
-      headlineMedium: GoogleFonts.plusJakartaSans(
+      headlineMedium: GoogleFonts.googleSans(
         fontSize: 28,
-        fontWeight: FontWeight.w700,
-        height: 1.25,
-        letterSpacing: -0.4,
+        fontWeight: FontWeight.w600,
+        height: 1.24,
+        letterSpacing: -0.3,
         color: colors.inkPrimary,
       ),
-      titleLarge: GoogleFonts.plusJakartaSans(
+      titleLarge: GoogleFonts.googleSans(
         fontSize: 20,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
         height: 1.3,
-        letterSpacing: -0.2,
+        letterSpacing: -0.1,
         color: colors.inkPrimary,
       ),
-      titleMedium: GoogleFonts.plusJakartaSans(
+      titleMedium: GoogleFonts.googleSans(
         fontSize: 17,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
         height: 1.35,
         color: colors.inkPrimary,
       ),
-      bodyLarge: GoogleFonts.inter(
+      bodyLarge: GoogleFonts.googleSans(
         fontSize: 16,
         fontWeight: FontWeight.w400,
-        height: 1.6,
+        height: 1.62,
         color: colors.inkSecondary,
         fontFeatures: tabular,
       ),
-      bodyMedium: GoogleFonts.inter(
+      bodyMedium: GoogleFonts.googleSans(
         fontSize: 14,
         fontWeight: FontWeight.w400,
-        height: 1.55,
+        height: 1.56,
         color: colors.inkSecondary,
         fontFeatures: tabular,
       ),
-      labelLarge: GoogleFonts.inter(
+      labelLarge: GoogleFonts.googleSans(
         fontSize: 14,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w500,
         height: 1.2,
         color: colors.inkPrimary,
       ),

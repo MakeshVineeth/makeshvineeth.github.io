@@ -19,7 +19,7 @@ abstract final class PortfolioTheme {
     return _buildTheme(
       brightness: Brightness.dark,
       colors: PortfolioColors.dark,
-      onPrimary: const Color(0xFF082F49),
+      onPrimary: const Color(0xFF10204A),
     );
   }
 
@@ -29,7 +29,8 @@ abstract final class PortfolioTheme {
     required Color onPrimary,
   }) {
     final ColorScheme scheme = ColorScheme.fromSeed(
-      seedColor: colors.accent,
+      seedColor: const Color(0xFF405FAC),
+      secondary: colors.accentSecondary,
       brightness: brightness,
       primary: colors.accent,
       onPrimary: onPrimary,

@@ -17,8 +17,11 @@ class OrgAchievementsSection extends StatelessWidget {
     final PortfolioColors colors = PortfolioColors.of(context);
     final PortfolioTextStyles monoStyles = PortfolioTextStyles.of(context);
     final List<OrgAchievement> achievements = context.select(
-      (PortfolioViewModel vm) => vm.snapshot.orgAchievements,
+      (PortfolioViewModel vm) => vm.visibleAchievements,
     );
+    if (achievements.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
     return MaxWidthSection(
       child: Padding(

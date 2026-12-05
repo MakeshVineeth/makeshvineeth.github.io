@@ -12,6 +12,12 @@ enum SocialLinkKind {
   /// Professional LinkedIn profile.
   linkedIn,
 
+  /// Public X profile.
+  x,
+
+  /// Public GitHub profile.
+  github,
+
   /// Non-interactive copyright notice.
   copyright,
 }

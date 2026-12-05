@@ -302,8 +302,10 @@ class _CardScreenshotPreviewState extends State<_CardScreenshotPreview> {
         itemCount: count,
         onPageChanged: (int index) => setState(() => _currentIndex = index),
         itemBuilder: (BuildContext context, int index) {
+          final ProjectScreenshot shot = widget.screenshots[index];
           return SmoothAssetImage(
-            assetPath: widget.screenshots[index].assetPath,
+            assetPath: shot.assetPath,
+            alignment: shot.alignTop ? Alignment.topCenter : Alignment.center,
             cacheWidth: 640,
             excludeFromSemantics: true,
             placeholderColor: widget.colors.surfaceMuted,

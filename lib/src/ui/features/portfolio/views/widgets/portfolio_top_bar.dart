@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../../../../domain/models/portfolio_section_tab.dart';
 import '../../../../core/theme/portfolio_palette.dart';
-import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/max_width_section.dart';
 import '../../view_models/portfolio_view_model.dart';
 
@@ -25,7 +24,6 @@ class PortfolioTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final PortfolioColors colors = PortfolioColors.of(context);
-    final PortfolioTextStyles monoStyles = PortfolioTextStyles.of(context);
     final String brandName = context.select(
       (PortfolioViewModel vm) => vm.snapshot.brandName,
     );
@@ -51,11 +49,7 @@ class PortfolioTopBar extends StatelessWidget {
         child: Row(
           children: <Widget>[
             Expanded(
-              child: _BrandBadge(
-                brandName: brandName,
-                colors: colors,
-                monoMonogram: monoStyles.monoMonogram,
-              ),
+              child: _BrandBadge(brandName: brandName, colors: colors),
             ),
             if (showInlineTabs) ...<Widget>[
               _TopTabBar(
@@ -67,8 +61,9 @@ class PortfolioTopBar extends StatelessWidget {
             ],
             if (showContactLink) ...<Widget>[
               Semantics(
-                hint: 'Opens email client',
+                hint: 'Opens contact options',
                 child: TextButton(
+                  key: const ValueKey<String>('nav-contact-button'),
                   onPressed: onContactPressed,
                   style: TextButton.styleFrom(
                     minimumSize: const Size(48, 48),
@@ -248,13 +243,8 @@ class _ThemeModeMenuButton extends StatelessWidget {
 class _BrandBadge extends StatelessWidget {
   final String brandName;
   final PortfolioColors colors;
-  final TextStyle monoMonogram;
 
-  const new({
-    required this.brandName,
-    required this.colors,
-    required this.monoMonogram,
-  });
+  const new({required this.brandName, required this.colors});
 
   @override
   Widget build(BuildContext context) {
@@ -263,14 +253,19 @@ class _BrandBadge extends StatelessWidget {
       children: <Widget>[
         ExcludeSemantics(
           child: Container(
-            constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            alignment: Alignment.center,
+            width: 36,
+            height: 36,
             decoration: BoxDecoration(
-              color: colors.accent,
               borderRadius: BorderRadius.circular(9),
+              border: Border.all(color: colors.border),
             ),
-            child: Text('MT', style: monoMonogram),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.asset(
+                'assets/logos/makeshtech-logo.png',
+                fit: BoxFit.cover,
+              ),
+            ),
           ),
         ),
         const SizedBox(width: 10),

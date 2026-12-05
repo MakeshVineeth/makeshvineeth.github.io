@@ -8,6 +8,9 @@ class SmoothAssetImage extends StatefulWidget {
   /// How the decoded image should be inscribed into the allocated bounds.
   final BoxFit fit;
 
+  /// Alignment used when cropping the decoded image within its bounds.
+  final AlignmentGeometry alignment;
+
   /// Optional decoded horizontal cache width for scroll performance.
   final int? cacheWidth;
 
@@ -24,6 +27,7 @@ class SmoothAssetImage extends StatefulWidget {
   const new({
     required this.assetPath,
     this.fit = BoxFit.cover,
+    this.alignment = Alignment.center,
     this.cacheWidth,
     this.semanticLabel,
     this.excludeFromSemantics = false,
@@ -116,6 +120,7 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
           Image.asset(
             widget.assetPath,
             fit: widget.fit,
+            alignment: widget.alignment,
             cacheWidth: widget.cacheWidth,
             gaplessPlayback: true,
             semanticLabel: widget.semanticLabel,

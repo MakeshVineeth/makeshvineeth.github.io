@@ -1,7 +1,7 @@
 name: makesh_gitpage
 description: MakeshTech Hub — Software Engineering Portfolio & Projects.
 publish_to: 'none'
-version: 7.0.0+9
+version: 8.0.0+10
 
 environment:
   sdk: ^3.13.0
@@ -22,5 +22,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/certs/
     - assets/logos/
     - assets/screenshots/

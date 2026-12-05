@@ -67,6 +67,10 @@ class ProjectsShowcaseSliver extends StatelessWidget {
         .scale(1.0)
         .clamp(1.0, 1.8);
 
+    if (projects.isEmpty) {
+      return const SliverToBoxAdapter(child: _EmptyProjectsSearchState());
+    }
+
     return SliverLayoutBuilder(
       builder: (BuildContext context, SliverConstraints constraints) {
         final double width = constraints.crossAxisExtent;
@@ -219,6 +223,55 @@ class _CategoryFilterBar extends StatelessWidget {
             );
           })
           .toList(growable: false),
+    );
+  }
+}
+
+class _EmptyProjectsSearchState extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final PortfolioColors colors = PortfolioColors.of(context);
+    final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
+
+    return MaxWidthSection(
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 56),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(28),
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: colors.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                'No matching projects in this view.',
+                style: Theme.of(context).textTheme.titleMedium
+                    ?.copyWith(color: colors.inkPrimary),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Try clearing your search or switching category filters.',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              const SizedBox(height: 14),
+              OutlinedButton.icon(
+                onPressed: viewModel.clearSearchQuery,
+                icon: const Icon(Icons.close_rounded, size: 16),
+                label: const Text('Clear search'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

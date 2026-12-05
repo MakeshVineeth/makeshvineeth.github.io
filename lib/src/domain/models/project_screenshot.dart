@@ -6,6 +6,13 @@ class ProjectScreenshot {
   /// Concise screen caption displayed inside the gallery viewer.
   final String caption;
 
+  /// Whether preview cards should crop from the top edge instead of centering.
+  final bool alignTop;
+
   /// Creates an immutable [ProjectScreenshot].
-  const new({required this.assetPath, required this.caption});
+  const new({
+    required this.assetPath,
+    required this.caption,
+    this.alignTop = false,
+  });
 }

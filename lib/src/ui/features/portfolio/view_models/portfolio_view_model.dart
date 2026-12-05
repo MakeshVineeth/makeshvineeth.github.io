@@ -2,15 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/diagnostics/app_diagnostics.dart';
 import '../../../../core/security/url_security_policy.dart';
+import '../../../../domain/models/career_milestone.dart';
+import '../../../../domain/models/certification_entry.dart';
 import '../../../../domain/models/launch_outcome.dart';
+import '../../../../domain/models/org_achievement.dart';
 import '../../../../domain/models/portfolio_section_tab.dart';
 import '../../../../domain/models/portfolio_snapshot.dart';
 import '../../../../domain/models/project_category.dart';
 import '../../../../domain/models/project_entry.dart';
+import '../../../../domain/models/skill_category_group.dart';
 import '../../../../domain/repositories/portfolio_catalog_repository.dart';
 import '../../../../domain/services/external_link_gateway.dart';
+import '../../../../domain/services/fuzzy_search_engine.dart';
 
-/// ViewModel managing portfolio filtering, theme mode, and outbound navigation.
+/// ViewModel managing portfolio filtering, fuzzy search, theme, and links.
 class PortfolioViewModel extends ChangeNotifier {
   final PortfolioCatalogRepository _repository;
   final ExternalLinkGateway _linkGateway;
@@ -18,6 +23,7 @@ class PortfolioViewModel extends ChangeNotifier {
   PortfolioSnapshot _snapshot;
   PortfolioSectionTab _activeTab = PortfolioSectionTab.projects;
   ProjectCategory _selectedCategory = ProjectCategory.all;
+  String _searchQuery = '';
   ThemeMode _themeMode;
 
   /// Creates a [PortfolioViewModel] backed by [_repository] and [_linkGateway].
@@ -37,17 +43,77 @@ class PortfolioViewModel extends ChangeNotifier {
   /// Currently active project filter category.
   ProjectCategory get selectedCategory => _selectedCategory;
 
+  /// Active fuzzy search text entered by the visitor.
+  String get searchQuery => _searchQuery;
+
+  /// Whether a non-blank fuzzy search filter is currently applied.
+  bool get hasSearchQuery => _searchQuery.trim().isNotEmpty;
+
   /// Active theme mode (`system`, `light`, or `dark`).
   ThemeMode get themeMode => _themeMode;
 
-  /// Projects matching [selectedCategory].
+  /// Projects matching both [selectedCategory] and [searchQuery].
   List<ProjectEntry> get visibleProjects {
-    if (_selectedCategory == ProjectCategory.all) {
-      return _snapshot.projects;
-    }
-    return _snapshot.projects
-        .where((ProjectEntry entry) => entry.matchesCategory(_selectedCategory))
-        .toList(growable: false);
+    final List<ProjectEntry> scoped = _selectedCategory == ProjectCategory.all
+        ? _snapshot.projects
+        : _snapshot.projects
+              .where(
+                (ProjectEntry entry) =>
+                    entry.matchesCategory(_selectedCategory),
+              )
+              .toList(growable: false);
+    return FuzzySearchEngine.filterAndRank<ProjectEntry>(
+      query: _searchQuery,
+      items: scoped,
+      fieldExtractor: _projectFields,
+    );
+  }
+
+  /// Career and academic milestones matching [searchQuery].
+  List<CareerMilestone> get visibleMilestones {
+    return FuzzySearchEngine.filterAndRank<CareerMilestone>(
+      query: _searchQuery,
+      items: _snapshot.careerMilestones,
+      fieldExtractor: _milestoneFields,
+    );
+  }
+
+  /// Organizational achievements matching [searchQuery].
+  List<OrgAchievement> get visibleAchievements {
+    return FuzzySearchEngine.filterAndRank<OrgAchievement>(
+      query: _searchQuery,
+      items: _snapshot.orgAchievements,
+      fieldExtractor: _achievementFields,
+    );
+  }
+
+  /// Skill categories matching [searchQuery].
+  List<SkillCategoryGroup> get visibleSkillCategories {
+    return FuzzySearchEngine.filterAndRank<SkillCategoryGroup>(
+      query: _searchQuery,
+      items: _snapshot.skillCategories,
+      fieldExtractor: _skillCategoryFields,
+    );
+  }
+
+  /// Verified certifications matching [searchQuery].
+  List<CertificationEntry> get visibleCertifications {
+    return FuzzySearchEngine.filterAndRank<CertificationEntry>(
+      query: _searchQuery,
+      items: _snapshot.certifications,
+      fieldExtractor: _certificationFields,
+    );
+  }
+
+  /// Returns total fuzzy search matches belonging to [tab].
+  int searchMatchCountForTab(PortfolioSectionTab tab) {
+    return switch (tab) {
+      PortfolioSectionTab.projects => visibleProjects.length,
+      PortfolioSectionTab.experience =>
+        visibleMilestones.length + visibleAchievements.length,
+      PortfolioSectionTab.skills =>
+        visibleSkillCategories.length + visibleCertifications.length,
+    };
   }
 
   /// Returns the number of projects belonging to [category].
@@ -76,6 +142,20 @@ class PortfolioViewModel extends ChangeNotifier {
     }
     _selectedCategory = category;
     notifyListeners();
+  }
+
+  /// Updates the active fuzzy [searchQuery] and notifies listeners.
+  void setSearchQuery(String query) {
+    if (_searchQuery == query) {
+      return;
+    }
+    _searchQuery = query;
+    notifyListeners();
+  }
+
+  /// Clears the active search query if non-empty.
+  void clearSearchQuery() {
+    setSearchQuery('');
   }
 
   /// Updates the active [ThemeMode] to [mode] and notifies listeners.
@@ -122,4 +202,38 @@ class PortfolioViewModel extends ChangeNotifier {
     }
     return outcome;
   }
+
+  static List<String> _projectFields(ProjectEntry project) => <String>[
+    project.title,
+    ...project.tags,
+    project.platformLabel,
+    project.summary,
+  ];
+
+  static List<String> _milestoneFields(CareerMilestone milestone) => <String>[
+    milestone.roleTitle,
+    milestone.organization,
+    if (milestone.officialTitle != null) milestone.officialTitle!,
+    milestone.periodLabel,
+    milestone.summary,
+    ...milestone.highlights,
+  ];
+
+  static List<String> _achievementFields(OrgAchievement achievement) =>
+      <String>[
+        achievement.title,
+        achievement.metric,
+        achievement.categoryTag,
+        achievement.organization,
+        achievement.impact,
+      ];
+
+  static List<String> _skillCategoryFields(SkillCategoryGroup group) =>
+      <String>[group.title, ...group.skills, group.subtitle];
+
+  static List<String> _certificationFields(CertificationEntry cert) => <String>[
+    cert.title,
+    cert.issuer,
+    if (cert.issuedDate != null) cert.issuedDate!,
+  ];
 }

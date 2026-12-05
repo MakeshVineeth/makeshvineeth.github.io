@@ -108,6 +108,31 @@ void main() {
       },
     );
 
+    test('filters projects, career, and skills using fuzzy search', () {
+      expect(viewModel.hasSearchQuery, isFalse);
+      viewModel.setSearchQuery('contor');
+      expect(viewModel.hasSearchQuery, isTrue);
+      expect(viewModel.visibleProjects.length, 1);
+      expect(viewModel.visibleProjects.first.id, 'contourgen');
+
+      viewModel.setSearchQuery('a2ui');
+      expect(
+        viewModel.searchMatchCountForTab(PortfolioSectionTab.skills),
+        greaterThan(0),
+      );
+      expect(viewModel.visibleSkillCategories.first.id, 'ai-native-dev');
+
+      viewModel.setSearchQuery('senior associate');
+      expect(
+        viewModel.visibleMilestones.any((m) => m.id == 'saxo-senior-associate'),
+        isTrue,
+      );
+
+      viewModel.clearSearchQuery();
+      expect(viewModel.hasSearchQuery, isFalse);
+      expect(viewModel.visibleProjects.length, 7);
+    });
+
     test('reloadPortfolio notifies listeners', () {
       int count = 0;
       viewModel.addListener(() => count++);

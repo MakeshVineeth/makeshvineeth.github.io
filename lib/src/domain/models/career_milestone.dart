@@ -51,6 +51,18 @@ class CareerMilestone {
   /// Classification separating corporate work roles from university degrees.
   final CareerMilestoneKind kind;
 
+  /// Numeric start year used for chronological alignment across tracks.
+  final int startYear;
+
+  /// Numeric start month (1–12) used for chronological ordering.
+  final int startMonth;
+
+  /// Optional numeric end year (`null` when role is current).
+  final int? endYear;
+
+  /// Optional numeric end month (`null` when role is current).
+  final int? endMonth;
+
   /// Creates an immutable [CareerMilestone].
   const new({
     required this.id,
@@ -65,6 +77,10 @@ class CareerMilestone {
     required this.summary,
     required this.highlights,
     required this.kind,
+    required this.startYear,
+    required this.startMonth,
+    this.endYear,
+    this.endMonth,
     this.officialTitle,
     this.promotionBadge,
   });

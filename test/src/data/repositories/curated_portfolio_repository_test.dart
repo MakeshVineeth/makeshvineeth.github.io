@@ -4,14 +4,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:makesh_gitpage/src/core/security/url_security_policy.dart';
 import 'package:makesh_gitpage/src/data/repositories/curated_portfolio_repository.dart';
 import 'package:makesh_gitpage/src/domain/models/career_milestone.dart';
+import 'package:makesh_gitpage/src/domain/models/certification_entry.dart';
 import 'package:makesh_gitpage/src/domain/models/portfolio_snapshot.dart';
 import 'package:makesh_gitpage/src/domain/models/project_category.dart';
 import 'package:makesh_gitpage/src/domain/models/project_entry.dart';
 import 'package:makesh_gitpage/src/domain/models/project_screenshot.dart';
+import 'package:makesh_gitpage/src/domain/models/social_link.dart';
 
 void main() {
   group('CuratedPortfolioRepository', () {
-    test('returns all 7 flagship projects, screenshots, career timeline, and skills', () {
+    test('returns 7 flagship projects, split career milestones, A2UI/AGUI/OutSystems skills, certs, and social links', () {
       const CuratedPortfolioRepository repository =
           CuratedPortfolioRepository();
       final PortfolioSnapshot snapshot = repository.loadPortfolio();
@@ -20,11 +22,40 @@ void main() {
       expect(snapshot.brandName, 'MakeshTech');
       expect(snapshot.engineerName, 'Vineeth Makesh');
       expect(snapshot.projects.length, 7);
-      expect(snapshot.careerMilestones.length, 5);
+      expect(snapshot.careerMilestones.length, 6);
       expect(snapshot.orgAchievements.length, 8);
       expect(snapshot.skillCategories.length, 9);
-      expect(snapshot.certifications.length, 2);
-      expect(snapshot.socialLinks.length, 5);
+      expect(snapshot.certifications.length, 3);
+      expect(snapshot.socialLinks.length, 7);
+      expect(File('assets/logos/makeshtech-logo.png').existsSync(), isTrue);
+
+      expect(
+        snapshot.careerMilestones.any(
+          (CareerMilestone m) =>
+              m.id == 'saxo-senior-associate' &&
+              m.roleTitle == 'Senior Associate Software Developer' &&
+              m.periodLabel == 'Jul 2026 – Present',
+        ),
+        isTrue,
+      );
+      expect(
+        snapshot.careerMilestones.any(
+          (CareerMilestone m) =>
+              m.id == 'saxo-associate' &&
+              m.roleTitle == 'Associate Software Developer' &&
+              m.periodLabel == 'Jul 2025 – Jun 2026',
+        ),
+        isTrue,
+      );
+
+      final List<String> allSkills = snapshot.skillCategories
+          .expand((g) => g.skills)
+          .toList();
+      expect(
+        allSkills,
+        containsAll(<String>['A2UI', 'AG-UI (AGUI)', 'OutSystems (O11)']),
+      );
+
       expect(
         snapshot.projects
             .where(
@@ -49,6 +80,10 @@ void main() {
             )
             .length,
         6,
+      );
+      expect(
+        snapshot.socialLinks.any((SocialLink s) => s.kind == SocialLinkKind.x),
+        isTrue,
       );
       expect(snapshot.socialLinks.last.label, '© 2026 MakeshTech Inc.');
       expect(snapshot.socialLinks.last.isNavigable, isFalse);
@@ -100,6 +135,23 @@ void main() {
           isNotNull,
           reason: 'Invalid org URL ${milestone.organizationUrl}',
         );
+      }
+
+      for (final CertificationEntry cert in snapshot.certifications) {
+        if (cert.imageAssetPath != null) {
+          expect(
+            File(cert.imageAssetPath!).existsSync(),
+            isTrue,
+            reason: 'Missing cert image ${cert.imageAssetPath}',
+          );
+        }
+        if (cert.credentialUrl != null) {
+          expect(
+            UrlSecurityPolicy.parseAllowedUri(cert.credentialUrl!),
+            isNotNull,
+            reason: 'Invalid credential URL ${cert.credentialUrl}',
+          );
+        }
       }
     });
   });

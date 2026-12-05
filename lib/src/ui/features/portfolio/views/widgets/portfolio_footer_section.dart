@@ -39,13 +39,30 @@ class PortfolioFooterSection extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Semantics(
-                  header: true,
-                  child: Text(
-                    brandName,
-                    style: Theme.of(context).textTheme.titleLarge
-                        ?.copyWith(color: colors.footerText),
-                  ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    ExcludeSemantics(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.asset(
+                          'assets/logos/makeshtech-logo.png',
+                          width: 28,
+                          height: 28,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        brandName,
+                        style: Theme.of(context).textTheme.titleLarge
+                            ?.copyWith(color: colors.footerText),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -97,6 +114,8 @@ class _FooterActionButton extends StatelessWidget {
       SocialLinkKind.privacy => Icons.shield_outlined,
       SocialLinkKind.playStore => Icons.shop_outlined,
       SocialLinkKind.linkedIn => Icons.work_outline_rounded,
+      SocialLinkKind.x => Icons.alternate_email_rounded,
+      SocialLinkKind.github => Icons.code_rounded,
       SocialLinkKind.copyright => Icons.copyright_rounded,
     };
   }

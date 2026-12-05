@@ -4,13 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../domain/models/portfolio_section_tab.dart';
-import '../../../../domain/models/social_link.dart';
 import '../../../core/theme/portfolio_palette.dart';
+import '../../../core/widgets/scroll_jump_controls.dart';
+import '../../../core/widgets/smooth_wheel_scroll_wrapper.dart';
 import '../view_models/portfolio_view_model.dart';
 import 'widgets/career_timeline_section.dart';
+import 'widgets/contact_options_dialog.dart';
 import 'widgets/org_achievements_section.dart';
 import 'widgets/portfolio_footer_section.dart';
 import 'widgets/portfolio_hero_section.dart';
+import 'widgets/portfolio_search_bar.dart';
 import 'widgets/portfolio_top_bar.dart';
 import 'widgets/projects_showcase_section.dart';
 import 'widgets/skills_matrix_section.dart';
@@ -39,7 +42,8 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
     if (viewModel.activeTab != tab) {
       viewModel.selectTab(tab);
     }
-    if (_scrollController.hasClients && _scrollController.offset > 0) {
+    if (_scrollController.positions.length == 1 &&
+        _scrollController.offset > 0) {
       _scrollController.jumpTo(0);
     }
   }
@@ -61,13 +65,13 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
     );
   }
 
-  void _openContactLink() {
-    final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
-    final Iterable<SocialLink> emailLinks = viewModel.snapshot.socialLinks
-        .where((SocialLink link) => link.kind == SocialLinkKind.email);
-    if (emailLinks.isNotEmpty) {
-      unawaited(viewModel.openExternalLink(emailLinks.first.url));
-    }
+  void _openContactDialog() {
+    unawaited(
+      ContactOptionsDialog.show(
+        context,
+        viewModel: context.read<PortfolioViewModel>(),
+      ),
+    );
   }
 
   List<Widget> _buildTabSlivers(PortfolioSectionTab activeTab) {
@@ -108,20 +112,37 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
               onSelectTab: _selectTab,
             )
           : null,
-      body: Scrollbar(
-        controller: _scrollController,
-        thumbVisibility: true,
-        child: CustomScrollView(
-          controller: _scrollController,
-          slivers: <Widget>[
-            PortfolioTopBar(
-              onSelectTab: _selectTab,
-              onContactPressed: _openContactLink,
+      body: Stack(
+        children: <Widget>[
+          Scrollbar(
+            controller: _scrollController,
+            thumbVisibility: true,
+            child: SmoothWheelScrollWrapper(
+              controller: _scrollController,
+              child: CustomScrollView(
+                controller: _scrollController,
+                scrollCacheExtent: const ScrollCacheExtent.pixels(720),
+                slivers: <Widget>[
+                  PortfolioTopBar(
+                    onSelectTab: _selectTab,
+                    onContactPressed: _openContactDialog,
+                  ),
+                  SliverToBoxAdapter(
+                    child: PortfolioSearchBar(onSelectTab: _selectTab),
+                  ),
+                  ..._buildTabSlivers(activeTab),
+                  const SliverToBoxAdapter(child: PortfolioFooterSection()),
+                ],
+              ),
             ),
-            ..._buildTabSlivers(activeTab),
-            const SliverToBoxAdapter(child: PortfolioFooterSection()),
-          ],
-        ),
+          ),
+          if (!useBottomNav)
+            Positioned(
+              right: 20,
+              bottom: 20,
+              child: ScrollJumpControls(controller: _scrollController),
+            ),
+        ],
       ),
     );
   }
