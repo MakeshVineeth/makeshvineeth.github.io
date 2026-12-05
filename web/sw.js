@@ -1,4 +1,4 @@
-const CACHE_NAME = 'makeshtech-hub-v9-8-0';
+const CACHE_NAME = 'makeshtech-hub-v9-8-1';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());

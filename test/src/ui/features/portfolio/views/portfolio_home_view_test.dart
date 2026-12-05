@@ -80,7 +80,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('9 outcomes'), findsOneWidget);
         expect(find.text('6 certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.8.0)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.8.1)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(
@@ -443,11 +443,19 @@ void main() {
         final Finder searchField = find.byKey(
           const ValueKey<String>('portfolio-search-input'),
         );
+        final double heroDyBeforeDropdown = tester
+            .getTopLeft(find.text('Explore projects'))
+            .dy;
         await tester.tap(searchField);
         await tester.pumpAndSettle();
         expect(
           find.byKey(const ValueKey<String>('portfolio-search-dropdown')),
           findsOneWidget,
+        );
+        // Floating overlay dropdown must cause zero vertical layout shift below the bar
+        expect(
+          tester.getTopLeft(find.text('Explore projects')).dy,
+          heroDyBeforeDropdown,
         );
         await tester.enterText(searchField, 'contor');
         await tester.testTextInput.receiveAction(TextInputAction.search);

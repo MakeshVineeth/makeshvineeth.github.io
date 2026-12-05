@@ -25,6 +25,9 @@ class PortfolioSearchBar extends StatefulWidget {
 class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focusNode = FocusNode();
+  final LayerLink _searchFieldLink = LayerLink();
+  final OverlayPortalController _overlayController = OverlayPortalController();
+  static const Object _tapRegionGroupId = 'portfolio-search-bar';
   Timer? _hintTimer;
   int _hintIndex = 0;
   bool _isDropdownOpen = false;
@@ -64,7 +67,24 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
     if (!mounted) {
       return;
     }
-    setState(() => _isDropdownOpen = _focusNode.hasFocus);
+    final bool shouldOpen = _focusNode.hasFocus;
+    if (shouldOpen == _isDropdownOpen) {
+      return;
+    }
+    setState(() => _isDropdownOpen = shouldOpen);
+    if (shouldOpen) {
+      _overlayController.show();
+    } else {
+      _overlayController.hide();
+    }
+  }
+
+  void _closeDropdown() {
+    _focusNode.unfocus();
+    if (_isDropdownOpen && mounted) {
+      setState(() => _isDropdownOpen = false);
+      _overlayController.hide();
+    }
   }
 
   void _syncHintTimer({required bool disableAnimations}) {
@@ -109,7 +129,7 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
     vm
       ..setSearchQuery(value)
       ..recordRecentSearch(value);
-    _focusNode.unfocus();
+    _closeDropdown();
   }
 
   void _selectSuggestion(SearchSuggestion suggestion) {
@@ -120,7 +140,7 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
       selection: TextSelection.collapsed(offset: suggestion.query.length),
     );
     vm.applySearchSuggestion(suggestion);
-    _focusNode.unfocus();
+    _closeDropdown();
     if (suggestion.targetTab != previousTab) {
       widget.onSelectTab(suggestion.targetTab);
     }
@@ -151,132 +171,190 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
       child: Padding(
         padding: const EdgeInsets.only(top: 16),
         child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 580),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Semantics(
-                  textField: true,
-                  label: 'Fuzzy search across projects, experience, skills, and quick facts',
-                  child: DecoratedBox(
-                    key: const ValueKey<String>('portfolio-search-container'),
-                    decoration: BoxDecoration(
-                      color: colors.surface,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: hasQuery || _isDropdownOpen
-                            ? colors.accent
-                            : colors.border,
-                        width: hasQuery || _isDropdownOpen ? 1.4 : 1.0,
+          child: LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              final double dropdownWidth = constraints.maxWidth.clamp(
+                0.0,
+                580.0,
+              );
+              return ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 580),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    TapRegion(
+                      groupId: _tapRegionGroupId,
+                      onTapOutside: (_) => _closeDropdown(),
+                      child: CompositedTransformTarget(
+                        link: _searchFieldLink,
+                        child: OverlayPortal(
+                          controller: _overlayController,
+                          overlayChildBuilder: (BuildContext overlayContext) {
+                            if (!_isDropdownOpen || suggestions.isEmpty) {
+                              return const SizedBox.shrink();
+                            }
+                            return CompositedTransformFollower(
+                              link: _searchFieldLink,
+                              showWhenUnlinked: false,
+                              targetAnchor: Alignment.bottomLeft,
+                              offset: const Offset(0, 2),
+                              child: Align(
+                                alignment: Alignment.topLeft,
+                                child: TapRegion(
+                                  groupId: _tapRegionGroupId,
+                                  child: SizedBox(
+                                    width: dropdownWidth,
+                                    child: ConstrainedBox(
+                                      constraints: const BoxConstraints(
+                                        maxHeight: 360,
+                                      ),
+                                      child: SingleChildScrollView(
+                                        child: _SearchSuggestionDropdown(
+                                          suggestions: suggestions,
+                                          colors: colors,
+                                          styles: styles,
+                                          onSelect: _selectSuggestion,
+                                          onRemoveRecent: vm.removeRecentSearch,
+                                          onClose: _closeDropdown,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                          child: Semantics(
+                            textField: true,
+                            label: 'Fuzzy search across projects, experience, skills, and quick facts',
+                            child: DecoratedBox(
+                              key: const ValueKey<String>(
+                                'portfolio-search-container',
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.surface,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(
+                                  color: hasQuery || _isDropdownOpen
+                                      ? colors.accent
+                                      : colors.border,
+                                  width: hasQuery || _isDropdownOpen
+                                      ? 1.4
+                                      : 1.0,
+                                ),
+                              ),
+                              child: Row(
+                                children: <Widget>[
+                                  const SizedBox(width: 14),
+                                  ExcludeSemantics(
+                                    child: Icon(
+                                      Icons.search_rounded,
+                                      size: 20,
+                                      color: hasQuery || _isDropdownOpen
+                                          ? colors.accent
+                                          : colors.inkSecondary,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Stack(
+                                      alignment: Alignment.centerLeft,
+                                      children: <Widget>[
+                                        if (_controller.text.isEmpty &&
+                                            hints.isNotEmpty)
+                                          Positioned.fill(
+                                            child: _buildAnimatedHint(
+                                              context,
+                                              colors,
+                                              hints: hints,
+                                              disableAnimations:
+                                                  disableAnimations,
+                                            ),
+                                          ),
+                                        TextField(
+                                          key: const ValueKey<String>(
+                                            'portfolio-search-input',
+                                          ),
+                                          controller: _controller,
+                                          focusNode: _focusNode,
+                                          textInputAction:
+                                              TextInputAction.search,
+                                          onChanged: vm.setSearchQuery,
+                                          onSubmitted: _submitSearch,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium
+                                              ?.copyWith(
+                                                color: colors.inkPrimary,
+                                              ),
+                                          decoration: const InputDecoration(
+                                            border: InputBorder.none,
+                                            isDense: true,
+                                            contentPadding:
+                                                EdgeInsets.symmetric(
+                                                  vertical: 14,
+                                                ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  if (hasQuery) ...<Widget>[
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 9,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: colors.badgeBg,
+                                        borderRadius: BorderRadius.circular(
+                                          999,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        '$activeCount in ${activeTab.label}',
+                                        style: styles.monoTag.copyWith(
+                                          color: colors.badgeText,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                    IconButton(
+                                      key: const ValueKey<String>(
+                                        'portfolio-search-clear',
+                                      ),
+                                      tooltip: 'Clear search',
+                                      onPressed: _clearSearch,
+                                      icon: Icon(
+                                        Icons.close_rounded,
+                                        size: 19,
+                                        color: colors.inkPrimary,
+                                      ),
+                                      style: IconButton.styleFrom(
+                                        minimumSize: const Size(48, 48),
+                                      ),
+                                    ),
+                                  ] else
+                                    const SizedBox(width: 12),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                    child: Row(
-                      children: <Widget>[
-                        const SizedBox(width: 14),
-                        ExcludeSemantics(
-                          child: Icon(
-                            Icons.search_rounded,
-                            size: 20,
-                            color: hasQuery || _isDropdownOpen
-                                ? colors.accent
-                                : colors.inkSecondary,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Stack(
-                            alignment: Alignment.centerLeft,
-                            children: <Widget>[
-                              if (_controller.text.isEmpty && hints.isNotEmpty)
-                                Positioned.fill(
-                                  child: _buildAnimatedHint(
-                                    context,
-                                    colors,
-                                    hints: hints,
-                                    disableAnimations: disableAnimations,
-                                  ),
-                                ),
-                              TextField(
-                                key: const ValueKey<String>(
-                                  'portfolio-search-input',
-                                ),
-                                controller: _controller,
-                                focusNode: _focusNode,
-                                textInputAction: TextInputAction.search,
-                                onChanged: vm.setSearchQuery,
-                                onSubmitted: _submitSearch,
-                                style: Theme.of(context).textTheme.bodyMedium
-                                    ?.copyWith(color: colors.inkPrimary),
-                                decoration: const InputDecoration(
-                                  border: InputBorder.none,
-                                  isDense: true,
-                                  contentPadding: EdgeInsets.symmetric(
-                                    vertical: 14,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (hasQuery) ...<Widget>[
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 9,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: colors.badgeBg,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Text(
-                              '$activeCount in ${activeTab.label}',
-                              style: styles.monoTag.copyWith(
-                                color: colors.badgeText,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                          IconButton(
-                            key: const ValueKey<String>(
-                              'portfolio-search-clear',
-                            ),
-                            tooltip: 'Clear search',
-                            onPressed: _clearSearch,
-                            icon: Icon(
-                              Icons.close_rounded,
-                              size: 19,
-                              color: colors.inkPrimary,
-                            ),
-                            style: IconButton.styleFrom(
-                              minimumSize: const Size(48, 48),
-                            ),
-                          ),
-                        ] else
-                          const SizedBox(width: 12),
-                      ],
-                    ),
-                  ),
+                    if (hasQuery)
+                      _buildCrossTabSuggestions(
+                        context,
+                        vm,
+                        activeTab,
+                        colors,
+                        styles,
+                      ),
+                  ],
                 ),
-                if (_isDropdownOpen && suggestions.isNotEmpty)
-                  _SearchSuggestionDropdown(
-                    suggestions: suggestions,
-                    colors: colors,
-                    styles: styles,
-                    onSelect: _selectSuggestion,
-                    onRemoveRecent: vm.removeRecentSearch,
-                    onClose: _focusNode.unfocus,
-                  ),
-                if (hasQuery)
-                  _buildCrossTabSuggestions(
-                    context,
-                    vm,
-                    activeTab,
-                    colors,
-                    styles,
-                  ),
-              ],
-            ),
+              );
+            },
           ),
         ),
       ),

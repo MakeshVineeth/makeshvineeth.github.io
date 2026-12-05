@@ -58,7 +58,9 @@ final class SearchSuggestionEngine {
 
   /// Generates rotating placeholder hint strings from top ranked suggestions.
   static List<String> buildPlaceholderHints(PortfolioSnapshot snapshot) {
-    final List<SearchSuggestion> ranked = buildRankedSuggestions(snapshot);
+    final List<SearchSuggestion> ranked = buildRankedSuggestions(snapshot)
+        .where((SearchSuggestion s) => s.query.length <= 20)
+        .toList(growable: false);
     if (ranked.isEmpty) {
       return const <String>['Search projects, experience, skills, or facts…'];
     }
