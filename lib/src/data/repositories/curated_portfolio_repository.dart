@@ -31,12 +31,13 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         'Built for engineers, surveyors, and everyday utility.',
       ],
       releaseMetadata: ReleaseMetadata(
-        siteVersion: '9.0.0',
+        siteVersion: '9.1.0',
         siteUpdatedLabel: 'Dec 5, 2026',
         resumeFileName: 'Vineeth_Makesh_Resume_Nov-2026.pdf',
         resumeUpdatedLabel: 'Nov 27, 2026',
         resumeViewUrl: 'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',
         resumeDownloadUrl: 'https://drive.google.com/uc?export=download&id=1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7',
+        resumePreviewPages: <String>['assets/resume/resume-page-1.webp'],
       ),
       projects: <ProjectEntry>[
         ProjectEntry(

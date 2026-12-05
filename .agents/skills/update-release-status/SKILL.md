@@ -26,6 +26,7 @@ Follow these steps whenever publishing a new portfolio build or refreshing resum
      - `resumeUpdatedLabel`: formatted `modifiedTime` (`MMM d, yyyy`)
      - `resumeViewUrl`: `https://drive.google.com/file/d/<FILE_ID>/view?usp=drivesdk`
      - `resumeDownloadUrl`: `https://drive.google.com/uc?export=download&id=<FILE_ID>`
+     - Regenerate high-DPI `assets/resume/resume-page-*.webp` previews from the downloaded PDF whenever the resume updates so the in-app PDF viewer stays synced.
    - **Privacy Rule**: Never commit private Google Drive folder IDs or personal email addresses outside the `mailto:makeshvineeth9@gmail.com` allowlist.
 3. **Verify**:
    - Run `.agents/skills/pii-scan/SKILL.md` across all tracked files.

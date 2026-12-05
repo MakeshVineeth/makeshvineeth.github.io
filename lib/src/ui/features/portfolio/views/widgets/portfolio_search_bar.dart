@@ -236,7 +236,7 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
     return IgnorePointer(
       child: ExcludeSemantics(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 14),
+          padding: const EdgeInsets.symmetric(vertical: 6),
           child: ClipRect(
             child: AnimatedSwitcher(
               duration: disableAnimations

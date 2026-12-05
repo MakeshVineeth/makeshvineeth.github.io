@@ -1,6 +1,9 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
-/// Non-blocking image loader with a gentle shimmer placeholder and fade-in reveal.
+/// Non-blocking image loader with shimmer placeholder, retry recovery, and reveal.
 class SmoothAssetImage extends StatefulWidget {
   /// Relative asset path passed to [Image.asset].
   final String assetPath;
@@ -11,7 +14,7 @@ class SmoothAssetImage extends StatefulWidget {
   /// Alignment used when cropping the decoded image within its bounds.
   final AlignmentGeometry alignment;
 
-  /// Optional decoded horizontal cache width for scroll performance.
+  /// Optional decoded horizontal cache width for native scroll performance.
   final int? cacheWidth;
 
   /// Optional accessible description of the rendered image.
@@ -41,8 +44,13 @@ class SmoothAssetImage extends StatefulWidget {
 
 class _SmoothAssetImageState extends State<SmoothAssetImage>
     with SingleTickerProviderStateMixin {
+  static const int _maxAutoRetries = 2;
+
   late final AnimationController _shimmerController;
+  Timer? _retryTimer;
+  int _retryAttempt = 0;
   bool _isLoaded = false;
+  bool _hasTerminalError = false;
 
   @override
   void initState() {
@@ -56,7 +64,9 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_isLoaded || MediaQuery.disableAnimationsOf(context)) {
+    if (_isLoaded ||
+        _hasTerminalError ||
+        MediaQuery.disableAnimationsOf(context)) {
       _shimmerController.stop();
     } else if (!_shimmerController.isAnimating) {
       _shimmerController.repeat();
@@ -67,7 +77,10 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
   void didUpdateWidget(SmoothAssetImage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.assetPath != widget.assetPath) {
+      _retryTimer?.cancel();
+      _retryAttempt = 0;
       _isLoaded = false;
+      _hasTerminalError = false;
       if (!MediaQuery.disableAnimationsOf(context)) {
         _shimmerController.repeat();
       }
@@ -76,6 +89,7 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
 
   @override
   void dispose() {
+    _retryTimer?.cancel();
     _shimmerController.dispose();
     super.dispose();
   }
@@ -85,6 +99,7 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
       return;
     }
     _isLoaded = true;
+    _hasTerminalError = false;
     _shimmerController.stop();
     if (mounted) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -95,19 +110,70 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
     }
   }
 
+  void _scheduleRetry() {
+    if (_retryAttempt >= _maxAutoRetries) {
+      if (!_hasTerminalError && mounted) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) {
+            return;
+          }
+          _shimmerController.stop();
+          setState(() => _hasTerminalError = true);
+        });
+      }
+      return;
+    }
+    if (_retryTimer?.isActive ?? false) {
+      return;
+    }
+    final Duration delay = _retryAttempt == 0
+        ? const Duration(milliseconds: 350)
+        : const Duration(milliseconds: 900);
+    _retryTimer = Timer(delay, _triggerRetry);
+  }
+
+  void _triggerRetry() {
+    if (!mounted) {
+      return;
+    }
+    PaintingBinding.instance.imageCache.evict(AssetImage(widget.assetPath));
+    setState(() {
+      _retryAttempt++;
+      _isLoaded = false;
+      _hasTerminalError = false;
+      if (!MediaQuery.disableAnimationsOf(context)) {
+        _shimmerController.repeat();
+      }
+    });
+  }
+
+  void _manualRetry() {
+    _retryTimer?.cancel();
+    PaintingBinding.instance.imageCache.evict(AssetImage(widget.assetPath));
+    setState(() {
+      _retryAttempt = 0;
+      _isLoaded = false;
+      _hasTerminalError = false;
+      if (!MediaQuery.disableAnimationsOf(context)) {
+        _shimmerController.repeat();
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final Color baseColor =
         widget.placeholderColor ?? scheme.surfaceContainerHighest;
     final bool disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final int? effectiveCacheWidth = kIsWeb ? null : widget.cacheWidth;
 
     return ColoredBox(
       color: baseColor,
       child: Stack(
         fit: StackFit.passthrough,
         children: <Widget>[
-          if (!_isLoaded)
+          if (!_isLoaded && !_hasTerminalError)
             Positioned.fill(
               child: disableAnimations
                   ? ColoredBox(color: baseColor)
@@ -117,40 +183,74 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
                       highlightColor: scheme.surface.withValues(alpha: 0.45),
                     ),
             ),
-          Image.asset(
-            widget.assetPath,
-            fit: widget.fit,
-            alignment: widget.alignment,
-            cacheWidth: widget.cacheWidth,
-            gaplessPlayback: true,
-            semanticLabel: widget.semanticLabel,
-            excludeFromSemantics: widget.excludeFromSemantics,
-            frameBuilder:
-                (
-                  BuildContext context,
-                  Widget child,
-                  int? frame,
-                  bool wasSynchronouslyLoaded,
-                ) {
-                  if (wasSynchronouslyLoaded) {
-                    _isLoaded = true;
-                    _shimmerController.stop();
-                    return child;
-                  }
-                  if (frame != null) {
-                    _markLoaded();
-                  }
-                  return AnimatedOpacity(
-                    opacity: frame == null ? 0.0 : 1.0,
-                    duration: disableAnimations
-                        ? Duration.zero
-                        : const Duration(milliseconds: 320),
-                    curve: Curves.easeOutCubic,
-                    child: child,
-                  );
-                },
-          ),
+          if (_hasTerminalError)
+            _RetryImagePlaceholder(
+              onRetry: _manualRetry,
+              color: scheme.onSurfaceVariant,
+            )
+          else
+            Image.asset(
+              widget.assetPath,
+              key: ValueKey<String>('${widget.assetPath}#$_retryAttempt'),
+              fit: widget.fit,
+              alignment: widget.alignment,
+              cacheWidth: effectiveCacheWidth,
+              gaplessPlayback: true,
+              semanticLabel: widget.semanticLabel,
+              excludeFromSemantics: widget.excludeFromSemantics,
+              errorBuilder:
+                  (BuildContext context, Object error, StackTrace? trace) {
+                    _scheduleRetry();
+                    return const SizedBox.expand();
+                  },
+              frameBuilder:
+                  (
+                    BuildContext context,
+                    Widget child,
+                    int? frame,
+                    bool wasSynchronouslyLoaded,
+                  ) {
+                    if (wasSynchronouslyLoaded) {
+                      _isLoaded = true;
+                      _hasTerminalError = false;
+                      _shimmerController.stop();
+                      return child;
+                    }
+                    if (frame != null) {
+                      _markLoaded();
+                    }
+                    return AnimatedOpacity(
+                      opacity: frame == null ? 0.0 : 1.0,
+                      duration: disableAnimations
+                          ? Duration.zero
+                          : const Duration(milliseconds: 320),
+                      curve: Curves.easeOutCubic,
+                      child: child,
+                    );
+                  },
+            ),
         ],
+      ),
+    );
+  }
+}
+
+class _RetryImagePlaceholder extends StatelessWidget {
+  final VoidCallback onRetry;
+  final Color color;
+
+  const new({required this.onRetry, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: TextButton.icon(
+        onPressed: onRetry,
+        icon: Icon(Icons.refresh_rounded, size: 18, color: color),
+        label: Text(
+          'Tap to retry',
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: color),
+        ),
       ),
     );
   }

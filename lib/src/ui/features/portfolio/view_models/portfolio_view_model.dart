@@ -16,11 +16,13 @@ import '../../../../domain/repositories/portfolio_catalog_repository.dart';
 import '../../../../domain/services/external_link_gateway.dart';
 import '../../../../domain/services/fuzzy_search_engine.dart';
 import '../../../../domain/services/highlighted_text_parser.dart';
+import '../../../../domain/services/page_refresh_gateway.dart';
 
 /// ViewModel managing filtering, sorting, fuzzy search, theme, and links.
 class PortfolioViewModel extends ChangeNotifier {
   final PortfolioCatalogRepository _repository;
   final ExternalLinkGateway _linkGateway;
+  final PageRefreshGateway? _refreshGateway;
 
   PortfolioSnapshot _snapshot;
   PortfolioSectionTab _activeTab = PortfolioSectionTab.projects;
@@ -33,6 +35,7 @@ class PortfolioViewModel extends ChangeNotifier {
   PortfolioViewModel({
     required this._repository,
     required this._linkGateway,
+    this._refreshGateway,
     ThemeMode initialThemeMode = ThemeMode.system,
   }) : _themeMode = initialThemeMode,
        _snapshot = _repository.loadPortfolio();
@@ -225,10 +228,13 @@ class PortfolioViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Reloads the portfolio snapshot from the repository.
-  void reloadPortfolio() {
+  /// Reloads the portfolio snapshot and triggers any configured page refresh.
+  Future<void> refreshPortfolio() async {
     _snapshot = _repository.loadPortfolio();
     notifyListeners();
+    if (_refreshGateway != null) {
+      await _refreshGateway.refreshPage();
+    }
   }
 
   /// Validates [rawUrl] against [UrlSecurityPolicy] and opens it externally.

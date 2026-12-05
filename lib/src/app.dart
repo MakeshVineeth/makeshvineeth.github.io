@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'data/repositories/curated_portfolio_repository.dart';
+import 'data/services/browser_page_refresh_gateway.dart';
 import 'data/services/url_launcher_gateway.dart';
 import 'domain/repositories/portfolio_catalog_repository.dart';
 import 'domain/services/external_link_gateway.dart';
+import 'domain/services/page_refresh_gateway.dart';
 import 'ui/core/theme/portfolio_theme.dart';
 import 'ui/features/portfolio/view_models/portfolio_view_model.dart';
 import 'ui/features/portfolio/views/portfolio_home_view.dart';
@@ -17,6 +19,9 @@ class PortfolioApp extends StatelessWidget {
   /// External link gateway handling validated outbound URI launches.
   final ExternalLinkGateway linkGateway;
 
+  /// Optional gateway invoked when the user triggers pull-to-refresh.
+  final PageRefreshGateway refreshGateway;
+
   /// Initial theme preference applied on application startup.
   final ThemeMode initialThemeMode;
 
@@ -24,6 +29,7 @@ class PortfolioApp extends StatelessWidget {
   const new({
     this.repository = const CuratedPortfolioRepository(),
     this.linkGateway = const UrlLauncherGateway(),
+    this.refreshGateway = const BrowserPageRefreshGateway(),
     this.initialThemeMode = ThemeMode.system,
     super.key,
   });
@@ -34,6 +40,7 @@ class PortfolioApp extends StatelessWidget {
       create: (_) => PortfolioViewModel(
         repository: repository,
         linkGateway: linkGateway,
+        refreshGateway: refreshGateway,
         initialThemeMode: initialThemeMode,
       ),
       child: Builder(

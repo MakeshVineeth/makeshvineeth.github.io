@@ -1,9 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:makesh_gitpage/src/ui/core/theme/portfolio_palette.dart';
+import 'package:makesh_gitpage/src/ui/core/theme/portfolio_theme.dart';
 import 'package:makesh_gitpage/src/ui/core/widgets/entrance_fade_slide.dart';
 import 'package:makesh_gitpage/src/ui/core/widgets/scroll_jump_controls.dart';
 import 'package:makesh_gitpage/src/ui/core/widgets/smooth_asset_image.dart';
 import 'package:makesh_gitpage/src/ui/core/widgets/smooth_wheel_scroll_wrapper.dart';
 import 'package:makesh_gitpage/src/ui/core/widgets/typewriter_tagline.dart';
+import 'package:makesh_gitpage/src/ui/core/widgets/zoomable_image_viewer.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -129,6 +132,81 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(controller.offset, 0.0);
+      },
+    );
+
+    testWidgets(
+      'ZoomableImageViewer & ZoomControlsBar step magnification and reset to 100%',
+      (WidgetTester tester) async {
+        final TransformationController zoomController =
+            TransformationController();
+        addTearDown(zoomController.dispose);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: PortfolioTheme.buildLightTheme(),
+            home: StatefulBuilder(
+              builder: (BuildContext context, StateSetter setState) {
+                final double scale = zoomController.value.getMaxScaleOnAxis();
+                return Scaffold(
+                  body: Column(
+                    children: <Widget>[
+                      ZoomControlsBar(
+                        keyPrefix: 'unit-zoom',
+                        scale: scale,
+                        colors: PortfolioColors.of(context),
+                        textStyle: Theme.of(context).textTheme.bodySmall!,
+                        onZoomOut: () {
+                          ZoomableImageViewer.stepZoom(
+                            zoomController,
+                            focalPoint: const Offset(150, 150),
+                            delta: -0.5,
+                          );
+                          setState(() {});
+                        },
+                        onReset: () {
+                          ZoomableImageViewer.resetZoom(zoomController);
+                          setState(() {});
+                        },
+                        onZoomIn: () {
+                          ZoomableImageViewer.stepZoom(
+                            zoomController,
+                            focalPoint: const Offset(150, 150),
+                            delta: 0.5,
+                          );
+                          setState(() {});
+                        },
+                      ),
+                      Expanded(
+                        child: ZoomableImageViewer(
+                          controller: zoomController,
+                          child: const SizedBox(
+                            width: 300,
+                            height: 300,
+                            child: ColoredBox(color: Colors.blueGrey),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+
+        expect(find.text('100%'), findsOneWidget);
+        await tester.tap(
+          find.byKey(const ValueKey<String>('unit-zoom-in-button')),
+        );
+        await tester.pump();
+        expect(find.text('150%'), findsOneWidget);
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('unit-zoom-reset-button')),
+        );
+        await tester.pump();
+        expect(find.text('100%'), findsOneWidget);
       },
     );
   });

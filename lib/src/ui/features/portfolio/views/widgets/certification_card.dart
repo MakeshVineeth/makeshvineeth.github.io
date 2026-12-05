@@ -1,9 +1,11 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../domain/models/certification_entry.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/smooth_asset_image.dart';
+import '../../../../core/widgets/zoomable_image_viewer.dart';
 
 /// Card presenting a verified [CertificationEntry] with thumbnail zoom and link.
 class CertificationCard extends StatelessWidget {
@@ -214,8 +216,8 @@ class CertificationCard extends StatelessWidget {
   }
 }
 
-/// Lightbox modal displaying a high-resolution achieved certificate image.
-class CertificationPreviewDialog extends StatelessWidget {
+/// Lightbox modal displaying a zoomable high-resolution achieved certificate.
+class CertificationPreviewDialog extends StatefulWidget {
   /// Certification rendered inside the modal dialog.
   final CertificationEntry certification;
 
@@ -241,90 +243,195 @@ class CertificationPreviewDialog extends StatelessWidget {
   }
 
   @override
+  State<CertificationPreviewDialog> createState() =>
+      _CertificationPreviewDialogState();
+}
+
+class _CertificationPreviewDialogState
+    extends State<CertificationPreviewDialog> {
+  final TransformationController _zoomController = TransformationController();
+  double _zoomScale = 1.0;
+  Size _viewportSize = Size.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    _zoomController.addListener(_onTransformChanged);
+  }
+
+  @override
+  void dispose() {
+    _zoomController
+      ..removeListener(_onTransformChanged)
+      ..dispose();
+    super.dispose();
+  }
+
+  void _onTransformChanged() {
+    final double next = _zoomController.value.getMaxScaleOnAxis();
+    if ((next - _zoomScale).abs() > 0.01 && mounted) {
+      setState(() => _zoomScale = next);
+    }
+  }
+
+  void _adjustZoom(double delta) {
+    ZoomableImageViewer.stepZoom(
+      _zoomController,
+      focalPoint: _viewportSize.center(Offset.zero),
+      delta: delta,
+    );
+  }
+
+  void _resetZoom() => ZoomableImageViewer.resetZoom(_zoomController);
+
+  @override
   Widget build(BuildContext context) {
     final PortfolioColors colors = PortfolioColors.of(context);
-    final String? imagePath = certification.imageAssetPath;
+    final PortfolioTextStyles styles = PortfolioTextStyles.of(context);
+    final String? imagePath = widget.certification.imageAssetPath;
     if (imagePath == null) {
       return const SizedBox.shrink();
     }
+    final bool isCompact = MediaQuery.sizeOf(context).width < 600;
 
-    return Dialog(
-      backgroundColor: colors.surface,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(color: colors.border),
-      ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 860, maxHeight: 720),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Row(
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        const SingleActivator(LogicalKeyboardKey.escape): () =>
+            Navigator.of(context).pop(),
+        const SingleActivator(LogicalKeyboardKey.equal): () => _adjustZoom(0.4),
+        const SingleActivator(LogicalKeyboardKey.add): () => _adjustZoom(0.4),
+        const SingleActivator(LogicalKeyboardKey.minus): () =>
+            _adjustZoom(-0.4),
+        const SingleActivator(LogicalKeyboardKey.digit0): _resetZoom,
+      },
+      child: Focus(
+        autofocus: true,
+        child: Dialog(
+          backgroundColor: colors.surface,
+          insetPadding: EdgeInsets.symmetric(
+            horizontal: isCompact ? 12 : 16,
+            vertical: isCompact ? 16 : 20,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: BorderSide(color: colors.border),
+          ),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: 880,
+              maxHeight: MediaQuery.sizeOf(context).height * 0.9,
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(isCompact ? 14 : 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          widget.certification.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(color: colors.inkPrimary),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      IconButton(
+                        key: const ValueKey<String>('cert-dialog-close'),
+                        tooltip: 'Close certificate',
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: Icon(
+                          Icons.close_rounded,
+                          color: colors.inkPrimary,
+                        ),
+                        style: IconButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: <Widget>[
+                      Text(
+                        'Pinch or double-tap to zoom',
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: colors.inkSecondary),
+                      ),
+                      ZoomControlsBar(
+                        keyPrefix: 'cert-zoom',
+                        scale: _zoomScale,
+                        colors: colors,
+                        textStyle: styles.monoTag,
+                        onZoomOut: () => _adjustZoom(-0.4),
+                        onReset: _resetZoom,
+                        onZoomIn: () => _adjustZoom(0.4),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
                   Expanded(
-                    child: Text(
-                      certification.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: colors.inkPrimary),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton(
-                    key: const ValueKey<String>('cert-dialog-close'),
-                    tooltip: 'Close certificate',
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: Icon(Icons.close_rounded, color: colors.inkPrimary),
-                    style: IconButton.styleFrom(
-                      minimumSize: const Size(48, 48),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Expanded(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: colors.surfaceMuted,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: colors.border),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(13),
-                    child: Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: SmoothAssetImage(
-                        assetPath: imagePath,
-                        fit: BoxFit.contain,
-                        semanticLabel: certification.title,
-                        placeholderColor: colors.surfaceMuted,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: colors.surfaceMuted,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: colors.border),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(13),
+                        child: LayoutBuilder(
+                          builder:
+                              (
+                                BuildContext context,
+                                BoxConstraints constraints,
+                              ) {
+                                _viewportSize = constraints.biggest;
+                                return ZoomableImageViewer(
+                                  controller: _zoomController,
+                                  boundaryMargin: const EdgeInsets.all(20),
+                                  semanticLabel: widget.certification.title,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(10),
+                                    child: SmoothAssetImage(
+                                      assetPath: imagePath,
+                                      fit: BoxFit.contain,
+                                      semanticLabel: widget.certification.title,
+                                      placeholderColor: colors.surfaceMuted,
+                                    ),
+                                  ),
+                                );
+                              },
+                        ),
                       ),
                     ),
                   ),
-                ),
+                  if (widget.certification.credentialUrl != null &&
+                      widget.onVerifyCredential != null) ...<Widget>[
+                    const SizedBox(height: 14),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: FilledButton.icon(
+                        onPressed: widget.onVerifyCredential,
+                        icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                        label: Text(
+                          widget.certification.credentialLabel ??
+                              'Verify Credential',
+                        ),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
               ),
-              if (certification.credentialUrl != null &&
-                  onVerifyCredential != null) ...<Widget>[
-                const SizedBox(height: 14),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: FilledButton.icon(
-                    onPressed: onVerifyCredential,
-                    icon: const Icon(Icons.open_in_new_rounded, size: 17),
-                    label: Text(
-                      certification.credentialLabel ?? 'Verify Credential',
-                    ),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(48, 48),
-                    ),
-                  ),
-                ),
-              ],
-            ],
+            ),
           ),
         ),
       ),

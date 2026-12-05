@@ -80,145 +80,114 @@ class _CareerMilestoneCardState extends State<CareerMilestoneCard> {
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: colors.border),
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(17),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Container(width: 4, color: trackAccent),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.all(cardPadding),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        _MilestoneHeaderRow(
-                          milestone: milestone,
-                          trackAccent: trackAccent,
-                          colors: colors,
+        child: Padding(
+          padding: EdgeInsets.all(cardPadding),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              _MilestoneHeaderRow(
+                milestone: milestone,
+                trackAccent: trackAccent,
+                colors: colors,
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: <Widget>[
+                  _MetaPill(
+                    label: milestone.periodLabel,
+                    background: colors.surfaceMuted,
+                    borderColor: colors.border,
+                    style: styles.monoPlatform.copyWith(
+                      color: colors.inkPrimary,
+                    ),
+                  ),
+                  if (milestone.promotionBadge != null)
+                    _MetaPill(
+                      label: milestone.promotionBadge!,
+                      background: colors.badgeBg,
+                      borderColor: trackAccent.withValues(alpha: 0.35),
+                      style: styles.monoTag.copyWith(
+                        color: colors.badgeText,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  Semantics(
+                    hint: 'Opens official ${milestone.organization} website',
+                    child: OutlinedButton.icon(
+                      key: ValueKey<String>('org-link-${milestone.id}'),
+                      onPressed: () => unawaited(
+                        viewModel.openExternalLink(milestone.organizationUrl),
+                      ),
+                      icon: const Icon(Icons.open_in_new_rounded, size: 14),
+                      label: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: isCompact ? 150 : 280,
                         ),
-                        const SizedBox(height: 12),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: <Widget>[
-                            _MetaPill(
-                              label: milestone.periodLabel,
-                              background: colors.surfaceMuted,
-                              borderColor: colors.border,
-                              style: styles.monoPlatform.copyWith(
-                                color: colors.inkPrimary,
-                              ),
-                            ),
-                            if (milestone.promotionBadge != null)
-                              _MetaPill(
-                                label: milestone.promotionBadge!,
-                                background: colors.badgeBg,
-                                borderColor: trackAccent.withValues(
-                                  alpha: 0.35,
-                                ),
-                                style: styles.monoTag.copyWith(
-                                  color: colors.badgeText,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            Semantics(
-                              hint:
-                                  'Opens official ${milestone.organization} website',
-                              child: OutlinedButton.icon(
-                                key: ValueKey<String>(
-                                  'org-link-${milestone.id}',
-                                ),
-                                onPressed: () => unawaited(
-                                  viewModel.openExternalLink(
-                                    milestone.organizationUrl,
-                                  ),
-                                ),
-                                icon: const Icon(
-                                  Icons.open_in_new_rounded,
-                                  size: 14,
-                                ),
-                                label: ConstrainedBox(
-                                  constraints: BoxConstraints(
-                                    maxWidth: isCompact ? 150 : 280,
-                                  ),
-                                  child: Text(
-                                    milestone.organization,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                style: OutlinedButton.styleFrom(
-                                  foregroundColor: colors.inkPrimary,
-                                  backgroundColor: colors.surfaceMuted,
-                                  side: BorderSide(color: colors.border),
-                                  minimumSize: const Size(48, 48),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 8,
-                                  ),
-                                  textStyle: styles.monoTag.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                        child: Text(
+                          milestone.organization,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: 12),
-                        Text(
-                          milestone.summary,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: colors.inkPrimary,
-                                fontWeight: FontWeight.w500,
-                              ),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: colors.inkPrimary,
+                        backgroundColor: colors.surfaceMuted,
+                        side: BorderSide(color: colors.border),
+                        minimumSize: const Size(48, 48),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
                         ),
-                        const SizedBox(height: 10),
-                        for (final String bullet in shownBullets)
-                          _BulletLine(
-                            text: bullet,
-                            accent: trackAccent,
-                            colors: colors,
-                          ),
-                        if (canCollapse)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 4),
-                            child: TextButton.icon(
-                              key: ValueKey<String>(
-                                'toggle-highlights-${milestone.id}',
-                              ),
-                              onPressed: () =>
-                                  setState(() => _isExpanded = !_isExpanded),
-                              icon: Icon(
-                                _isExpanded
-                                    ? Icons.expand_less_rounded
-                                    : Icons.expand_more_rounded,
-                                size: 18,
-                              ),
-                              label: Text(
-                                _isExpanded
-                                    ? 'Show less'
-                                    : 'Show $remainingCount more highlights',
-                              ),
-                              style: TextButton.styleFrom(
-                                foregroundColor: colors.accent,
-                                minimumSize: const Size(48, 48),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 8,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
+                        textStyle: styles.monoTag.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                milestone.summary,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: colors.inkPrimary,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 10),
+              for (final String bullet in shownBullets)
+                _BulletLine(text: bullet, accent: trackAccent, colors: colors),
+              if (canCollapse)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: TextButton.icon(
+                    key: ValueKey<String>('toggle-highlights-${milestone.id}'),
+                    onPressed: () => setState(() => _isExpanded = !_isExpanded),
+                    icon: Icon(
+                      _isExpanded
+                          ? Icons.expand_less_rounded
+                          : Icons.expand_more_rounded,
+                      size: 18,
+                    ),
+                    label: Text(
+                      _isExpanded
+                          ? 'Show less'
+                          : 'Show $remainingCount more highlights',
+                    ),
+                    style: TextButton.styleFrom(
+                      foregroundColor: colors.accent,
+                      minimumSize: const Size(48, 48),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 8,
+                      ),
                     ),
                   ),
                 ),
-              ],
-            ),
+            ],
           ),
         ),
       ),

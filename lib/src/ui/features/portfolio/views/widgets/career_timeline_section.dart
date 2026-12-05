@@ -10,6 +10,7 @@ import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/max_width_section.dart';
 import '../../view_models/portfolio_view_model.dart';
+import 'resume_preview_dialog.dart';
 import 'split_career_timeline.dart';
 
 /// Section presenting Vineeth Makesh's career and education timeline.
@@ -167,13 +168,19 @@ class _ExperienceHeader extends StatelessWidget {
                   ),
                 ),
                 Semantics(
-                  hint: 'Opens PDF resume in Google Drive viewer',
+                  hint: 'Opens PDF resume viewer in popup modal',
                   child: OutlinedButton.icon(
                     key: const ValueKey<String>('experience-view-resume'),
                     onPressed: () => unawaited(
-                      viewModel.openExternalLink(meta.resumeViewUrl),
+                      ResumePreviewDialog.show(
+                        context,
+                        releaseMetadata: meta,
+                        onDownloadPdf: () => unawaited(
+                          viewModel.openExternalLink(meta.resumeDownloadUrl),
+                        ),
+                      ),
                     ),
-                    icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                    icon: const Icon(Icons.description_outlined, size: 17),
                     label: const Text('View PDF'),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(48, 48),

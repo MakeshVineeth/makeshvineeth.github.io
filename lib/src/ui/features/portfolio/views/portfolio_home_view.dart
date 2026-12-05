@@ -92,6 +92,18 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
     );
   }
 
+  Future<void> _handleRefresh() async {
+    final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
+    final bool disableAnimations = MediaQuery.disableAnimationsOf(context);
+    PaintingBinding.instance.imageCache
+      ..clear()
+      ..clearLiveImages();
+    if (!disableAnimations) {
+      await Future<void>.delayed(const Duration(milliseconds: 280));
+    }
+    await viewModel.refreshPortfolio();
+  }
+
   List<Widget> _buildTabSlivers(PortfolioSectionTab activeTab) {
     return switch (activeTab) {
       PortfolioSectionTab.projects => <Widget>[
@@ -139,21 +151,30 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
             thumbVisibility: true,
             child: SmoothWheelScrollWrapper(
               controller: _scrollController,
-              child: CustomScrollView(
-                controller: _scrollController,
-                scrollCacheExtent: const ScrollCacheExtent.pixels(720),
-                slivers: <Widget>[
-                  PortfolioTopBar(
-                    onBrandTap: _goHome,
-                    onSelectTab: _selectTab,
-                    onContactPressed: _openContactDialog,
-                  ),
-                  SliverToBoxAdapter(
-                    child: PortfolioSearchBar(onSelectTab: _selectTab),
-                  ),
-                  ..._buildTabSlivers(activeTab),
-                  const SliverToBoxAdapter(child: PortfolioFooterSection()),
-                ],
+              child: RefreshIndicator(
+                key: const ValueKey<String>('portfolio-refresh-indicator'),
+                color: colors.accent,
+                backgroundColor: colors.surface,
+                edgeOffset: 64,
+                displacement: 48,
+                onRefresh: _handleRefresh,
+                child: CustomScrollView(
+                  controller: _scrollController,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  scrollCacheExtent: const ScrollCacheExtent.pixels(720),
+                  slivers: <Widget>[
+                    PortfolioTopBar(
+                      onBrandTap: _goHome,
+                      onSelectTab: _selectTab,
+                      onContactPressed: _openContactDialog,
+                    ),
+                    SliverToBoxAdapter(
+                      child: PortfolioSearchBar(onSelectTab: _selectTab),
+                    ),
+                    ..._buildTabSlivers(activeTab),
+                    const SliverToBoxAdapter(child: PortfolioFooterSection()),
+                  ],
+                ),
               ),
             ),
           ),

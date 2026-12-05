@@ -3,10 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:makesh_gitpage/src/app.dart';
 import 'package:makesh_gitpage/src/domain/models/launch_outcome.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
+import 'package:makesh_gitpage/src/domain/services/page_refresh_gateway.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/certification_card.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/contact_options_dialog.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/portfolio_top_bar.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/project_screenshot_gallery_dialog.dart';
+import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/resume_preview_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _SpyExternalLinkGateway implements ExternalLinkGateway {
@@ -16,6 +18,15 @@ class _SpyExternalLinkGateway implements ExternalLinkGateway {
   Future<LaunchOutcome> openExternalUri(Uri uri) async {
     launched.add(uri);
     return LaunchSucceeded(uri);
+  }
+}
+
+class _SpyPageRefreshGateway implements PageRefreshGateway {
+  int calls = 0;
+
+  @override
+  Future<void> refreshPage() async {
+    calls++;
   }
 }
 
@@ -33,12 +44,16 @@ void main() {
         addTearDown(tester.view.reset);
 
         final _SpyExternalLinkGateway spyGateway = _SpyExternalLinkGateway();
+        final _SpyPageRefreshGateway spyRefresh = _SpyPageRefreshGateway();
         await tester.pumpWidget(
           Builder(
             builder: (BuildContext context) {
               return MediaQuery(
                 data: MediaQuery.of(context).copyWith(disableAnimations: true),
-                child: PortfolioApp(linkGateway: spyGateway),
+                child: PortfolioApp(
+                  linkGateway: spyGateway,
+                  refreshGateway: spyRefresh,
+                ),
               );
             },
           ),
@@ -50,7 +65,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('8 Outcomes'), findsOneWidget);
         expect(find.text('3 Certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.0.0)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.1.0)'), findsOneWidget);
         expect(find.text('Resume updated Nov 27, 2026'), findsOneWidget);
         expect(find.text('OUR PROJECTS'), findsOneWidget);
         expect(
@@ -90,6 +105,49 @@ void main() {
           spyGateway.launched.last.toString(),
           'https://drive.google.com/uc?export=download&id=1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7',
         );
+
+        // Verify View PDF CTA opens the fit-to-width popup ResumePreviewDialog with zoom & Download PDF
+        await tester.tap(
+          find.byKey(const ValueKey<String>('hero-view-resume')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(ResumePreviewDialog), findsOneWidget);
+        expect(find.text('Resume Viewer'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey<String>('resume-zoom-percent-label')),
+          findsOneWidget,
+        );
+        await tester.tap(
+          find.byKey(const ValueKey<String>('resume-zoom-in-button')),
+        );
+        await tester.pump();
+        expect(
+          tester
+              .widget<Text>(
+                find.byKey(const ValueKey<String>('resume-zoom-percent-label')),
+              )
+              .data,
+          '135%',
+        );
+        await tester.tap(
+          find.byKey(const ValueKey<String>('resume-zoom-reset-button')),
+        );
+        await tester.pump();
+        expect(
+          tester
+              .widget<Text>(
+                find.byKey(const ValueKey<String>('resume-zoom-percent-label')),
+              )
+              .data,
+          '100%',
+        );
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        await tester.tap(
+          find.byKey(const ValueKey<String>('resume-viewer-close')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(ResumePreviewDialog), findsNothing);
 
         // Switch project sort to Most Impactful (ContourGen leads Row 1) and back to Latest
         await tester.tap(find.byKey(const ValueKey<String>('sort-impact')));
@@ -219,6 +277,25 @@ void main() {
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('gallery-zoom-in-button')),
+        );
+        await tester.pump();
+        expect(
+          tester
+              .widget<Text>(
+                find.byKey(
+                  const ValueKey<String>('gallery-zoom-percent-label'),
+                ),
+              )
+              .data,
+          '140%',
+        );
+        await tester.tap(
+          find.byKey(const ValueKey<String>('gallery-zoom-reset-button')),
+        );
+        await tester.pump();
 
         await tester.tap(
           find.byKey(const ValueKey<String>('gallery-close-button')),
@@ -389,6 +466,24 @@ void main() {
         expect(find.text('Amity University'), findsOneWidget);
         expect(find.text('Calculator Lite'), findsNothing);
 
+        await tester.tap(
+          find.byKey(const ValueKey<String>('experience-view-resume')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(ResumePreviewDialog), findsOneWidget);
+        await tester.tap(
+          find.byKey(const ValueKey<String>('resume-viewer-download')),
+        );
+        await tester.pump();
+        expect(
+          spyGateway.launched.last.toString(),
+          'https://drive.google.com/uc?export=download&id=1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7',
+        );
+        await tester.tap(
+          find.byKey(const ValueKey<String>('resume-viewer-close')),
+        );
+        await tester.pumpAndSettle();
+
         await tester.ensureVisible(
           find.byKey(const ValueKey<String>('org-link-saxo-senior-associate')),
         );
@@ -449,6 +544,18 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(CertificationPreviewDialog), findsOneWidget);
         await tester.tap(
+          find.byKey(const ValueKey<String>('cert-zoom-in-button')),
+        );
+        await tester.pump();
+        expect(
+          tester
+              .widget<Text>(
+                find.byKey(const ValueKey<String>('cert-zoom-percent-label')),
+              )
+              .data,
+          '140%',
+        );
+        await tester.tap(
           find.byKey(const ValueKey<String>('cert-dialog-close')),
         );
         await tester.pumpAndSettle();
@@ -483,11 +590,18 @@ void main() {
         await tester.pump();
         expect(spyGateway.launched.length, launchedBeforeCopyright);
 
-        // Jump back to top using floating control
+        // Jump back to top using floating control & verify pull-to-refresh triggers PageRefreshGateway
         await tester.tap(
           find.byKey(const ValueKey<String>('scroll-to-top-button')),
         );
         await tester.pumpAndSettle();
+        await tester.fling(
+          find.byType(CustomScrollView),
+          const Offset(0, 420),
+          1200,
+        );
+        await tester.pumpAndSettle();
+        expect(spyRefresh.calls, greaterThanOrEqualTo(1));
 
         // Jump to bottom on a 1280x920 desktop viewport so Row 3 & footer render cleanly
         tester.view.physicalSize = const Size(1280, 920);

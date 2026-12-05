@@ -12,6 +12,7 @@ import '../../../../core/widgets/entrance_fade_slide.dart';
 import '../../../../core/widgets/max_width_section.dart';
 import '../../../../core/widgets/typewriter_tagline.dart';
 import '../../view_models/portfolio_view_model.dart';
+import 'resume_preview_dialog.dart';
 
 /// Editorial hero banner introducing MakeshTech Hub and primary calls to action.
 class PortfolioHeroSection extends StatelessWidget {
@@ -131,6 +132,28 @@ class PortfolioHeroSection extends StatelessWidget {
                             ),
                             icon: const Icon(Icons.download_rounded, size: 18),
                             label: const Text('Download Resume'),
+                          ),
+                        ),
+                        Semantics(
+                          hint: 'Opens PDF resume viewer in popup modal',
+                          child: OutlinedButton.icon(
+                            key: const ValueKey<String>('hero-view-resume'),
+                            onPressed: () => unawaited(
+                              ResumePreviewDialog.show(
+                                context,
+                                releaseMetadata: meta,
+                                onDownloadPdf: () => unawaited(
+                                  context
+                                      .read<PortfolioViewModel>()
+                                      .openExternalLink(meta.resumeDownloadUrl),
+                                ),
+                              ),
+                            ),
+                            icon: const Icon(
+                              Icons.description_outlined,
+                              size: 18,
+                            ),
+                            label: const Text('View PDF'),
                           ),
                         ),
                         Semantics(

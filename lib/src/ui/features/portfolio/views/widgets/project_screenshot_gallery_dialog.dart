@@ -9,8 +9,9 @@ import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/carousel_scroll_behavior.dart';
 import '../../../../core/widgets/smooth_asset_image.dart';
+import '../../../../core/widgets/zoomable_image_viewer.dart';
 
-/// Interactive modal gallery displaying screenshots for a [ProjectEntry].
+/// Interactive modal gallery displaying zoomable screenshots for a [ProjectEntry].
 class ProjectScreenshotGalleryDialog extends StatefulWidget {
   /// Project whose bundled screenshots are displayed in the gallery.
   final ProjectEntry project;
@@ -56,8 +57,17 @@ class ProjectScreenshotGalleryDialog extends StatefulWidget {
 class _ProjectScreenshotGalleryDialogState
     extends State<ProjectScreenshotGalleryDialog> {
   late final PageController _pageController;
+  final TransformationController _zoomController = TransformationController();
   bool _isInitialized = false;
   int _currentIndex = 0;
+  double _zoomScale = 1.0;
+  Size _viewportSize = Size.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    _zoomController.addListener(_onTransformChanged);
+  }
 
   @override
   void didChangeDependencies() {
@@ -78,6 +88,7 @@ class _ProjectScreenshotGalleryDialogState
       _isInitialized = true;
     } else if (clamped != _currentIndex) {
       _currentIndex = clamped;
+      ZoomableImageViewer.resetZoom(_zoomController);
       if (_pageController.hasClients) {
         _pageController.jumpToPage(clamped);
       }
@@ -86,11 +97,31 @@ class _ProjectScreenshotGalleryDialogState
 
   @override
   void dispose() {
+    _zoomController
+      ..removeListener(_onTransformChanged)
+      ..dispose();
     if (_isInitialized) {
       _pageController.dispose();
     }
     super.dispose();
   }
+
+  void _onTransformChanged() {
+    final double next = _zoomController.value.getMaxScaleOnAxis();
+    if ((next - _zoomScale).abs() > 0.01 && mounted) {
+      setState(() => _zoomScale = next);
+    }
+  }
+
+  void _adjustZoom(double delta) {
+    ZoomableImageViewer.stepZoom(
+      _zoomController,
+      focalPoint: _viewportSize.center(Offset.zero),
+      delta: delta,
+    );
+  }
+
+  void _resetZoom() => ZoomableImageViewer.resetZoom(_zoomController);
 
   void _stepPage(int delta) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
@@ -104,6 +135,7 @@ class _ProjectScreenshotGalleryDialogState
     if (targetIndex == _currentIndex) {
       return;
     }
+    _resetZoom();
     if (MediaQuery.disableAnimationsOf(context)) {
       _pageController.jumpToPage(targetIndex);
       return;
@@ -115,6 +147,11 @@ class _ProjectScreenshotGalleryDialogState
         curve: Curves.easeOutCubic,
       ),
     );
+  }
+
+  void _handlePageChanged(int index) {
+    _resetZoom();
+    setState(() => _currentIndex = index);
   }
 
   @override
@@ -130,6 +167,7 @@ class _ProjectScreenshotGalleryDialogState
     final int safeIndex = _currentIndex.clamp(0, screenshots.length - 1);
     final ProjectScreenshot currentShot = screenshots[safeIndex];
     final bool hasMultiple = screenshots.length > 1;
+    final bool isCompact = MediaQuery.sizeOf(context).width < 600;
 
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
@@ -137,6 +175,11 @@ class _ProjectScreenshotGalleryDialogState
             _stepPage(-1),
         const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
             _stepPage(1),
+        const SingleActivator(LogicalKeyboardKey.equal): () => _adjustZoom(0.4),
+        const SingleActivator(LogicalKeyboardKey.add): () => _adjustZoom(0.4),
+        const SingleActivator(LogicalKeyboardKey.minus): () =>
+            _adjustZoom(-0.4),
+        const SingleActivator(LogicalKeyboardKey.digit0): _resetZoom,
         const SingleActivator(LogicalKeyboardKey.escape): () =>
             Navigator.of(context).pop(),
       },
@@ -144,18 +187,21 @@ class _ProjectScreenshotGalleryDialogState
         autofocus: true,
         child: Dialog(
           backgroundColor: colors.surface,
-          insetPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 20,
+          insetPadding: EdgeInsets.symmetric(
+            horizontal: isCompact ? 12 : 16,
+            vertical: isCompact ? 16 : 20,
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
             side: BorderSide(color: colors.border),
           ),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 920, maxHeight: 740),
+            constraints: BoxConstraints(
+              maxWidth: 940,
+              maxHeight: MediaQuery.sizeOf(context).height * 0.9,
+            ),
             child: Padding(
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.all(isCompact ? 14 : 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
@@ -167,19 +213,49 @@ class _ProjectScreenshotGalleryDialogState
                     counterStyle: monoStyles.monoPlatform,
                     onClose: () => Navigator.of(context).pop(),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 8,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: <Widget>[
+                      Text(
+                        'Pinch or double-tap to zoom',
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: colors.inkSecondary),
+                      ),
+                      ZoomControlsBar(
+                        keyPrefix: 'gallery-zoom',
+                        scale: _zoomScale,
+                        colors: colors,
+                        textStyle: monoStyles.monoTag,
+                        onZoomOut: () => _adjustZoom(-0.4),
+                        onReset: _resetZoom,
+                        onZoomIn: () => _adjustZoom(0.4),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
                   Expanded(
-                    child: _GalleryViewport(
-                      pageController: _pageController,
-                      projectTitle: widget.project.title,
-                      screenshots: screenshots,
-                      currentIndex: safeIndex,
-                      hasMultiple: hasMultiple,
-                      colors: colors,
-                      onPageChanged: (int index) =>
-                          setState(() => _currentIndex = index),
-                      onPrevious: () => _stepPage(-1),
-                      onNext: () => _stepPage(1),
+                    child: LayoutBuilder(
+                      builder:
+                          (BuildContext context, BoxConstraints constraints) {
+                            _viewportSize = constraints.biggest;
+                            return _GalleryViewport(
+                              pageController: _pageController,
+                              zoomController: _zoomController,
+                              isZoomed: _zoomScale > 1.02,
+                              projectTitle: widget.project.title,
+                              screenshots: screenshots,
+                              currentIndex: safeIndex,
+                              hasMultiple: hasMultiple,
+                              colors: colors,
+                              onPageChanged: _handlePageChanged,
+                              onPrevious: () => _stepPage(-1),
+                              onNext: () => _stepPage(1),
+                            );
+                          },
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -260,6 +336,8 @@ class _GalleryHeader extends StatelessWidget {
 
 class _GalleryViewport extends StatelessWidget {
   final PageController pageController;
+  final TransformationController zoomController;
+  final bool isZoomed;
   final String projectTitle;
   final List<ProjectScreenshot> screenshots;
   final int currentIndex;
@@ -271,6 +349,8 @@ class _GalleryViewport extends StatelessWidget {
 
   const new({
     required this.pageController,
+    required this.zoomController,
+    required this.isZoomed,
     required this.projectTitle,
     required this.screenshots,
     required this.currentIndex,
@@ -298,23 +378,29 @@ class _GalleryViewport extends StatelessWidget {
               behavior: const CarouselScrollBehavior(),
               child: PageView.builder(
                 controller: pageController,
+                physics: isZoomed ? const NeverScrollableScrollPhysics() : null,
                 itemCount: screenshots.length,
                 onPageChanged: onPageChanged,
                 itemBuilder: (BuildContext context, int index) {
                   final ProjectScreenshot shot = screenshots[index];
-                  return Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: SmoothAssetImage(
-                      assetPath: shot.assetPath,
-                      fit: BoxFit.contain,
-                      semanticLabel: '$projectTitle: ${shot.caption}',
-                      placeholderColor: colors.surfaceMuted,
+                  return ZoomableImageViewer(
+                    controller: zoomController,
+                    boundaryMargin: const EdgeInsets.all(20),
+                    semanticLabel: '$projectTitle: ${shot.caption}',
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: SmoothAssetImage(
+                        assetPath: shot.assetPath,
+                        fit: BoxFit.contain,
+                        semanticLabel: '$projectTitle: ${shot.caption}',
+                        placeholderColor: colors.surfaceMuted,
+                      ),
                     ),
                   );
                 },
               ),
             ),
-            if (hasMultiple) ...<Widget>[
+            if (hasMultiple && !isZoomed) ...<Widget>[
               Positioned(
                 left: 10,
                 child: _GalleryNavButton(

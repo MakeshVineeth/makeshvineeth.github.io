@@ -6,6 +6,7 @@ import 'package:makesh_gitpage/src/domain/models/project_category.dart';
 import 'package:makesh_gitpage/src/domain/models/project_entry.dart';
 import 'package:makesh_gitpage/src/domain/models/project_sort_mode.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
+import 'package:makesh_gitpage/src/domain/services/page_refresh_gateway.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/view_models/portfolio_view_model.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,16 +24,28 @@ class _FakeExternalLinkGateway implements ExternalLinkGateway {
   }
 }
 
+class _FakePageRefreshGateway implements PageRefreshGateway {
+  int callCount = 0;
+
+  @override
+  Future<void> refreshPage() async {
+    callCount++;
+  }
+}
+
 void main() {
   group('PortfolioViewModel', () {
     late _FakeExternalLinkGateway gateway;
+    late _FakePageRefreshGateway refreshGateway;
     late PortfolioViewModel viewModel;
 
     setUp(() {
       gateway = _FakeExternalLinkGateway();
+      refreshGateway = _FakePageRefreshGateway();
       viewModel = PortfolioViewModel(
         repository: const CuratedPortfolioRepository(),
         linkGateway: gateway,
+        refreshGateway: refreshGateway,
       );
     });
 
@@ -156,11 +169,15 @@ void main() {
       },
     );
 
-    test('reloadPortfolio notifies listeners', () {
-      int count = 0;
-      viewModel.addListener(() => count++);
-      viewModel.reloadPortfolio();
-      expect(count, 1);
-    });
+    test(
+      'refreshPortfolio notifies listeners and invokes PageRefreshGateway',
+      () async {
+        int count = 0;
+        viewModel.addListener(() => count++);
+        await viewModel.refreshPortfolio();
+        expect(count, 1);
+        expect(refreshGateway.callCount, 1);
+      },
+    );
   });
 }

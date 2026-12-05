@@ -18,6 +18,9 @@ class ReleaseMetadata {
   /// Direct HTTPS download URL for the latest PDF resume.
   final String resumeDownloadUrl;
 
+  /// Bundled high-resolution page assets rendered from the active PDF resume.
+  final List<String> resumePreviewPages;
+
   /// Creates an immutable [ReleaseMetadata].
   const new({
     required this.siteVersion,
@@ -26,5 +29,6 @@ class ReleaseMetadata {
     required this.resumeUpdatedLabel,
     required this.resumeViewUrl,
     required this.resumeDownloadUrl,
+    this.resumePreviewPages = const <String>[],
   });
 }
