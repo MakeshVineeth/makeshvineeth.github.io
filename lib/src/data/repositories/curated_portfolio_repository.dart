@@ -31,7 +31,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         'Built for engineers, surveyors, and everyday utility.',
       ],
       releaseMetadata: ReleaseMetadata(
-        siteVersion: '9.3.0',
+        siteVersion: '9.4.0',
         siteUpdatedLabel: 'Dec 5, 2026',
         resumeFileName: 'Vineeth_Makesh_Resume_Nov-2026.pdf',
         resumeUpdatedLabel: 'Nov 27, 2026',
@@ -649,8 +649,18 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ),
         CertificationEntry(
           id: 'cisco-cyber',
-          title: 'Cisco Cyber Security Essentials',
+          title: 'Cisco Cybersecurity Essentials',
           issuer: 'Cisco Networking Academy',
+          issuedDate: 'Issued Jun 11, 2022',
+          imageAssetPath:
+              'assets/certs/cisco-cybersecurity-essentials-cert.webp',
+        ),
+        CertificationEntry(
+          id: 'cisco-intro-cybersecurity',
+          title: 'Cisco Introduction to Cybersecurity',
+          issuer: 'Cisco Networking Academy',
+          issuedDate: 'Issued Jun 11, 2022',
+          imageAssetPath: 'assets/certs/cisco-intro-cybersecurity-cert.webp',
         ),
       ],
       socialLinks: <SocialLink>[

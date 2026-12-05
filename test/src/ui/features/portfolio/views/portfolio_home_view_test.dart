@@ -79,8 +79,8 @@ void main() {
         expect(find.text('6 Apps'), findsOneWidget);
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('8 Outcomes'), findsOneWidget);
-        expect(find.text('3 Certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.3.0)'), findsOneWidget);
+        expect(find.text('4 Certs'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.4.0)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(
@@ -594,6 +594,33 @@ void main() {
               .data,
           '140%',
         );
+        await tester.tap(
+          find.byKey(const ValueKey<String>('cert-dialog-close')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(CertificationPreviewDialog), findsNothing);
+
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey<String>('cert-preview-cisco-cyber')),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('cert-preview-cisco-cyber')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(
+            const ValueKey<String>('cert-preview-cisco-intro-cybersecurity'),
+          ),
+          findsOneWidget,
+        );
+        await tester.tap(
+          find.byKey(const ValueKey<String>('cert-preview-cisco-cyber')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(CertificationPreviewDialog), findsOneWidget);
         await tester.tap(
           find.byKey(const ValueKey<String>('cert-dialog-close')),
         );

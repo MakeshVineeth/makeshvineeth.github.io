@@ -59,14 +59,32 @@ class CertificationCard extends StatelessWidget {
                   child: Stack(
                     children: <Widget>[
                       SizedBox(
-                        height: 152,
+                        height: 172,
                         width: double.infinity,
-                        child: SmoothAssetImage(
-                          assetPath: imagePath,
-                          alignment: Alignment.topCenter,
-                          cacheWidth: 640,
-                          excludeFromSemantics: true,
-                          placeholderColor: colors.surfaceMuted,
+                        child: ColoredBox(
+                          color: colors.surfaceMuted,
+                          child: Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                  color: colors.border.withValues(alpha: 0.7),
+                                ),
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(7),
+                                child: SmoothAssetImage(
+                                  assetPath: imagePath,
+                                  fit: BoxFit.contain,
+                                  cacheWidth: 640,
+                                  excludeFromSemantics: true,
+                                  placeholderColor: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                       Positioned.fill(

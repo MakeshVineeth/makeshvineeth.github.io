@@ -28,11 +28,11 @@ void main() {
       expect(snapshot.careerMilestones.length, 6);
       expect(snapshot.orgAchievements.length, 8);
       expect(snapshot.skillCategories.length, 9);
-      expect(snapshot.certifications.length, 3);
+      expect(snapshot.certifications.length, 4);
       expect(snapshot.socialLinks.length, 7);
       expect(File('assets/logos/makeshtech-logo.png').existsSync(), isTrue);
 
-      expect(snapshot.releaseMetadata.siteVersion, '9.3.0');
+      expect(snapshot.releaseMetadata.siteVersion, '9.4.0');
       expect(
         UrlSecurityPolicy.parseAllowedUri(
           snapshot.releaseMetadata.portfolioUrl,
@@ -175,13 +175,21 @@ void main() {
       }
 
       for (final CertificationEntry cert in snapshot.certifications) {
-        if (cert.imageAssetPath != null) {
-          expect(
-            File(cert.imageAssetPath!).existsSync(),
-            isTrue,
-            reason: 'Missing cert image ${cert.imageAssetPath}',
-          );
-        }
+        expect(
+          cert.issuedDate,
+          isNotNull,
+          reason: 'Missing issued date on ${cert.id}',
+        );
+        expect(
+          cert.imageAssetPath,
+          isNotNull,
+          reason: 'Missing cert image path on ${cert.id}',
+        );
+        expect(
+          File(cert.imageAssetPath!).existsSync(),
+          isTrue,
+          reason: 'Missing cert image ${cert.imageAssetPath}',
+        );
         if (cert.credentialUrl != null) {
           expect(
             UrlSecurityPolicy.parseAllowedUri(cert.credentialUrl!),

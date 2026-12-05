@@ -108,6 +108,7 @@ class _ResponsiveSkillGrid extends StatelessWidget {
           >= 580 => 2,
           _ => 1,
         };
+
         const double spacing = 16;
         final double cardWidth =
             (maxWidth - (spacing * (columns - 1))) / columns;
@@ -152,7 +153,7 @@ class _ResponsiveCertificationGrid extends StatelessWidget {
       builder: (BuildContext context, BoxConstraints constraints) {
         final double maxWidth = constraints.maxWidth;
         final int columns = switch (maxWidth) {
-          >= 920 => 3,
+          >= 920 => certifications.length == 4 ? 2 : 3,
           >= 580 => 2,
           _ => 1,
         };
