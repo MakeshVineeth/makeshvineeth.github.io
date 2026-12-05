@@ -44,10 +44,16 @@
       content="MakeshTech Hub — Software Engineering Portfolio & Projects by Makesh Vineeth."
     />
 
-    <!-- Favicon & PWA icons -->
+    <!-- Parallel resource hints & early theme resolution -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
     <link rel="preload" href="flutter_bootstrap.js" as="script" />
+    <link rel="modulepreload" href="main.dart.mjs" />
+    <link rel="preload" href="main.dart.wasm" as="fetch" crossorigin />
+    <script src="theme_boot.js"></script>
+
+    <!-- Favicon & PWA icons -->
     <link rel="icon" type="image/png" href="favicon.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -57,61 +63,133 @@
     <link rel="manifest" href="manifest.json" />
 
     <style type="text/css">
-      body {
-        margin: 0;
-        background-color: #f7f8fc;
-      }
-
-      .loading {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin: 0;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-      }
-
-      .loader {
-        border: 5px solid #405fac;
-        border-radius: 50%;
-        border-left: 5px solid #f7f8fc;
-        width: 40px;
-        height: 40px;
-        animation: spin 1s linear infinite;
-      }
-
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
+      :root {
+        --boot-bg: #f7f8fc;
+        --boot-ink: #111827;
+        --boot-muted: #52607a;
+        --boot-accent: #405fac;
+        --boot-track: rgba(64, 95, 172, 0.14);
+        --boot-border: rgba(17, 24, 39, 0.08);
       }
 
       @media (prefers-color-scheme: dark) {
-        body {
-          background-color: #0d101b;
-        }
-
-        .loader {
-          border-color: #9ab5ff;
-          border-left-color: #0d101b;
+        :root {
+          --boot-bg: #0d101b;
+          --boot-ink: #f3f5fc;
+          --boot-muted: #9aa7c2;
+          --boot-accent: #9ab5ff;
+          --boot-track: rgba(154, 181, 255, 0.18);
+          --boot-border: rgba(255, 255, 255, 0.1);
         }
       }
 
+      :root[data-theme="light"] {
+        --boot-bg: #f7f8fc;
+        --boot-ink: #111827;
+        --boot-muted: #52607a;
+        --boot-accent: #405fac;
+        --boot-track: rgba(64, 95, 172, 0.14);
+        --boot-border: rgba(17, 24, 39, 0.08);
+      }
+
+      :root[data-theme="dark"] {
+        --boot-bg: #0d101b;
+        --boot-ink: #f3f5fc;
+        --boot-muted: #9aa7c2;
+        --boot-accent: #9ab5ff;
+        --boot-track: rgba(154, 181, 255, 0.18);
+        --boot-border: rgba(255, 255, 255, 0.1);
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background-color: var(--boot-bg);
+        color: var(--boot-ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+      }
+
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background-color: var(--boot-bg);
+        opacity: 1;
+        transition: opacity 220ms ease;
+      }
+
+      #boot-splash.boot-fade-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .boot-logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        border: 1px solid var(--boot-border);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        object-fit: cover;
+      }
+
+      .boot-title {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--boot-ink);
+      }
+
+      .boot-progress-track {
+        width: 180px;
+        height: 3px;
+        border-radius: 999px;
+        background-color: var(--boot-track);
+        overflow: hidden;
+      }
+
+      #boot-progress-fill {
+        width: 15%;
+        height: 100%;
+        border-radius: 999px;
+        background-color: var(--boot-accent);
+        transition: width 260ms ease;
+      }
+
+      #boot-status {
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--boot-muted);
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .loader {
-          animation: none;
+        #boot-splash,
+        #boot-progress-fill {
+          transition: none;
         }
       }
     </style>
   </head>
   <body>
-    <div class="loading" role="status" aria-label="Loading MakeshTech Hub">
-      <div class="loader"></div>
+    <div id="boot-splash" role="status" aria-live="polite">
+      <img
+        class="boot-logo"
+        src="icons/Icon-192.png"
+        alt="MakeshTech Hub"
+        width="56"
+        height="56"
+      />
+      <div class="boot-title">MakeshTech Hub</div>
+      <div class="boot-progress-track" aria-hidden="true">
+        <div id="boot-progress-fill"></div>
+      </div>
+      <div id="boot-status">Starting MakeshTech Hub…</div>
     </div>
     <noscript>
       <p style="font-family: sans-serif; text-align: center; padding: 2rem;">
