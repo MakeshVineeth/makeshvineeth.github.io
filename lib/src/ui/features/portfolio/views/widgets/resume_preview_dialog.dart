@@ -15,10 +15,14 @@ class ResumePreviewDialog extends StatefulWidget {
   /// Callback invoked when the visitor triggers PDF file download.
   final VoidCallback onDownloadPdf;
 
+  /// Optional callback invoked when the visitor shares the resume link.
+  final VoidCallback? onShareResume;
+
   /// Creates a [ResumePreviewDialog].
   const new({
     required this.releaseMetadata,
     required this.onDownloadPdf,
+    this.onShareResume,
     super.key,
   });
 
@@ -27,12 +31,14 @@ class ResumePreviewDialog extends StatefulWidget {
     BuildContext context, {
     required ReleaseMetadata releaseMetadata,
     required VoidCallback onDownloadPdf,
+    VoidCallback? onShareResume,
   }) {
     return showDialog<void>(
       context: context,
       builder: (BuildContext dialogContext) => ResumePreviewDialog(
         releaseMetadata: releaseMetadata,
         onDownloadPdf: onDownloadPdf,
+        onShareResume: onShareResume,
       ),
     );
   }
@@ -233,6 +239,7 @@ class _ResumePreviewDialogState extends State<ResumePreviewDialog> {
                     colors: colors,
                     styles: styles,
                     onDownloadPdf: widget.onDownloadPdf,
+                    onShareResume: widget.onShareResume,
                   ),
                 ],
               ),
@@ -352,6 +359,7 @@ class _ResumeDialogFooter extends StatelessWidget {
   final PortfolioColors colors;
   final PortfolioTextStyles styles;
   final VoidCallback onDownloadPdf;
+  final VoidCallback? onShareResume;
 
   const new({
     required this.fileName,
@@ -359,6 +367,7 @@ class _ResumeDialogFooter extends StatelessWidget {
     required this.colors,
     required this.styles,
     required this.onDownloadPdf,
+    this.onShareResume,
   });
 
   @override
@@ -370,7 +379,7 @@ class _ResumeDialogFooter extends StatelessWidget {
       runSpacing: 10,
       children: <Widget>[
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 460),
+          constraints: const BoxConstraints(maxWidth: 420),
           child: Text(
             '$fileName · $updatedLabel',
             maxLines: 1,
@@ -378,12 +387,28 @@ class _ResumeDialogFooter extends StatelessWidget {
             style: styles.monoTag.copyWith(color: colors.inkSecondary),
           ),
         ),
-        FilledButton.icon(
-          key: const ValueKey<String>('resume-viewer-download'),
-          onPressed: onDownloadPdf,
-          icon: const Icon(Icons.download_rounded, size: 18),
-          label: const Text('Download PDF'),
-          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: <Widget>[
+            if (onShareResume != null)
+              OutlinedButton.icon(
+                key: const ValueKey<String>('resume-viewer-share'),
+                onPressed: onShareResume,
+                icon: const Icon(Icons.share_rounded, size: 18),
+                label: const Text('Share'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                ),
+              ),
+            FilledButton.icon(
+              key: const ValueKey<String>('resume-viewer-download'),
+              onPressed: onDownloadPdf,
+              icon: const Icon(Icons.download_rounded, size: 18),
+              label: const Text('Download PDF'),
+              style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+            ),
+          ],
         ),
       ],
     );

@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:makesh_gitpage/src/app.dart';
 import 'package:makesh_gitpage/src/domain/models/launch_outcome.dart';
+import 'package:makesh_gitpage/src/domain/models/share_outcome.dart';
+import 'package:makesh_gitpage/src/domain/services/content_share_gateway.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
 import 'package:makesh_gitpage/src/domain/services/page_refresh_gateway.dart';
 import 'package:makesh_gitpage/src/ui/core/theme/portfolio_palette.dart';
@@ -31,6 +33,16 @@ class _SpyPageRefreshGateway implements PageRefreshGateway {
   }
 }
 
+class _SpyContentShareGateway implements ContentShareGateway {
+  final List<SharePayload> shared = <SharePayload>[];
+
+  @override
+  Future<ShareOutcome> shareContent(SharePayload payload) async {
+    shared.add(payload);
+    return const ShareCompleted();
+  }
+}
+
 void main() {
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
@@ -46,6 +58,7 @@ void main() {
 
         final _SpyExternalLinkGateway spyGateway = _SpyExternalLinkGateway();
         final _SpyPageRefreshGateway spyRefresh = _SpyPageRefreshGateway();
+        final _SpyContentShareGateway spyShare = _SpyContentShareGateway();
         await tester.pumpWidget(
           Builder(
             builder: (BuildContext context) {
@@ -54,6 +67,7 @@ void main() {
                 child: PortfolioApp(
                   linkGateway: spyGateway,
                   refreshGateway: spyRefresh,
+                  shareGateway: spyShare,
                 ),
               );
             },
@@ -66,7 +80,14 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('8 Outcomes'), findsOneWidget);
         expect(find.text('3 Certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.2.1)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.3.0)'), findsOneWidget);
+
+        // TopBar Share Portfolio button shares canonical portfolio URL cleanly
+        await tester.tap(
+          find.byKey(const ValueKey<String>('nav-share-portfolio')),
+        );
+        await tester.pump();
+        expect(spyShare.shared.last.url, 'https://makeshvineeth.github.io/');
         expect(find.text('Resume updated Nov 27, 2026'), findsOneWidget);
         expect(find.text('OUR PROJECTS'), findsOneWidget);
         expect(
@@ -144,6 +165,14 @@ void main() {
         );
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
+        await tester.tap(
+          find.byKey(const ValueKey<String>('resume-viewer-share')),
+        );
+        await tester.pump();
+        expect(
+          spyShare.shared.last.url,
+          'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',
+        );
         await tester.tap(
           find.byKey(const ValueKey<String>('resume-viewer-close')),
         );
@@ -484,6 +513,15 @@ void main() {
           find.byKey(const ValueKey<String>('resume-viewer-close')),
         );
         await tester.pumpAndSettle();
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('experience-share-resume')),
+        );
+        await tester.pump();
+        expect(
+          spyShare.shared.last.url,
+          'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',
+        );
 
         await tester.ensureVisible(
           find.byKey(const ValueKey<String>('org-link-saxo-senior-associate')),

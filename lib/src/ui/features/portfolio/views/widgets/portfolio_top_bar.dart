@@ -17,11 +17,15 @@ class PortfolioTopBar extends StatelessWidget {
   /// Callback triggered when the user selects the Contact navigation action.
   final VoidCallback onContactPressed;
 
+  /// Callback triggered when the user shares the portfolio website link.
+  final VoidCallback onSharePortfolio;
+
   /// Creates a [PortfolioTopBar].
   const new({
     required this.onBrandTap,
     required this.onSelectTab,
     required this.onContactPressed,
+    required this.onSharePortfolio,
     super.key,
   });
 
@@ -88,6 +92,25 @@ class PortfolioTopBar extends StatelessWidget {
               ),
               const SizedBox(width: 6),
             ],
+            IconButton(
+              key: const ValueKey<String>('nav-share-portfolio'),
+              tooltip: 'Share portfolio',
+              onPressed: onSharePortfolio,
+              icon: Icon(
+                Icons.share_rounded,
+                size: 20,
+                color: colors.inkPrimary,
+              ),
+              style: IconButton.styleFrom(
+                minimumSize: const Size(48, 48),
+                backgroundColor: colors.surfaceMuted,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(color: colors.border),
+                ),
+              ),
+            ),
+            const SizedBox(width: 6),
             _ThemeModeMenuButton(themeMode: themeMode, colors: colors),
           ],
         ),

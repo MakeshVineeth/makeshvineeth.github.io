@@ -5,6 +5,8 @@ import 'package:makesh_gitpage/src/domain/models/portfolio_section_tab.dart';
 import 'package:makesh_gitpage/src/domain/models/project_category.dart';
 import 'package:makesh_gitpage/src/domain/models/project_entry.dart';
 import 'package:makesh_gitpage/src/domain/models/project_sort_mode.dart';
+import 'package:makesh_gitpage/src/domain/models/share_outcome.dart';
+import 'package:makesh_gitpage/src/domain/services/content_share_gateway.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
 import 'package:makesh_gitpage/src/domain/services/page_refresh_gateway.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/view_models/portfolio_view_model.dart';
@@ -33,19 +35,33 @@ class _FakePageRefreshGateway implements PageRefreshGateway {
   }
 }
 
+class _FakeContentShareGateway implements ContentShareGateway {
+  final List<SharePayload> sharedPayloads = <SharePayload>[];
+  ShareOutcome nextOutcome = const ShareCompleted();
+
+  @override
+  Future<ShareOutcome> shareContent(SharePayload payload) async {
+    sharedPayloads.add(payload);
+    return nextOutcome;
+  }
+}
+
 void main() {
   group('PortfolioViewModel', () {
     late _FakeExternalLinkGateway gateway;
     late _FakePageRefreshGateway refreshGateway;
+    late _FakeContentShareGateway shareGateway;
     late PortfolioViewModel viewModel;
 
     setUp(() {
       gateway = _FakeExternalLinkGateway();
       refreshGateway = _FakePageRefreshGateway();
+      shareGateway = _FakeContentShareGateway();
       viewModel = PortfolioViewModel(
         repository: const CuratedPortfolioRepository(),
         linkGateway: gateway,
         refreshGateway: refreshGateway,
+        shareGateway: shareGateway,
       );
     });
 
@@ -177,6 +193,28 @@ void main() {
         await viewModel.refreshPortfolio();
         expect(count, 1);
         expect(refreshGateway.callCount, 1);
+      },
+    );
+
+    test(
+      'sharePortfolio and shareResume validate URLs and delegate payloads',
+      () async {
+        final ShareOutcome portfolioOutcome = await viewModel.sharePortfolio();
+        expect(portfolioOutcome, isA<ShareCompleted>());
+        expect(
+          shareGateway.sharedPayloads.last.url,
+          'https://makeshvineeth.github.io/',
+        );
+
+        shareGateway.nextOutcome = const ShareCopiedFallback(
+          'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',
+        );
+        final ShareOutcome resumeOutcome = await viewModel.shareResume();
+        expect(resumeOutcome, isA<ShareCopiedFallback>());
+        expect(
+          shareGateway.sharedPayloads.last.url,
+          'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',
+        );
       },
     );
   });

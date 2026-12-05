@@ -6,10 +6,12 @@ import 'package:provider/provider.dart';
 import '../../../../../domain/models/portfolio_snapshot.dart';
 import '../../../../../domain/models/project_category.dart';
 import '../../../../../domain/models/release_metadata.dart';
+import '../../../../../domain/models/share_outcome.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/entrance_fade_slide.dart';
 import '../../../../core/widgets/max_width_section.dart';
+import '../../../../core/widgets/share_feedback_snackbar.dart';
 import '../../../../core/widgets/typewriter_tagline.dart';
 import '../../view_models/portfolio_view_model.dart';
 import 'resume_preview_dialog.dart';
@@ -146,6 +148,16 @@ class PortfolioHeroSection extends StatelessWidget {
                                   context
                                       .read<PortfolioViewModel>()
                                       .openExternalLink(meta.resumeDownloadUrl),
+                                ),
+                                onShareResume: () => unawaited(
+                                  context
+                                      .read<PortfolioViewModel>()
+                                      .shareResume()
+                                      .then((ShareOutcome outcome) {
+                                        if (context.mounted) {
+                                          showShareFeedback(context, outcome);
+                                        }
+                                      }),
                                 ),
                               ),
                             ),

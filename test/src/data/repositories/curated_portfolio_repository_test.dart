@@ -32,7 +32,13 @@ void main() {
       expect(snapshot.socialLinks.length, 7);
       expect(File('assets/logos/makeshtech-logo.png').existsSync(), isTrue);
 
-      expect(snapshot.releaseMetadata.siteVersion, '9.2.1');
+      expect(snapshot.releaseMetadata.siteVersion, '9.3.0');
+      expect(
+        UrlSecurityPolicy.parseAllowedUri(
+          snapshot.releaseMetadata.portfolioUrl,
+        ),
+        isNotNull,
+      );
       expect(snapshot.releaseMetadata.siteUpdatedLabel, isNotEmpty);
       expect(snapshot.releaseMetadata.resumeUpdatedLabel, isNotEmpty);
       expect(snapshot.releaseMetadata.resumePreviewPages, isNotEmpty);

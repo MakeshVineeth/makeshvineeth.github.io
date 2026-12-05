@@ -13,6 +13,7 @@ void main() {
         'package:material_ui/',
         'package:cupertino_ui/',
         'package:google_fonts/',
+        'package:share_plus/',
         'package:url_launcher/',
         'package:provider/',
         'dart:ui',

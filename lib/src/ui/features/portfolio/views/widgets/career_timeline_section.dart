@@ -6,9 +6,11 @@ import 'package:provider/provider.dart';
 import '../../../../../domain/models/career_milestone.dart';
 import '../../../../../domain/models/portfolio_snapshot.dart';
 import '../../../../../domain/models/release_metadata.dart';
+import '../../../../../domain/models/share_outcome.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/max_width_section.dart';
+import '../../../../core/widgets/share_feedback_snackbar.dart';
 import '../../view_models/portfolio_view_model.dart';
 import 'resume_preview_dialog.dart';
 import 'split_career_timeline.dart';
@@ -95,6 +97,13 @@ class _ExperienceHeader extends StatelessWidget {
     final ReleaseMetadata meta = snapshot.releaseMetadata;
     final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
 
+    Future<void> shareResume() async {
+      final ShareOutcome outcome = await viewModel.shareResume();
+      if (context.mounted) {
+        showShareFeedback(context, outcome);
+      }
+    }
+
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surface,
@@ -178,10 +187,23 @@ class _ExperienceHeader extends StatelessWidget {
                         onDownloadPdf: () => unawaited(
                           viewModel.openExternalLink(meta.resumeDownloadUrl),
                         ),
+                        onShareResume: () => unawaited(shareResume()),
                       ),
                     ),
                     icon: const Icon(Icons.description_outlined, size: 17),
                     label: const Text('View PDF'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                  ),
+                ),
+                Semantics(
+                  hint: 'Shares PDF resume link via native share sheet',
+                  child: OutlinedButton.icon(
+                    key: const ValueKey<String>('experience-share-resume'),
+                    onPressed: () => unawaited(shareResume()),
+                    icon: const Icon(Icons.share_rounded, size: 17),
+                    label: const Text('Share Resume'),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(48, 48),
                     ),

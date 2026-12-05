@@ -4,8 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../domain/models/portfolio_section_tab.dart';
+import '../../../../domain/models/share_outcome.dart';
 import '../../../core/theme/portfolio_palette.dart';
 import '../../../core/widgets/scroll_jump_controls.dart';
+import '../../../core/widgets/share_feedback_snackbar.dart';
 import '../../../core/widgets/smooth_wheel_scroll_wrapper.dart';
 import '../view_models/portfolio_view_model.dart';
 import 'widgets/career_timeline_section.dart';
@@ -132,6 +134,14 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView>
     );
   }
 
+  Future<void> _sharePortfolio() async {
+    final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
+    final ShareOutcome outcome = await viewModel.sharePortfolio();
+    if (mounted) {
+      showShareFeedback(context, outcome);
+    }
+  }
+
   Future<void> _handleRefresh() async {
     final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
     final bool disableAnimations = MediaQuery.disableAnimationsOf(context);
@@ -207,6 +217,7 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView>
                       onBrandTap: _goHome,
                       onSelectTab: _selectTab,
                       onContactPressed: _openContactDialog,
+                      onSharePortfolio: () => unawaited(_sharePortfolio()),
                     ),
                     SliverToBoxAdapter(
                       child: PortfolioSearchBar(onSelectTab: _selectTab),

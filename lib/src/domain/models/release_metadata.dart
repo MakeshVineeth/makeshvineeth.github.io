@@ -18,6 +18,9 @@ class ReleaseMetadata {
   /// Direct HTTPS download URL for the latest PDF resume.
   final String resumeDownloadUrl;
 
+  /// Canonical public HTTPS URL of the portfolio website for sharing.
+  final String portfolioUrl;
+
   /// Bundled high-resolution page assets rendered from the active PDF resume.
   final List<String> resumePreviewPages;
 
@@ -29,6 +32,7 @@ class ReleaseMetadata {
     required this.resumeUpdatedLabel,
     required this.resumeViewUrl,
     required this.resumeDownloadUrl,
+    required this.portfolioUrl,
     this.resumePreviewPages = const <String>[],
   });
 }

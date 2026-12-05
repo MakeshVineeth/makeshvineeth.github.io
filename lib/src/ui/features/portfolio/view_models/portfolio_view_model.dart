@@ -11,8 +11,11 @@ import '../../../../domain/models/portfolio_snapshot.dart';
 import '../../../../domain/models/project_category.dart';
 import '../../../../domain/models/project_entry.dart';
 import '../../../../domain/models/project_sort_mode.dart';
+import '../../../../domain/models/release_metadata.dart';
+import '../../../../domain/models/share_outcome.dart';
 import '../../../../domain/models/skill_category_group.dart';
 import '../../../../domain/repositories/portfolio_catalog_repository.dart';
+import '../../../../domain/services/content_share_gateway.dart';
 import '../../../../domain/services/external_link_gateway.dart';
 import '../../../../domain/services/fuzzy_search_engine.dart';
 import '../../../../domain/services/highlighted_text_parser.dart';
@@ -23,6 +26,7 @@ class PortfolioViewModel extends ChangeNotifier {
   final PortfolioCatalogRepository _repository;
   final ExternalLinkGateway _linkGateway;
   final PageRefreshGateway? _refreshGateway;
+  final ContentShareGateway? _shareGateway;
 
   PortfolioSnapshot _snapshot;
   PortfolioSectionTab _activeTab = PortfolioSectionTab.projects;
@@ -36,6 +40,7 @@ class PortfolioViewModel extends ChangeNotifier {
     required this._repository,
     required this._linkGateway,
     this._refreshGateway,
+    this._shareGateway,
     ThemeMode initialThemeMode = ThemeMode.system,
   }) : _themeMode = initialThemeMode,
        _snapshot = _repository.loadPortfolio();
@@ -253,6 +258,58 @@ class PortfolioViewModel extends ChangeNotifier {
         AppDiagnostics.logWarning('Gateway rejected URL: $rawUrl');
       case LaunchFailed(:final String reason):
         AppDiagnostics.logWarning('Gateway launch failed: $reason');
+    }
+    return outcome;
+  }
+
+  /// Shares the public portfolio website link via [ContentShareGateway].
+  Future<ShareOutcome> sharePortfolio() {
+    final ReleaseMetadata meta = _snapshot.releaseMetadata;
+    return _shareValidatedPayload(
+      SharePayload(
+        title: '${_snapshot.appTitle} — ${_snapshot.engineerName}',
+        subject: '${_snapshot.engineerName} — Software Engineering Portfolio',
+        text:
+            'Explore ${_snapshot.engineerName}\'s engineering portfolio, FinTech impact, and production Flutter apps:',
+        url: meta.portfolioUrl,
+      ),
+    );
+  }
+
+  /// Shares the latest public PDF resume link via [ContentShareGateway].
+  Future<ShareOutcome> shareResume() {
+    final ReleaseMetadata meta = _snapshot.releaseMetadata;
+    return _shareValidatedPayload(
+      SharePayload(
+        title: '${_snapshot.engineerName} — Resume (PDF)',
+        subject:
+            '${_snapshot.engineerName} — Resume (${meta.resumeUpdatedLabel})',
+        text:
+            'View or download ${_snapshot.engineerName}\'s latest resume PDF:',
+        url: meta.resumeViewUrl,
+      ),
+    );
+  }
+
+  Future<ShareOutcome> _shareValidatedPayload(SharePayload payload) async {
+    final Uri? parsedUri = UrlSecurityPolicy.parseAllowedUri(payload.url);
+    if (parsedUri == null) {
+      AppDiagnostics.logWarning('Rejected disallowed share URL.');
+      return const ShareFailed('Disallowed or malformed share URL.');
+    }
+    if (_shareGateway == null) {
+      return const ShareFailed('Share gateway unavailable.');
+    }
+    final ShareOutcome outcome = await _shareGateway.shareContent(payload);
+    switch (outcome) {
+      case ShareCompleted():
+        AppDiagnostics.logDebug('Shared link: ${parsedUri.host}');
+      case ShareCopiedFallback():
+        AppDiagnostics.logDebug('Copied fallback link: ${parsedUri.host}');
+      case ShareDismissed():
+        AppDiagnostics.logDebug('Share sheet dismissed.');
+      case ShareFailed(:final String reason):
+        AppDiagnostics.logWarning('Share failed: $reason');
     }
     return outcome;
   }
