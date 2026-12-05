@@ -377,7 +377,7 @@ break
 default:s=null}s=A.T(s,t.N)
 return s},
 b_v(){var s=A.d9().b,r=s==null?null:s.canvasKitVariant
-s=A.b25(A.aTS(B.Nq,r==null?"auto":r))
+s=A.b25(A.aTS(B.Ns,r==null?"auto":r))
 return new A.a2(s,new A.aB4(),A.a_(s).h("a2<1,A>"))},
 b1q(a,b){return b+a},
 a1W(){var s=0,r=A.Q(t.m),q,p,o,n
@@ -15167,7 +15167,7 @@ r.toString
 A.f8(r)
 q=a.i(0,"swipeEdge")
 q.toString
-return new A.nM(s,r,B.Nh[A.eN(q)])},
+return new A.nM(s,r,B.Nj[A.eN(q)])},
 DS:function DS(a,b){this.a=a
 this.b=b},
 nM:function nM(a,b,c){this.a=a
@@ -17413,7 +17413,7 @@ if(a.as!==q)return q?-1:1
 return 0},
 aTH(a,b){var s=A.a_(b).h("a2<1,dS>")
 s=A.T(new A.a2(b,new A.a6N(),s),s.h("an.E"))
-return A.aSZ(!0,s,a,B.NW,!0,B.Ic,null)},
+return A.aSZ(!0,s,a,B.NY,!0,B.Ic,null)},
 aDC(a){var s
 try{a.e8()}catch(s){a.Qg()}a.w=B.a3W
 try{a.bm(A.b22())}catch(s){}},
@@ -18063,7 +18063,7 @@ _.as=!0
 _.at=!1
 _.$ti=d},
 NJ(a,b){var s
-if(a.j(0,b))return new A.L7(B.NL)
+if(a.j(0,b))return new A.L7(B.NN)
 s=A.b([],t.fJ)
 A.c8()
 a.ki(new A.a9V(b,A.ay(t.u),s))
@@ -22080,11 +22080,11 @@ aXj(a){var s,r,q,p,o,n,m,l,k,j=A.b([],t.s)
 for(s=0;s<7;++s){r=B.eA[s]
 j.push((r.b+" "+r.c+" "+B.c.bc(r.r," ")).toLowerCase())}for(s=0;s<7;++s){q=B.cC[s]
 p=q.as
-j.push((q.e+" "+q.x+" "+q.Q+" "+new A.a2(p,A.b2a(),A.a_(p).h("a2<1,A>")).bc(0," ")).toLowerCase())}for(s=0;s<9;++s){o=B.j0[s]
+j.push((q.e+" "+q.x+" "+q.Q+" "+new A.a2(p,A.b2a(),A.a_(p).h("a2<1,A>")).bc(0," ")).toLowerCase())}for(s=0;s<9;++s){o=B.j_[s]
 j.push((o.c+" "+o.b+" "+o.e+" "+A.p2(o.f,"**","")).toLowerCase())}for(s=0;s<9;++s){n=B.mC[s]
 j.push((n.b+" "+J.aD3(n.d," ")).toLowerCase())}for(s=0;s<6;++s){m=B.mz[s]
 j.push((m.b+" "+m.c).toLowerCase())}p=t.oq
-l=new A.a2(B.j_,new A.ajb(),p).bc(0," ")
+l=new A.a2(B.j0,new A.ajb(),p).bc(0," ")
 k=new A.a2(B.j1,new A.ajc(),p).bc(0," ")
 j.push((l+" "+k+" Standard notice period applies (details shared on request)").toLowerCase())
 return j},
@@ -22093,7 +22093,7 @@ for(s=b.length,r=0,q=0;q<s;++q)if(B.d.n(b[q],a))++r
 return r},
 aXh(a,b){var s,r,q,p,o,n,m="Quick facts"
 b.push(B.a3J)
-for(s=0;s<8;++s){r=B.j_[s]
+for(s=0;s<8;++s){r=B.j0[s]
 q=r.b
 p=q===B.eN
 if(p||q===B.h_){o=B.c.ga_(r.a.split(" "))
@@ -25130,7 +25130,7 @@ case 4:s=l.a
 s===$&&A.a()
 s=A.bz(s,200)
 r=A.bz(A.a5S(l,B.rz,B.MH),24)
-q=A.bz(A.a5S(l,B.rz,B.NB),32)
+q=A.bz(A.a5S(l,B.rz,B.ND),32)
 p=A.bz(l.a,10)
 o=A.bz(l.a,12)
 l.d===$&&A.a()
@@ -25140,8 +25140,8 @@ break
 case 5:s=l.a
 s===$&&A.a()
 s=A.bz(A.Ba(s+240),40)
-r=A.bz(A.a5S(l,B.rB,B.Op),24)
-q=A.bz(A.a5S(l,B.rB,B.Oq),32)
+r=A.bz(A.a5S(l,B.rB,B.Or),24)
+q=A.bz(A.a5S(l,B.rB,B.Os),32)
 p=A.bz(l.a+15,8)
 o=A.bz(l.a+15,12)
 l.d===$&&A.a()
@@ -30359,7 +30359,7 @@ a9i(a){var s=a/100
 return(s<=0.0031308?s*12.92:1.055*Math.pow(s,0.4166666666666667)-0.055)*255},
 aDS(a){var s=Math.pow(Math.abs(a),0.42)
 return A.qr(a)*400*s/(s+27.13)},
-aDT(a){var s=A.aE8(a,B.Oo),r=A.aDS(s[0]),q=A.aDS(s[1]),p=A.aDS(s[2])
+aDT(a){var s=A.aE8(a,B.Oq),r=A.aDS(s[0]),q=A.aDS(s[1]),p=A.aDS(s[2])
 return Math.atan2((r+q-2*p)/9,(11*r+-12*q+p)/11)},
 aUy(a,b){var s,r,q,p,o,n=B.j.bW(b,4)<=1?0:100,m=(b&1)===0?0:100
 if(b<4){s=(a-n*0.7152-m*0.0722)/0.2126
@@ -35169,7 +35169,7 @@ q===$&&A.a()
 q=q.a
 q.toString
 s=q.a.getGlyphPositionAtCoordinate(a.a,a.b)
-r=B.Nj[J.az(s.affinity.value)]
+r=B.Nl[J.az(s.affinity.value)]
 return new A.ab(J.az(s.pos),r)},
 M5(a){var s=this.a
 s===$&&A.a()
@@ -37402,7 +37402,7 @@ acK(){var s=this,r=s.r
 if(r==null){r=s.r=new A.Kx(s.c)
 r.d=new A.a7w(s)}return r},
 Lh(a){var s,r,q,p,o,n,m=this
-if(B.c.n(B.Ox,a.type)){s=m.acK()
+if(B.c.n(B.Oy,a.type)){s=m.acK()
 s.toString
 r=m.c.$0()
 q=r.b
@@ -37415,7 +37415,7 @@ if(m.f!==B.qX){m.f=B.qX
 m.Sx()}}return m.d.a.a2W(a)},
 Sx(){var s,r
 for(s=this.w,r=0;r<s.length;++r)s[r].$1(this.f)},
-a2V(a){if(B.c.n(B.NE,a))return this.f===B.iN
+a2V(a){if(B.c.n(B.NG,a))return this.f===B.iN
 return!1}}
 A.a7x.prototype={
 $0(){return new A.j6(Date.now(),0,!1)},
@@ -44784,7 +44784,7 @@ if(o>0)return s
 return null}}
 A.aoO.prototype={
 F(a,b){this.PB(b,0,b.length,!1)},
-bj(){this.PB(B.NK,0,0,!0)}}
+bj(){this.PB(B.NM,0,0,!0)}}
 A.aAx.prototype={
 PB(a,b,c,d){var s=this.b.YB(a,b,c,d)
 if(s!=null)this.a.kD(s,0,s.length,d)
@@ -47484,7 +47484,7 @@ q=j.b.x
 q===$&&A.a()
 p=B.e.h4(8*q)
 for(q=j.e,o=8*q,n=j.f,q=q<1,m=j.c,l=0;l<o;++l){k=B.j.bW(l-p,8)
-s.r=m.e3(q?147:B.Of[k]).gq()
+s.r=m.e3(q?147:B.Oh[k]).gq()
 a.eR(n,s)
 r.rotate(45,0,0)}r.restore()},
 eo(a){return a.b!==this.b||!a.c.j(0,this.c)||a.e!==this.e}}
@@ -47971,7 +47971,7 @@ q=A.nA(B.R6,B.f,q==null?1:q)
 q.toString
 p=o.a6(p.gq())
 if(p==null)p=1
-return A.aLf(A.aKj(null,B.p,new A.uJ(p,B.Ne,new A.bU(B.Es,this.e)),r,1,B.WD),q)}}
+return A.aLf(A.aKj(null,B.p,new A.uJ(p,B.Nf,new A.bU(B.Es,this.e)),r,1,B.WD),q)}}
 A.Jm.prototype={
 l(){var s=this,r=s.b5$
 if(r!=null)r.H(s.geO())
@@ -53759,7 +53759,7 @@ gTa(){var s=this.f
 return s==null?this.f=this.a.c.v4():s},
 gKx(){var s,r,q,p=this,o=p.giJ(),n=p.r
 if(n!=null&&o.j(0,p.w))return n
-if(!isFinite(o.a)||!isFinite(o.b))s=B.NV
+if(!isFinite(o.a)||!isFinite(o.b))s=B.NX
 else if(o.j(0,B.f))s=p.gTa()
 else{r=p.gTa()
 q=A.a_(r).h("a2<1,uE>")
@@ -64269,7 +64269,7 @@ break
 case 1:return A.O(q,r)}})
 return A.P($async$FT,r)},
 acq(a,b){var s,r,q,p
-if(a===b)return B.NT
+if(a===b)return B.NV
 s=A.b([],t.QP)
 if(a==null)s.push(b)
 else{r=B.c.ix(B.fF,a)
@@ -66236,7 +66236,7 @@ A.lW.prototype={}
 A.Ph.prototype={
 m7(a,b){var s,r,q,p,o,n=$.X.p$.d.c
 if(n==null||n.e==null)return!1
-for(s=t.C,r=0;r<2;++r){q=B.NF[r]
+for(s=t.C,r=0;r<2;++r){q=B.NH[r]
 p=n.e
 p.toString
 o=A.aD5(p,q,s)
@@ -66348,7 +66348,7 @@ this.eP()}}
 A.op.prototype={
 k(a){return"Entry#"+A.bs(this)+"("+this.d.k(0)+")"}}
 A.ye.prototype={
-ab(){return new A.EV(A.ay(t.me),B.NN,null,null)},
+ab(){return new A.EV(A.ay(t.me),B.NP,null,null)},
 ayw(a,b){return this.w.$2(a,b)},
 av0(a,b){return this.x.$2(a,b)}}
 A.EV.prototype={
@@ -66577,7 +66577,7 @@ r=m.gagT()
 q=m.a
 q=q.ch
 q.toString
-p=A.aJL(B.p,r,s,q,A.aO9(),m.gaiB(),l,m.gaj8(),B.NR,!0,"nav",B.a1J)
+p=A.aJL(B.p,r,s,q,A.aO9(),m.gaiB(),l,m.gaj8(),B.NT,!0,"nav",B.a1J)
 k.a=p
 s=p}else m.a.toString
 if(s!=null)k.a=A.aUa(!0,s,"Navigator Scope",!0,l,l,l,l)
@@ -69019,7 +69019,7 @@ h.HU()
 r=h.gadj()
 q=q.vB
 h.e!==$&&A.aY()
-h.e=new A.QI(f,new A.bV(B.Q4,l),new A.qk(),p,B.ck,0,k,h.gafC(),h.gafE(),r,B.ck,0,j,h.gafw(),h.gafy(),r,i,B.NM,s,g.CW,g.cx,g.cy,o,g,n,m,g.x,q,new A.LK(),new A.LK())
+h.e=new A.QI(f,new A.bV(B.Q4,l),new A.qk(),p,B.ck,0,k,h.gafC(),h.gafE(),r,B.ck,0,j,h.gafw(),h.gafy(),r,i,B.NO,s,g.CW,g.cx,g.cy,o,g,n,m,g.x,q,new A.LK(),new A.LK())
 return h},
 xW(a,b){var s,r,q,p=this,o=p.a.c,n=o.a.a.length
 if(n<a.b||n<a.a)return
@@ -72406,7 +72406,7 @@ j(a,b){var s=this
 if(b==null)return!1
 if(J.U(b)!==A.r(s))return!1
 return b instanceof A.aU&&b.a===s.a&&b.b==s.b&&b.d===s.d&&A.cp(null,null)},
-gB(a){return A.M(this.a,this.b,null,this.d,A.bt(B.NX),B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a)},
+gB(a){return A.M(this.a,this.b,null,this.d,A.bt(B.NZ),B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a)},
 k(a){return"IconData(U+"+B.d.rL(B.j.mj(this.a,16).toUpperCase(),5,"0")+")"}}
 A.q3.prototype={
 cA(a){return!this.w.j(0,a.w)},
@@ -73908,7 +73908,7 @@ a=a8?a2:a4.fx
 if(a==null)a=a3.b.f.z
 a4=a8?a2:a4.fy
 if(a4==null)a4=a3.b.f.Q
-a0=new A.Bb(a5,a7,1,s,r,m,q,p,a6,f===!0,o,n,h,g,l,k,j,i,e,new A.u6(a2),B.NS,d===!0,c,b,a,a4,A.aVi(a3))
+a0=new A.Bb(a5,a7,1,s,r,m,q,p,a6,f===!0,o,n,h,g,l,k,j,i,e,new A.u6(a2),B.NU,d===!0,c,b,a,a4,A.aVi(a3))
 if(!a0.j(0,a1.e))a1.a8(new A.atZ(a1,a0))},
 AB(){if(this.d==null)this.qJ()},
 J8(){this.qJ()},
@@ -74733,7 +74733,7 @@ D(a){var s,r,q=this,p=null,o=q.gaf5(),n=A.nc(a),m=q.c9$,l=q.d
 l===$&&A.a()
 s=q.a.ay
 if(l.gN()==null){r=q.gOp()
-r=J.kj(r.slice(0),A.a_(r).c)}else r=B.NP
+r=J.kj(r.slice(0),A.a_(r).c)}else r=B.NR
 return A.aIW(new A.d6(new A.aef(q,a),A.qi(B.bU,new A.Ks(!1,A.aDK(A.ke(!0,p,A.RX(m,new A.v_(r,s,l)),p,p,p,q.y,!1,p,p,p,p,p,!0),p,n),p),p,o,q.gaib(),p,p,o),p,t.en))}}
 A.aea.prototype={
 $1(a){var s,r=this.a
@@ -80318,7 +80318,7 @@ r.zp()
 return s.b3()},
 l(){var s,r,q,p,o=this
 for(s=o.b,r=s.length,q=o.gFW(),p=0;p<s.length;s.length===r||(0,A.t)(s),++p)s[p].H(q)
-o.b=B.NU
+o.b=B.NW
 o.y=!1
 o.dI()},
 ev(a,b){return a.nb(b)},
@@ -84876,7 +84876,7 @@ s.ay=A.aXn(s.f)},
 gaoH(){var s,r="Saxo Bank",q=A.b([],t.s)
 for(s=0;s<9;++s)if(!B.c.n(q,r))q.push(r)
 return A.ji(q,t.N)},
-XV(a){return new A.au(B.j0,new A.afY(a),t.nN).gG(0)},
+XV(a){return new A.au(B.j_,new A.afY(a),t.nN).gG(0)},
 ga1j(){var s,r,q=this
 if(q.y===B.d5)s=B.eA
 else{r=t.Au
@@ -84891,9 +84891,9 @@ return s},
 ga1i(){return A.uo(A.b2J(),B.cC,this.Q,t.SW)},
 gLP(){var s,r,q=this
 if(q.x!=null&&B.d.cV(q.Q).length===0){s=t.nN
-s=A.T(new A.au(B.j0,new A.ag1(q),s),s.h("w.E"))
+s=A.T(new A.au(B.j_,new A.ag1(q),s),s.h("w.E"))
 s.$flags=1
-r=s}else r=B.j0
+r=s}else r=B.j_
 return A.uo(A.b2H(),r,q.Q,t.hb)},
 ga1k(){return A.uo(A.b2L(),B.mC,this.Q,t.Df)},
 ga1h(){return A.uo(A.b2I(),B.mz,this.Q,t.vG)},
@@ -85016,7 +85016,7 @@ if(B.d.cV(o.Q).length===0)return 0
 s=A.b([],t.s)
 if(o.f.gAu()!=null)s.push(o.f.gAu().x+" "+o.f.gAu().e)
 if(o.f.gBt()!=null)s.push(o.f.gBt().x+" "+o.f.gBt().e)
-for(r=0;r<8;++r){q=B.j_[r]
+for(r=0;r<8;++r){q=B.j0[r]
 s.push(q.a+" "+q.b.c)}for(r=0;r<3;++r){p=B.j1[r]
 s.push(p.a+" "+p.b.c)}s.push("Notice period joining timeline Standard notice period applies (details shared on request)")
 B.c.O(s,B.mB)
@@ -85153,9 +85153,9 @@ switch(a.a){case 0:s=A.b([new A.jC(new A.P8(this.gTZ(),r),r),new A.jC(B.Tz,this.
 break
 case 1:s=A.b([new A.jC(new A.yN(this.d,r),r)],t.p)
 break
-case 2:s=B.NZ
+case 2:s=B.O0
 break
-case 3:s=B.Nx
+case 3:s=B.Ny
 break
 default:s=r}return s},
 D(a){var s=this,r=null,q=A.cS(a,new A.avr(),t.h,t.cR),p=A.ax(a,B.aL,t.w).w.a.a<860,o=A.fn(a),n=p?new A.T3(q,o,s.gU7(),r):r,m=s.d,l=s.gU7(),k=t.p
@@ -85323,7 +85323,7 @@ $1(a){return B.d.cV(a.Q).length!==0},
 $S:99}
 A.UZ.prototype={
 D(a){var s=t.cs
-s=A.T(new A.a2(B.Or,new A.arv(this),s),s.h("an.E"))
+s=A.T(new A.a2(B.Ot,new A.arv(this),s),s.h("an.E"))
 s.$flags=1
 return A.cM(B.af,s,B.aY,10,10)}}
 A.arv.prototype={
@@ -85665,7 +85665,7 @@ g=h.a
 if(h.b===B.CX)g="\xa9 "+A.aKc(new A.j6(Date.now(),0,!1))+" "+g
 f=A.E(a).ok.z
 k.push(A.aj(g,e,e,e,e,f==null?e:f.ir(m,13),e,e))}j=A.E(a).ok.z
-k.push(A.aj("\xb7 Site updated Dec 5, 2026 (v9.8.3) \xb7 Resume Nov 27, 2026",e,e,e,e,j==null?e:j.ir(m,13),e,e))
+k.push(A.aj("\xb7 Site updated Dec 5, 2026 (v9.8.4) \xb7 Resume Nov 27, 2026",e,e,e,e,j==null?e:j.ir(m,13),e,e))
 k=A.cM(B.af,k,B.bK,6,12)
 j=A.E(a).ok.z
 return new A.eH(A.pr(new A.ix(new A.aE(B.IW,A.bJ(A.b([r,B.eY,s,B.eX,n,B.eX,l,B.da,k,B.k6,A.aj("All company, university, and product logos displayed are trademarks of their respective owners and are used solely for identification; MakeshTech claims no ownership or authorship of third-party marks.",e,e,e,e,j==null?e:j.ir(m,12),e,e)],q),B.S,B.n,B.x),e),e),d.as,!0),e)}}
@@ -85730,7 +85730,7 @@ h=c.w
 g=b.d
 f=c.r
 e=b.e
-return new A.eH(new A.ix(new A.aE(new A.a4(0,q,0,p),new A.zS(new A.cP(new A.b7(o,d,l,n,d,new A.km(B.cb,B.oF,B.dX,k,d,d),B.A),B.au,new A.aE(new A.a4(r,r,r,r),A.bJ(A.b([new A.V_("Software engineering portfolio",c,b.a,d),B.nO,s,B.cK,new A.c0(new A.a1(0,1/0,a,1/0),new A.dE(B.e3,d,d,new A.EC(B.MF,j,d),d),d),B.cK,new A.c0(B.EO,A.aj("Production Google Play releases, engineering calculators, and Open-Source Flutter & Windows apps built with clean architecture.",d,d,d,d,A.E(a3).ok.y,d,d),d),B.WJ,A.cM(B.af,A.b([A.A_(B.KI,d,B.a1x,this.c,d),A.aM(d,d,A.iA(B.iS,B.a3k,B.o0,new A.afK(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Downloads latest PDF resume",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KH,B.a3b,B.Dm,new A.afL(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Opens PDF resume viewer in popup modal",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KL,d,B.a1w,new A.afM(a3),d),!1,d,d,!1,d,!1,d,d,d,"Opens Google Play developer catalog",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d)],i),B.aY,12,12),B.da,A.cM(B.af,A.b([A.bP(B.K5,h,d,15),A.aj("Site updated Dec 5, 2026 (v9.8.3)",d,d,d,d,g.b_(f),d,d),A.aj("\xb7",d,d,d,d,g.b_(f),d,d),A.aj("Resume updated Nov 27, 2026",d,d,d,d,g.eC(h,B.ae),d,d)],i),B.bK,6,8),B.CS,A.u8(m,1,d),B.eX,A.cM(B.af,A.b([new A.rV(""+a0+" apps","Live on Google Play",e,d),new A.rV(A.l(a1)+" Open-Source","Public on GitHub",e,d),new A.rV("9 outcomes","Enterprise fintech impact",e,d),new A.rV("6 certs","Verified credentials",e,d)],i),B.aY,14,28)],i),B.S,B.n,B.x),d),d),d),d),d),d)}}
+return new A.eH(new A.ix(new A.aE(new A.a4(0,q,0,p),new A.zS(new A.cP(new A.b7(o,d,l,n,d,new A.km(B.cb,B.oF,B.dX,k,d,d),B.A),B.au,new A.aE(new A.a4(r,r,r,r),A.bJ(A.b([new A.V_("Software engineering portfolio",c,b.a,d),B.nO,s,B.cK,new A.c0(new A.a1(0,1/0,a,1/0),new A.dE(B.e3,d,d,new A.EC(B.MF,j,d),d),d),B.cK,new A.c0(B.EO,A.aj("Production Google Play releases, engineering calculators, and Open-Source Flutter & Windows apps built with clean architecture.",d,d,d,d,A.E(a3).ok.y,d,d),d),B.WJ,A.cM(B.af,A.b([A.A_(B.KI,d,B.a1x,this.c,d),A.aM(d,d,A.iA(B.iS,B.a3k,B.o0,new A.afK(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Downloads latest PDF resume",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KH,B.a3b,B.Dm,new A.afL(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Opens PDF resume viewer in popup modal",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KL,d,B.a1w,new A.afM(a3),d),!1,d,d,!1,d,!1,d,d,d,"Opens Google Play developer catalog",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d)],i),B.aY,12,12),B.da,A.cM(B.af,A.b([A.bP(B.K5,h,d,15),A.aj("Site updated Dec 5, 2026 (v9.8.4)",d,d,d,d,g.b_(f),d,d),A.aj("\xb7",d,d,d,d,g.b_(f),d,d),A.aj("Resume updated Nov 27, 2026",d,d,d,d,g.eC(h,B.ae),d,d)],i),B.bK,6,8),B.CS,A.u8(m,1,d),B.eX,A.cM(B.af,A.b([new A.rV(""+a0+" apps","Live on Google Play",e,d),new A.rV(A.l(a1)+" Open-Source","Public on GitHub",e,d),new A.rV("9 outcomes","Enterprise fintech impact",e,d),new A.rV("6 certs","Verified credentials",e,d)],i),B.aY,14,28)],i),B.S,B.n,B.x),d),d),d),d),d),d)}}
 A.afI.prototype={
 $1(a){return a.f},
 $S:81}
@@ -86011,7 +86011,7 @@ if(m.y){e=e.a.a
 p=s.at
 o=s.ax
 o===$&&A.a()
-n=A.aXo(o,s.r,e,p)}else n=B.NY
+n=A.aXo(o,s.r,e,p)}else n=B.O_
 return new A.ix(new A.aE(B.qe,A.fv(A.kl(new A.avM(m,n,k,j,s,h.length!==0,q,i.ax,r,g)),l,l),l),l)},
 a92(a,b,c,d){var s=null,r=A.E(a).ok.z,q=r==null?s:r.b_(b.r),p=B.j.bW(this.x,d.length)
 r=c?B.z:B.Iy
@@ -86502,7 +86502,7 @@ D(a){var s,r,q=null,p=A.fn(a),o=A.js(a),n=t.h,m=A.df(a,!1,n),l=A.cS(a,new A.agl(
 n=A.ax(a,B.aL,t.w).w
 s=t.p
 r=A.b([new A.ZZ(l,p,o,q)],s)
-r.push(A.aM3(B.a2X,p,q,q,B.K1,B.j_,o,"Preferred locations"))
+r.push(A.aM3(B.a2X,p,q,q,B.K1,B.j0,o,"Preferred locations"))
 r.push(A.aM3(B.a3_,p,"Standard notice period applies (details shared on request)","Joining timeline",B.JZ,B.j1,o,"Work arrangement"))
 n=n.a.a<600?24:36
 return new A.ix(new A.aE(new A.a4(0,n,0,56),A.bJ(A.b([A.aj("Quick facts",q,q,q,q,o.b,q,q),B.bO,A.aM(q,q,A.aj("Hiring preferences at a glance",q,q,q,q,A.E(a).ok.e,q,q),!1,q,q,!1,q,!1,q,q,!0,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q),B.bO,new A.c0(B.oQ,A.aj("Current role, preferred locations, work arrangements, and credentials in one place for recruiters and hiring managers.",q,q,q,q,A.E(a).ok.y,q,q),q),B.k7,new A.YM(r,q),B.k7,new A.XK(l,m,q)],s),B.S,B.n,B.x),q),q)}}
@@ -86622,7 +86622,7 @@ l=g.e
 k=A.aK(14)
 j=A.ch(n,1)
 i=A.aK(13)
-h=A.kl(new A.axE(g,B.LM,d))
+h=A.kl(new A.axE(g,B.LL,d))
 k=A.d4(new A.cP(new A.b7(d.c,f,j,k,f,f,B.A),B.au,A.lg(i,h),f),1)
 j=g.a
 return new A.tJ(r,A.ke(!0,f,A.a5c(d.b,new A.c0(new A.a1(0,960,0,b.b*0.92),new A.aE(new A.a4(m,m,m,m),A.bJ(A.b([new A.YU(e,l,0.75,3.5,d,c,new A.axF(g),s,new A.axG(g),new A.axH(a0),f),B.cK,k,B.cK,new A.YT("Vineeth_Makesh_Resume_Nov-2026.pdf",e,d,c,j.d,j.e,f)],t.p),B.b5,B.n,B.x),f),f),new A.a4(q,p,q,p),new A.bU(o,new A.aq(n,1,B.o,-1))),f,f,f,f,!0,f,f,f,f,f,f),f)}}
@@ -86695,7 +86695,7 @@ A.alg.prototype={
 $1(a){return B.d.cV(a.Q).length!==0},
 $S:99}
 A.alh.prototype={
-$1(a){return B.N0},
+$1(a){return B.N1},
 $S:211}
 A.ali.prototype={
 $1(a){return B.mB},
@@ -87068,7 +87068,7 @@ q=j?l.e:i.b
 p=A.aK(999)
 i=j?l.e:i.d
 i=A.ch(i,j?1.8:1.2)
-o=j&&!n.b?A.b([new A.dG(0,B.cW,l.e.aR(0.3),B.R7,12)],t.sq):B.NQ
+o=j&&!n.b?A.b([new A.dG(0,B.cW,l.e.aR(0.3),B.R7,12)],t.sq):B.NS
 return new A.p7(A.aD9(A.a2D(A.aj(l.c,m,m,m,m,m,B.ho,m),B.bA,s,g),m,B.bA,new A.b7(q,m,i,p,o,m,B.A),s,new A.at("timeline-year-pill-"+k,t.O),new A.a4(r,5,r,5)),h,B.bA,s,m,m)},
 $S:549}
 A.zE.prototype={
@@ -88346,7 +88346,7 @@ A.wD.prototype={
 I(){return"_CornerId."+this.b}}
 A.mu.prototype={}
 A.uM.prototype={
-lB(){var s,r,q,p=this,o=A.b0C(B.Nz,new A.add(p,p.b.gb1().T(0,p.a.gb1()))),n=p.a
+lB(){var s,r,q,p=this,o=A.b0C(B.NB,new A.add(p,p.b.gb1().T(0,p.a.gb1()))),n=p.a
 n.toString
 s=o.a
 r=p.qd(n,s)
@@ -93484,7 +93484,7 @@ A.awL.prototype={
 $0(){return A.b([],t.q1)},
 $S:606}
 A.Uf.prototype={
-gNb(){return B.N1},
+gNb(){return B.N2},
 Xj(a){var s,r=this
 switch(a.a){case 0:s=r.d.ax
 break
@@ -93967,7 +93967,7 @@ r.f=s.d},
 $S:0}
 A.Oa.prototype={
 D(a){var s=this.c.S(0,new A.f(0,40.95))
-return A.aKj(A.pr(null,B.Hw,!0),B.T,new A.uJ(1,B.Oa,new A.bU(B.Eq,B.u)),s,1.25,B.WE)}}
+return A.aKj(A.pr(null,B.Hw,!0),B.T,new A.uJ(1,B.Oc,new A.bU(B.Eq,B.u)),s,1.25,B.WE)}}
 A.qq.prototype={
 I(){return"MaterialType."+this.b}}
 A.B7.prototype={
@@ -94738,7 +94738,7 @@ $R:3,
 $S:240}
 A.OS.prototype={
 a8H(a){var s=t.Tr
-s=A.T(new A.a2(B.Ny,new A.aeM(a),s),s.h("an.E"))
+s=A.T(new A.a2(B.Nz,new A.aeM(a),s),s.h("an.E"))
 return s},
 j(a,b){if(b==null)return!1
 if(this===b)return!0
@@ -94928,7 +94928,7 @@ q=this.a
 n=A.a2D(new A.c0(new A.a1(0,1/0,q.r,1/0),new A.aE(B.lK,new A.dE(B.hA,m,m,q.Q,m),m),m),B.a1,B.J,o)
 return new A.Bd(A.aM(!0,m,A.iq(!1,m,!0,A.aV3(n,B.bi,m,o),m,!0,m,m,m,m,new A.UN(m,s.y),m,m,m,this.gJY(),m,m,m,m,m,m),!1,m,!0,!1,m,!1,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,B.Ci,m,m,m,m,m,m,m,m,m),m)}}
 A.xe.prototype={
-ab(){return new A.H2(B.NO,this.$ti.h("H2<1>"))}}
+ab(){return new A.H2(B.NQ,this.$ti.h("H2<1>"))}}
 A.H2.prototype={
 ar(){this.aI()
 this.Un()},
@@ -101992,12 +101992,12 @@ B.MQ=s(["Flutter","Cloud","Geophysics"],t.s)
 B.Ta=new A.cx("assets/screenshots/sccl-logging-light-01.webp","Tablet borehole logging form with validation and area picker",!1)
 B.Tf=new A.cx("assets/screenshots/sccl-logging-light-02.webp","Two-column searchable Cloud Firestore logging history",!1)
 B.Tr=new A.cx("assets/screenshots/sccl-logging-light-03.webp","Desktop & Chromebook workspace layout with navigation rail",!1)
-B.O1=s([B.Ta,B.Tf,B.Tr],t.oa)
+B.O3=s([B.Ta,B.Tf,B.Tr],t.oa)
 B.Tu=new A.cx("assets/screenshots/sccl-logging-dark-01.webp","Dark export summary with date range filters and live totals",!1)
 B.Tm=new A.cx("assets/screenshots/sccl-logging-dark-02.webp","Low-glare dark borehole logging form for field work",!1)
 B.Te=new A.cx("assets/screenshots/sccl-logging-dark-03.webp","Dark multi-column history explorer with search",!1)
 B.MK=s([B.Tu,B.Tm,B.Te],t.oa)
-B.T2=new A.dL("sccl-logging","SCCL Logging","Field-to-cloud geophysical GP logging tool built for exploration geophysicists to capture and retrieve operational logistics.","https://play.google.com/store/apps/details?id=com.makeshtech.sccl_logging",B.eO,B.Vk,B.MQ,"Play Store",null,null,"Nov 28, 2026",20261128,4,B.O1,B.MK)
+B.T2=new A.dL("sccl-logging","SCCL Logging","Field-to-cloud geophysical GP logging tool built for exploration geophysicists to capture and retrieve operational logistics.","https://play.google.com/store/apps/details?id=com.makeshtech.sccl_logging",B.eO,B.Vk,B.MQ,"Play Store",null,null,"Nov 28, 2026",20261128,4,B.O3,B.MK)
 B.jo=new A.hi("Open-Source",3,"openSource")
 B.Co=new A.dz([B.eO,B.jo],t.qB)
 B.ML=s(["Flutter","TIN/Delaunay","DXF Export"],t.s)
@@ -102013,88 +102013,88 @@ B.MV=s(["Flutter","Open-Source","Currency"],t.s)
 B.T5=new A.cx("assets/screenshots/calculator-lite-light-01.webp","Unified 8-column scientific keypad on widescreen tablets",!1)
 B.Tp=new A.cx("assets/screenshots/calculator-lite-light-02.webp","Live exchange rates across 180+ world currencies",!1)
 B.Tl=new A.cx("assets/screenshots/calculator-lite-light-03.webp","Searchable calculation history with Excel (.xlsx) export",!1)
-B.Od=s([B.T5,B.Tp,B.Tl],t.oa)
+B.Of=s([B.T5,B.Tp,B.Tl],t.oa)
 B.Tc=new A.cx("assets/screenshots/calculator-lite-dark-01.webp","True AMOLED dark scientific keypad in landscape",!1)
 B.Tj=new A.cx("assets/screenshots/calculator-lite-dark-02.webp","Dark blurred currency selector with country flags",!1)
-B.NI=s([B.Tc,B.Tj],t.oa)
-B.SZ=new A.dL("calculator-lite","Calculator Lite","Fast, privacy-focused Open-Source calculator with Calculator, History, and live Currency Conversion tabs.","https://play.google.com/store/apps/details?id=com.makeshtech.calculator_lite",B.eP,B.jK,B.MV,"Play Store","https://github.com/MakeshVineeth/calculator_lite","GitHub","Nov 27, 2026",20261127,2,B.Od,B.NI)
-B.MZ=s(["Flutter","Open-Source","Wallpapers"],t.s)
+B.NK=s([B.Tc,B.Tj],t.oa)
+B.SZ=new A.dL("calculator-lite","Calculator Lite","Fast, privacy-focused Open-Source calculator with Calculator, History, and live Currency Conversion tabs.","https://play.google.com/store/apps/details?id=com.makeshtech.calculator_lite",B.eP,B.jK,B.MV,"Play Store","https://github.com/MakeshVineeth/calculator_lite","GitHub","Nov 27, 2026",20261127,2,B.Of,B.NK)
+B.N_=s(["Flutter","Open-Source","Wallpapers"],t.s)
 B.T7=new A.cx("assets/screenshots/solid-color-fills-light-01.webp","Adaptive tablet collections grid with live search",!1)
 B.T6=new A.cx("assets/screenshots/solid-color-fills-light-02.webp","Large-screen 4-column wallpaper swatch library",!1)
 B.MT=s([B.T7,B.T6],t.oa)
 B.Ti=new A.cx("assets/screenshots/solid-color-fills-dark-01.webp","True AMOLED dark collections browser",!1)
 B.Tw=new A.cx("assets/screenshots/solid-color-fills-dark-02.webp","Material tone studio with instant color swatches",!1)
 B.Tb=new A.cx("assets/screenshots/solid-color-fills-dark-03.webp","Infinite random solid-color feed in dark theme",!1)
-B.Oi=s([B.Ti,B.Tw,B.Tb],t.oa)
-B.T4=new A.dL("solid-color-fills","Solid Color Fills","Minimal Open-Source wallpaper utility to craft and apply custom solid colors to Home and Lock screens.","https://play.google.com/store/apps/details?id=com.makeshtech.solid_color_fills",B.eP,B.jK,B.MZ,"Play Store","https://github.com/MakeshVineeth/solid_color_fills","GitHub","Nov 27, 2026",20261127,3,B.MT,B.Oi)
-B.Na=s(["Flutter","RPW Method","Offline"],t.s)
+B.Ok=s([B.Ti,B.Tw,B.Tb],t.oa)
+B.T4=new A.dL("solid-color-fills","Solid Color Fills","Minimal Open-Source wallpaper utility to craft and apply custom solid colors to Home and Lock screens.","https://play.google.com/store/apps/details?id=com.makeshtech.solid_color_fills",B.eP,B.jK,B.N_,"Play Store","https://github.com/MakeshVineeth/solid_color_fills","GitHub","Nov 27, 2026",20261127,3,B.MT,B.Ok)
+B.Nb=s(["Flutter","RPW Method","Offline"],t.s)
 B.Ts=new A.cx("assets/screenshots/rpw-light-01.webp","Two-pane tablet view for inputs and balanced workstations",!1)
 B.T9=new A.cx("assets/screenshots/rpw-light-02.webp","Offline help guide and RPW engineering definitions",!1)
 B.Tq=new A.cx("assets/screenshots/rpw-light-03.webp","Mobile workstation results and efficiency summary",!1)
-B.Nk=s([B.Ts,B.T9,B.Tq],t.oa)
+B.Nm=s([B.Ts,B.T9,B.Tq],t.oa)
 B.Tg=new A.cx("assets/screenshots/rpw-dark-01.webp","High-contrast dark tablet mode with one-tap report export",!1)
 B.Tv=new A.cx("assets/screenshots/rpw-dark-02.webp","Dark Material 3 results summary on mobile",!1)
-B.Ng=s([B.Tg,B.Tv],t.oa)
-B.T0=new A.dL("rpw-line-balancing","Calculate RPW: Line Balancing","Offline assembly line balancing calculator using the Helgeson-Birnie Ranked Positional Weight (RPW) method for Android, Web, and Desktop.","https://play.google.com/store/apps/details?id=com.makeshtech.rpw",B.eO,B.Co,B.Na,"Play Store","https://makeshvineeth.github.io/ranked_positional_weight_method","Web App","Nov 24, 2026",20261124,5,B.Nk,B.Ng)
-B.Nb=s(["Flutter","WorldTimeAPI","Open-Source"],t.s)
+B.Ni=s([B.Tg,B.Tv],t.oa)
+B.T0=new A.dL("rpw-line-balancing","Calculate RPW: Line Balancing","Offline assembly line balancing calculator using the Helgeson-Birnie Ranked Positional Weight (RPW) method for Android, Web, and Desktop.","https://play.google.com/store/apps/details?id=com.makeshtech.rpw",B.eO,B.Co,B.Nb,"Play Store","https://makeshvineeth.github.io/ranked_positional_weight_method","Web App","Nov 24, 2026",20261124,5,B.Nm,B.Ni)
+B.Nc=s(["Flutter","WorldTimeAPI","Open-Source"],t.s)
 B.Th=new A.cx("assets/screenshots/flutter-clock-light-01.webp","Daytime sunset lake scene with bold tabular numerals",!1)
 B.Tt=new A.cx("assets/screenshots/flutter-clock-light-02.webp","Searchable global timezone list with crisp SVG country flags",!1)
-B.O3=s([B.Th,B.Tt],t.oa)
+B.O5=s([B.Th,B.Tt],t.oa)
 B.Tn=new A.cx("assets/screenshots/flutter-clock-dark-01.webp","Starry mountain nightstand display after sunset",!1)
 B.Tx=new A.cx("assets/screenshots/flutter-clock-dark-02.webp","High-contrast dark world clock across time zones",!1)
 B.MN=s([B.Tn,B.Tx],t.oa)
-B.T_=new A.dL("flutter-clock","Flutter Clock","Online world clock displaying real-time global time zones and corresponding country flags via WorldTimeAPI.","https://play.google.com/store/apps/details?id=com.makeshtech.clock",B.eP,B.jK,B.Nb,"Play Store","https://github.com/MakeshVineeth/world_clock","GitHub","Nov 21, 2026",20261121,6,B.O3,B.MN)
-B.Nl=s(["C#","UWP","Desktop"],t.s)
+B.T_=new A.dL("flutter-clock","Flutter Clock","Online world clock displaying real-time global time zones and corresponding country flags via WorldTimeAPI.","https://play.google.com/store/apps/details?id=com.makeshtech.clock",B.eP,B.jK,B.Nc,"Play Store","https://github.com/MakeshVineeth/world_clock","GitHub","Nov 21, 2026",20261121,6,B.O5,B.MN)
+B.Nn=s(["C#","UWP","Desktop"],t.s)
 B.Td=new A.cx("assets/screenshots/fluent-pad-dark-01.webp","Fluent Design UWP Notepad interface in dark Acrylic mode",!0)
-B.N9=s([B.Td],t.oa)
-B.T3=new A.dL("fluent-pad","FluentPad","Lightweight modern notepad application built with C# and Universal Windows Platform (UWP).","https://github.com/MakeshVineeth/FluentPad",B.eP,B.jK,B.Nl,"GitHub",null,null,"Dec 15, 2022",20221215,7,B.rJ,B.N9)
+B.Na=s([B.Td],t.oa)
+B.T3=new A.dL("fluent-pad","FluentPad","Lightweight modern notepad application built with C# and Universal Windows Platform (UWP).","https://github.com/MakeshVineeth/FluentPad",B.eP,B.jK,B.Nn,"GitHub",null,null,"Dec 15, 2022",20221215,7,B.rJ,B.Na)
 B.eA=s([B.T2,B.T1,B.SZ,B.T4,B.T0,B.T_,B.T3],A.am("z<dL>"))
 B.LD=s(["Rebuilt BDRC (queried by the Dutch Ministry of Justice), replacing SSIS, Windows VMs, and Tomcat with **Kafka-fed staging tables**, a **nightly Kubernetes CronJob**, and **self-authored Helm charts**.","Exposed a dedicated hostname behind **SSO & SailPoint governance**, passing external **DNV penetration testing with zero findings**.","Cut CRS monolith CI build from **1h 45m to under 30 min (15 min best case)** by eliminating test-discovery stalls with tuned **`.runsettings`** while **decomposing 72+ projects**.","Built an internal **AI Studio** converting multi-format specs, scanning PII, publishing to **Confluence**, and filing **Azure DevOps stories**.","Maintained clean **Veracode, Sysdig, and SonarQube** compliance via CVE patching, **Docker base-image upgrades**, area-level **RenovateBot (automerge & grouped rules)**, and a PowerShell Delinea Secret Server tool."],t.s)
 B.bz=new A.L8(0,"work")
 B.Gi=new A.dQ("saxo-senior-associate","2026","Sr. Associate","Jul 2026 \u2013 Present","Saxo Bank",u.m,"https://www.home.saxo/","assets/logos/saxo-bank.png","Senior Associate Software Developer","Software Engineer \xb7 Regulatory Reporting","Promoted \xb7 Jul 2026","Leading BDRC regulatory architecture modernization, CRS monolith decomposition, AI Studio automation, and enterprise security governance.",B.LD,B.bz,2026,null)
-B.O9=s(["Built a **.NET 10 Kafka worker across 7 real-time topics** rewriting **4 SQL stored procedures** into **streaming LINQ C# processors** with **column-level verification** and Protobuf SlimRecord deserialization (**100 MB \u2192 10 MB**).","Launched the team\u2019s **first pre-production environments** (monthly swapping servers) with **FluxCD Kustomizations** and PowerShell installers.","Reduced Common Dashboard UI load across **14+ regulatory authorities** (spanning **millions of daily records**) from **30+ s timeouts to sub-second** via SQL Query Store indexing, caching, parallel calls, and **keyset pagination**.","Built the **KDE3 regulatory module** from scratch in **one sprint** (**XSD-driven XML pipeline**, feature-flagged mock data)."],t.s)
-B.Gj=new A.dQ("saxo-associate","2025","Associate","Jul 2025 \u2013 Jun 2026","Saxo Bank",u.m,"https://www.home.saxo/","assets/logos/saxo-bank.png","Associate Software Developer","Software Engineer \xb7 Platform & Streaming","Promoted \xb7 Jul 2025","Engineered high-throughput .NET 10 Kafka workers, launched the team\u2019s first FluxCD pre-production environments, and sped up regulatory grids.",B.O9,B.bz,2025,2026)
-B.O_=s(["Architected SFTR from **0 \u2192 1**: **.NET Core AKS microservice**, OpenAPI gateway to **gRPC backend**, and **4-screen OutSystems UI** with full audit trail.","Shipped compliance releases across **5 global jurisdictions** including **~1,000 JFSA backloaded positions**, EMIR Refit, HKMA, ASIC, and MiFID.","Upgraded services from **.NET 6 \u2192 .NET 8**, adopted **Central Package Management across 10+ projects**, and moved gRPC TLS certs to the OS store with **DNS-based failover**.","Achieved **zero Veracode findings** for DORA readiness, migrated remaining **WinForms apps to OutSystems**, and rolled out section-level **OutSystems RBAC** with **OAuth token handling**."],t.s)
-B.Gm=new A.dQ("saxo-junior-developer","2023","Junior Dev","Jul 2023 \u2013 Jun 2025","Saxo Bank",u.m,"https://www.home.saxo/","assets/logos/saxo-bank.png","Junior Software Developer","Software Engineer \xb7 Global Compliance","Full-Time \xb7 Jul 2023","Architected the SFTR regulatory reporting platform from scratch and delivered compliance releases across five global jurisdictions.",B.O_,B.bz,2023,2025)
-B.Oj=s(["Built **20+ reusable OutSystems blocks** forming the foundational UI and logic library for all subsequent team applications.","Wrote **gRPC and OpenAPI services in .NET**, backed by automated **unit tests**."],t.s)
-B.Gl=new A.dQ("saxo-intern","2023","Intern","Jan 2023 \u2013 Jun 2023","Saxo Bank",u.m,"https://www.home.saxo/","assets/logos/saxo-bank.png","Software Engineering Intern","Student Intern \xb7 Regulatory Tech",null,"Pioneered OutSystems low-code adoption for the regulatory reporting department, replacing legacy React and WinForms tooling.",B.Oj,B.bz,2023,2023)
+B.Ob=s(["Built a **.NET 10 Kafka worker across 7 real-time topics** rewriting **4 SQL stored procedures** into **streaming LINQ C# processors** with **column-level verification** and Protobuf SlimRecord deserialization (**100 MB \u2192 10 MB**).","Launched the team\u2019s **first pre-production environments** (monthly swapping servers) with **FluxCD Kustomizations** and PowerShell installers.","Reduced Common Dashboard UI load across **14+ regulatory authorities** (spanning **millions of daily records**) from **30+ s timeouts to sub-second** via SQL Query Store indexing, caching, parallel calls, and **keyset pagination**.","Built the **KDE3 regulatory module** from scratch in **one sprint** (**XSD-driven XML pipeline**, feature-flagged mock data)."],t.s)
+B.Gj=new A.dQ("saxo-associate","2025","Associate","Jul 2025 \u2013 Jun 2026","Saxo Bank",u.m,"https://www.home.saxo/","assets/logos/saxo-bank.png","Associate Software Developer","Software Engineer \xb7 Platform & Streaming","Promoted \xb7 Jul 2025","Engineered high-throughput .NET 10 Kafka workers, launched the team\u2019s first FluxCD pre-production environments, and sped up regulatory grids.",B.Ob,B.bz,2025,2026)
+B.O1=s(["Architected SFTR from **0 \u2192 1**: **.NET Core AKS microservice**, OpenAPI gateway to **gRPC backend**, and **4-screen OutSystems UI** with full audit trail.","Shipped compliance releases across **5 global jurisdictions** including **~1,000 JFSA backloaded positions**, EMIR Refit, HKMA, ASIC, and MiFID.","Upgraded services from **.NET 6 \u2192 .NET 8**, adopted **Central Package Management across 10+ projects**, and moved gRPC TLS certs to the OS store with **DNS-based failover**.","Achieved **zero Veracode findings** for DORA readiness, migrated remaining **WinForms apps to OutSystems**, and rolled out section-level **OutSystems RBAC** with **OAuth token handling**."],t.s)
+B.Gm=new A.dQ("saxo-junior-developer","2023","Junior Dev","Jul 2023 \u2013 Jun 2025","Saxo Bank",u.m,"https://www.home.saxo/","assets/logos/saxo-bank.png","Junior Software Developer","Software Engineer \xb7 Global Compliance","Full-Time \xb7 Jul 2023","Architected the SFTR regulatory reporting platform from scratch and delivered compliance releases across five global jurisdictions.",B.O1,B.bz,2023,2025)
+B.Ol=s(["Built **20+ reusable OutSystems blocks** forming the foundational UI and logic library for all subsequent team applications.","Wrote **gRPC and OpenAPI services in .NET**, backed by automated **unit tests**."],t.s)
+B.Gl=new A.dQ("saxo-intern","2023","Intern","Jan 2023 \u2013 Jun 2023","Saxo Bank",u.m,"https://www.home.saxo/","assets/logos/saxo-bank.png","Software Engineering Intern","Student Intern \xb7 Regulatory Tech",null,"Pioneered OutSystems low-code adoption for the regulatory reporting department, replacing legacy React and WinForms tooling.",B.Ol,B.bz,2023,2023)
 B.MP=s(["Studied the **OWASP Top 10** and executed **manual & automated penetration tests** on deliberately vulnerable web apps using **OWASP ZAP, Burp Suite, and Nessus**."],t.s)
 B.Gk=new A.dQ("tcs-ion-summer-intern","2022","TCS Intern","Jun 2022 \u2013 Aug 2022","TCS iON","Tata Consultancy Services \xb7 India","https://www.tcsion.com/","assets/logos/tcs-ion.png","Summer Intern \u2014 Application Security","Security Intern \xb7 Remote Internship (210 hrs)",null,"Completed a 210-hour web security internship focused on OWASP Top 10 vulnerabilities and automated DAST testing.",B.MP,B.bz,2022,2022)
-B.O8=s(["Graduated with **8.02 grade** while completing the **Saxo Bank internship** and publishing initial **Google Play Flutter releases**.","**Activities & Societies**: Participated in **NGO-related community activities**."],t.s)
+B.Oa=s(["Graduated with **8.02 grade** while completing the **Saxo Bank internship** and publishing initial **Google Play Flutter releases**.","**Activities & Societies**: Participated in **NGO-related community activities**."],t.s)
 B.fd=new A.L8(1,"education")
-B.Go=new A.dQ("amity-mca","2021","MCA (IT)","Aug 2021 \u2013 Jun 2023","Amity University","Noida, Uttar Pradesh, India","https://www.amity.edu/","assets/logos/amity-university.png","Master of Computer Applications in Information Technology",null,"Grade \xb7 8.02","Postgraduate engineering degree focused on enterprise software architecture, distributed systems, and secure database design.",B.O8,B.fd,2021,2023)
-B.Nw=s(["Received the **Academic Award for Best Academic Performance** at the college annual fest (**9.58 grade**).","**Activities & Societies**: Event host, **Workshop Promotions**, and member of **KL Radio Club**.","Built core foundations in **cloud computing**, **application security**, and **object-oriented engineering**."],t.s)
-B.Gn=new A.dQ("klu-bca","2017","BCA Cloud","Jul 2017 \u2013 Aug 2020","Koneru Lakshmaiah Education Foundation","KL University \xb7 Vijayawada, India","https://www.kluniversity.in/","assets/logos/kl-university.png","Bachelor of Computer Applications in Cloud Technology & Information Security",null,"Grade \xb7 9.58","Undergraduate specialization in cloud infrastructure, application security principles, and foundational software engineering.",B.Nw,B.fd,2017,2020)
+B.Go=new A.dQ("amity-mca","2021","MCA (IT)","Aug 2021 \u2013 Jun 2023","Amity University","Noida, Uttar Pradesh, India","https://www.amity.edu/","assets/logos/amity-university.png","Master of Computer Applications in Information Technology",null,"Grade \xb7 8.02","Postgraduate engineering degree focused on enterprise software architecture, distributed systems, and secure database design.",B.Oa,B.fd,2021,2023)
+B.Nx=s(["Received the **Academic Award for Best Academic Performance** at the college annual fest (**9.58 grade**).","**Activities & Societies**: Event host, **Workshop Promotions**, and member of **KL Radio Club**.","Built core foundations in **cloud computing**, **application security**, and **object-oriented engineering**."],t.s)
+B.Gn=new A.dQ("klu-bca","2017","BCA Cloud","Jul 2017 \u2013 Aug 2020","Koneru Lakshmaiah Education Foundation","KL University \xb7 Vijayawada, India","https://www.kluniversity.in/","assets/logos/kl-university.png","Bachelor of Computer Applications in Cloud Technology & Information Security",null,"Grade \xb7 9.58","Undergraduate specialization in cloud infrastructure, application security principles, and foundational software engineering.",B.Nx,B.fd,2017,2020)
 B.cC=s([B.Gi,B.Gj,B.Gm,B.Gl,B.Gk,B.Go,B.Gn],A.am("z<dQ>"))
-B.RL=new A.dK("ach-kafka-memory","100 MB \u2192 10 MB","BDRC SQL to C# Kafka migration",".NET 10 & Protobuf","Rewrote **4 SQL stored procedures** into **streaming LINQ C# processors** across **7 Kafka topics** with **column-level verification**, cutting batch memory **90%** (**100 MB \u2192 10 MB**).")
-B.RN=new A.dK("ach-crs-build","1h 45m \u2192 < 30m","CRS monolith CI build acceleration","Azure DevOps CI","Eliminated **10\u201315 min** test-discovery stalls with tuned **`.runsettings`** (**15 min best case**) while decomposing a **72+ project monolith**.")
+B.RM=new A.dK("ach-kafka-memory","100 MB \u2192 10 MB","BDRC SQL to C# Kafka migration",".NET 10 & Protobuf","Rewrote **4 SQL stored procedures** into **streaming LINQ C# processors** across **7 Kafka topics** with **column-level verification**, cutting batch memory **90%** (**100 MB \u2192 10 MB**).")
+B.RO=new A.dK("ach-crs-build","1h 45m \u2192 < 30m","CRS monolith CI build acceleration","Azure DevOps CI","Eliminated **10\u201315 min** test-discovery stalls with tuned **`.runsettings`** (**15 min best case**) while decomposing a **72+ project monolith**.")
 B.RK=new A.dK("ach-dashboard-perf","30s+ \u2192 sub-second","Regulatory UI keyset pagination & grids","SQL Query Store","Turned **30+ second timeouts into sub-second loads** across **14+ authorities** and **millions of daily records** via **keyset pagination**, indexing, caching, and parallel APIs.")
-B.RJ=new A.dK("ach-security-dora","Zero findings","DNV pen-test & DORA SAST compliance","Security & SailPoint","Passed external **DNV penetration testing with zero findings** behind SSO/SailPoint governance and cleared **100% of Veracode DORA issues**.")
-B.RO=new A.dK("ach-jurisdictions","5 jurisdictions","Global regulatory & KDE3 delivery","Fintech compliance","Shipped multi-region releases including **~1,000 production position loads** and built the **KDE3 XSD/XML module** from scratch in **one sprint**.")
-B.RI=new A.dK("ach-ai-studio","AI Studio","Agentic spec-to-ADO delivery pipeline","AI-native dev","Built an internal **agentic pipeline** converting specs of any format, scanning **PII**, publishing docs, and creating **Azure DevOps stories**.")
+B.RI=new A.dK("ach-security-dora","Zero findings","DNV pen-test & DORA SAST compliance","Security & SailPoint","Passed external **DNV penetration testing with zero findings** behind SSO/SailPoint governance and cleared **100% of Veracode DORA issues**.")
+B.RL=new A.dK("ach-jurisdictions","5 jurisdictions","Global regulatory & KDE3 delivery","Fintech Compliance","Shipped multi-region releases including **~1,000 production position loads** and built the **KDE3 XSD/XML module** from scratch in **one sprint**.")
+B.RJ=new A.dK("ach-ai-studio","AI Studio","Agentic spec-to-ADO delivery pipeline","AI-Native Dev","Built an internal **agentic pipeline** converting specs of any format, scanning **PII**, publishing docs, and creating **Azure DevOps stories**.")
 B.RH=new A.dK("ach-sftr-platform","0 \u2192 1 platform","SFTR self-service platform on AKS","Kubernetes & gRPC","Architected **.NET Core AKS microservices**, an OpenAPI-to-**gRPC** gateway, and self-service workflows replacing **error-prone manual edits**.")
-B.RP=new A.dK("ach-outsystems-blocks","20+ blocks","OutSystems low-code foundation","Platform adoption","Built **20+ reusable UI and logic components**, retiring legacy desktop forms and powering **every subsequent team application**.")
-B.RM=new A.dK("ach-renovate-bot","Area-level CI","RenovateBot dependency automation","DevOps & security","Proposed and rolled out multi-repo **RenovateBot** with **automerge policies**, grouped package rules, release-note PR bodies, and resolved branch-update permission blockers.")
-B.j0=s([B.RL,B.RN,B.RK,B.RJ,B.RO,B.RI,B.RH,B.RP,B.RM],A.am("z<dK>"))
-B.Oy=s(["A2UI","AG-UI (AGUI)","Claude Code","OpenCode","LiteLLM","GitHub Copilot","RAG","Spec-driven development","Agent skills & evals","Custom MCP servers","MCP (Azure DevOps)","MCP (Confluence)","MCP (SonarQube)","MCP (Elasticsearch)","MCP (Databricks)"],t.s)
-B.WQ=new A.dV("ai-native-dev","AI-native dev","Agentic UI protocols, workflows, evaluations, and MCP integrations",B.Oy)
-B.Oh=s(["C#",".NET (6 / 8 / 10)","gRPC","Apache Kafka","Microservices & distributed systems","PowerShell"],t.s)
-B.WW=new A.dV("backend-messaging","Backend & messaging","Distributed services, streaming workers, and automation",B.Oh)
+B.RP=new A.dK("ach-outsystems-blocks","20+ blocks","OutSystems low-code foundation","Platform Adoption","Built **20+ reusable UI and logic components**, retiring legacy desktop forms and powering **every subsequent team application**.")
+B.RN=new A.dK("ach-renovate-bot","Area-level CI","RenovateBot dependency automation","DevOps & Security","Proposed and rolled out multi-repo **RenovateBot** with **automerge policies**, grouped package rules, release-note PR bodies, and resolved branch-update permission blockers.")
+B.j_=s([B.RM,B.RO,B.RK,B.RI,B.RL,B.RJ,B.RH,B.RP,B.RN],A.am("z<dK>"))
+B.Nh=s(["A2UI","AG-UI (AGUI)","Claude Code","OpenCode","LiteLLM","GitHub Copilot","RAG","Spec-Driven Development","Agent Skills & Evals","Custom MCP Servers","MCP (Azure DevOps)","MCP (Confluence)","MCP (SonarQube)","MCP (Elasticsearch)","MCP (Databricks)"],t.s)
+B.WT=new A.dV("ai-native-dev","AI-Native Dev","Agentic UI protocols, workflows, evaluations, and MCP integrations",B.Nh)
+B.Oj=s(["C#",".NET (6 / 8 / 10)","gRPC","Apache Kafka","Microservices & Distributed Systems","PowerShell"],t.s)
+B.WW=new A.dV("backend-messaging","Backend & Messaging","Distributed services, streaming workers, and automation",B.Oj)
 B.OA=s(["OpenAPI","SQL Server","Firebase (Firestore)","Azure Blob Storage"],t.s)
-B.WP=new A.dV("apis-data","APIs & data","Contracts, relational tuning, and cloud storage",B.OA)
-B.LJ=s(["Docker","Kubernetes (AKS & on-prem)","k9s","Helm charts","Azure DevOps CI/CD","Git","Linux (WSL)"],t.s)
-B.WO=new A.dV("devops-platform","DevOps & platform","Container orchestration, packaging, and CI/CD pipelines",B.LJ)
-B.NH=s(["FluxCD (Kustomize)","Cilium (Hubble)","Kyverno","Sealed Secrets","Delinea Secret Server","Azure Key Vault"],t.s)
-B.WR=new A.dV("gitops-policy","GitOps & policy","Declarative cluster state, policy enforcement, and secrets",B.NH)
-B.O5=s(["Grafana","Elasticsearch","Kibana","OpenTelemetry","Serilog"],t.s)
-B.WV=new A.dV("observability","Observability","Structured telemetry, tracing, and log aggregation",B.O5)
-B.Ot=s(["Veracode (SAST)","Sysdig","SonarQube","CVE remediation","OWASP Top 10","OWASP ZAP","BurpSuite","Nessus","Kali Linux","VAPT","SailPoint / OAuth SSO","Entra ID (app registrations)"],t.s)
-B.WU=new A.dV("app-security","Application security","SAST scanning, CVE patching, identity, and pen-test prep",B.Ot)
-B.Nt=s(["SOLID","Design patterns","Secure coding","ADRs","C4 Model","Backstage (catalog & TechDocs)"],t.s)
-B.WT=new A.dV("engineering-practices","Engineering practices","Modular design, documentation, and internal developer portals",B.Nt)
-B.Ow=s(["Flutter","OutSystems (O11)","WPF","HTML5","CSS3"],t.s)
-B.WS=new A.dV("frontend-mobile","Frontend & mobile","Cross-platform apps, responsive web, and enterprise low-code",B.Ow)
-B.mC=s([B.WQ,B.WW,B.WP,B.WO,B.WR,B.WV,B.WU,B.WT,B.WS],t.dL)
+B.WR=new A.dV("apis-data","APIs & Data","Contracts, relational tuning, and cloud storage",B.OA)
+B.LN=s(["Docker","Kubernetes (AKS & On-Prem)","k9s","Helm Charts","Azure DevOps CI/CD","Git","Linux (WSL)"],t.s)
+B.WQ=new A.dV("devops-platform","DevOps & Platform","Container orchestration, packaging, and CI/CD pipelines",B.LN)
+B.NJ=s(["FluxCD (Kustomize)","Cilium (Hubble)","Kyverno","Sealed Secrets","Delinea Secret Server","Azure Key Vault"],t.s)
+B.WS=new A.dV("gitops-policy","GitOps & Policy","Declarative cluster state, policy enforcement, and secrets",B.NJ)
+B.O7=s(["Grafana","Elasticsearch","Kibana","OpenTelemetry","Serilog"],t.s)
+B.WV=new A.dV("observability","Observability","Structured telemetry, tracing, and log aggregation",B.O7)
+B.NA=s(["Veracode (SAST)","Sysdig","SonarQube","CVE Remediation","OWASP Top 10","OWASP ZAP","Burp Suite","Nessus","Kali Linux","VAPT","SailPoint / OAuth SSO","Entra ID (App Registrations)"],t.s)
+B.WP=new A.dV("app-security","Application Security","SAST scanning, CVE patching, identity, and pen-test prep",B.NA)
+B.MY=s(["SOLID","Design Patterns","Secure Coding","ADRs","C4 Model","Backstage (Catalog & TechDocs)"],t.s)
+B.WO=new A.dV("engineering-practices","Engineering Practices","Modular design, documentation, and internal developer portals",B.MY)
+B.Ox=s(["Flutter","OutSystems (O11)","WPF","HTML5","CSS3"],t.s)
+B.WU=new A.dV("frontend-mobile","Frontend & Mobile","Cross-platform apps, responsive web, and enterprise low-code",B.Ox)
+B.mC=s([B.WT,B.WW,B.WR,B.WQ,B.WS,B.WV,B.WP,B.WO,B.WU],t.dL)
 B.Gv=new A.fd("outsystems-o11","OutSystems Associate Reactive Developer (O11)","OutSystems","Issued Jan 26, 2025","https://www.outsystems.com/profile/mce6annazf/learn","Verify credential","assets/certs/outsystems-o11-cert.webp")
 B.Gt=new A.fd("tcs-ion-dast","TCS iON Remote Internship \u2014 Advanced DAST Web Security (210 hrs)","Tata Consultancy Services (TCS iON)","Issued Aug 9, 2022",null,null,"assets/certs/tcs-ion-dast-internship-cert.webp")
 B.Gs=new A.fd("cisco-cyber","Cisco Cybersecurity Essentials","Cisco Networking Academy","Issued Jun 11, 2022",null,null,"assets/certs/cisco-cybersecurity-essentials-cert.webp")
@@ -102102,7 +102102,7 @@ B.Gq=new A.fd("cisco-intro-cybersecurity","Cisco Introduction to Cybersecurity",
 B.Gr=new A.fd("indian-servers-android","Android Application Development Internship","Indian Servers","Issued Jun 29, 2019",null,null,"assets/certs/indian-servers-android-internship-cert.webp")
 B.Gu=new A.fd("klu-merit-rank-1","Certificate of Merit \u2014 1st Rank, BCA","Koneru Lakshmaiah Education Foundation","Issued Mar 16, 2019",null,null,"assets/certs/klu-merit-rank-1-cert.webp")
 B.mz=s([B.Gv,B.Gt,B.Gs,B.Gq,B.Gr,B.Gu],A.am("z<fd>"))
-B.N0=s(["Academic Award \u2014 Best Academic Performance (KL University Annual Fest)"],t.s)
+B.N1=s(["Academic Award \u2014 Best Academic Performance (KL University Annual Fest)"],t.s)
 B.mB=s(["English \xb7 Full professional","Hindi \xb7 Professional working","Telugu \xb7 Native / bilingual"],t.s)
 B.eN=new A.qW("1st choice",0,"first")
 B.ST=new A.e9("Hyderabad",B.eN)
@@ -102116,7 +102116,7 @@ B.SN=new A.e9("Visakhapatnam (Vizag)",B.eM)
 B.SR=new A.e9("Pune",B.eM)
 B.na=new A.qW("Lowest preference",3,"lowest")
 B.SP=new A.e9("Chennai",B.na)
-B.j_=s([B.ST,B.SU,B.SV,B.SW,B.SQ,B.SN,B.SR,B.SP],t.W7)
+B.j0=s([B.ST,B.SU,B.SV,B.SW,B.SQ,B.SN,B.SR,B.SP],t.W7)
 B.SM=new A.e9("Hybrid",B.eN)
 B.SO=new A.e9("On-site (5 days/week)",B.h_)
 B.SS=new A.e9("Remote",B.na)
@@ -102137,7 +102137,7 @@ B.Xj=new A.fV("Privacy policy",B.Xb,"https://makeshvineeth.github.io/privacy_pol
 B.CX=new A.mb(6,"copyright")
 B.Xl=new A.fV("MakeshTech Inc.",B.CX,"")
 B.mv=s([B.Xg,B.Xm,B.Xi,B.Xh,B.Xk,B.Xj,B.Xl],A.am("z<fV>"))
-B.LM=s(["assets/resume/resume-page-1.webp"],t.s)
+B.LL=s(["assets/resume/resume-page-1.webp"],t.s)
 B.hK=new A.agV()
 B.p7=new A.vd()
 B.FJ=new A.ag4()
@@ -102171,7 +102171,7 @@ B.G1=new A.ano()
 B.a9=new A.anr()
 B.e9=new A.ans()
 B.f0=new A.wn(0,0,0,0)
-B.NS=s([],A.am("z<a5t>"))
+B.NU=s([],A.am("z<a5t>"))
 B.a5k=new A.anx()
 B.br={}
 B.jb=new A.bX(B.br,[],t.li)
@@ -102610,8 +102610,8 @@ B.Jm=new A.zK(0,"noOpinion")
 B.Jn=new A.zK(1,"enabled")
 B.fw=new A.zK(2,"disabled")
 B.Jo=new A.Mu(null)
-B.Nc=s([-1,0,0,1,0,0,-1,0,1,0,0,0,-1,1,0,1,1,1,1,0],t.n)
-B.Jp=new A.pF(null,null,B.Nc,B.pj)
+B.Nd=s([-1,0,0,1,0,0,-1,0,1,0,0,0,-1,1,0,1,1,1,1,0],t.n)
+B.Jp=new A.pF(null,null,B.Nd,B.pj)
 B.qs=new A.bK(0,"incrementable")
 B.lL=new A.bK(1,"scrollable")
 B.lM=new A.bK(10,"link")
@@ -102935,24 +102935,24 @@ B.a3z=new A.oj(0,"auto")
 B.a3A=new A.oj(1,"contain")
 B.DF=new A.oj(2,"cover")
 B.LF=s([B.a3z,B.a3A,B.DF],A.am("z<oj>"))
-B.NA=s([1373.2198709594231,-1100.4251190754821,-7.278681089101213],t.n)
-B.Nd=s([-271.815969077903,559.6580465940733,-32.46047482791194],t.n)
+B.NC=s([1373.2198709594231,-1100.4251190754821,-7.278681089101213],t.n)
+B.Ne=s([-271.815969077903,559.6580465940733,-32.46047482791194],t.n)
 B.OD=s([1.9622899599665666,-57.173814538844006,308.7233197812385],t.n)
-B.LH=s([B.NA,B.Nd,B.OD],t.zg)
+B.LH=s([B.NC,B.Ne,B.OD],t.zg)
 B.rv=s(["text","multiline","number","phone","datetime","emailAddress","url","visiblePassword","name","address","none","webSearch","twitter"],t.s)
 B.M8=s([4,9,14,19],t.t)
-B.Ok=s([137,80,78,71,13,10,26,10],t.Z)
+B.Om=s([137,80,78,71,13,10,26,10],t.Z)
 B.KX=new A.nh(0,"png")
 B.L4=new A.kg(B.KX,!1,0,"png")
-B.KV=new A.lB(B.Ok,B.L4,0,"png")
-B.Ol=s([71,73,70,56,55,97],t.Z)
-B.KU=new A.lB(B.Ol,B.iT,1,"gif87a")
-B.Nv=s([71,73,70,56,57,97],t.Z)
-B.KT=new A.lB(B.Nv,B.iT,2,"gif89a")
-B.LK=s([255,216,255],t.Z)
+B.KV=new A.lB(B.Om,B.L4,0,"png")
+B.On=s([71,73,70,56,55,97],t.Z)
+B.KU=new A.lB(B.On,B.iT,1,"gif87a")
+B.Nw=s([71,73,70,56,57,97],t.Z)
+B.KT=new A.lB(B.Nw,B.iT,2,"gif89a")
+B.LJ=s([255,216,255],t.Z)
 B.KY=new A.nh(2,"jpeg")
 B.L8=new A.kg(B.KY,!1,3,"jpeg")
-B.KW=new A.lB(B.LK,B.L8,3,"jpeg")
+B.KW=new A.lB(B.LJ,B.L8,3,"jpeg")
 B.Mx=s([82,73,70,70,null,null,null,null,87,69,66,80],t.Z)
 B.KS=new A.lB(B.Mx,B.rj,4,"webp")
 B.Mo=s([66,77],t.Z)
@@ -102963,10 +102963,10 @@ B.Ma=s([B.KV,B.KU,B.KT,B.KW,B.KS,B.KR],A.am("z<lB>"))
 B.ow=new A.HL(0,"named")
 B.E0=new A.HL(1,"anonymous")
 B.Mj=s([B.ow,B.E0],A.am("z<HL>"))
-B.Nf=s([0.41233895,0.35762064,0.18051042],t.n)
+B.Ng=s([0.41233895,0.35762064,0.18051042],t.n)
 B.MJ=s([0.2126,0.7152,0.0722],t.n)
-B.Ov=s([0.01932141,0.11916382,0.95034478],t.n)
-B.Ml=s([B.Nf,B.MJ,B.Ov],t.zg)
+B.Ow=s([0.01932141,0.11916382,0.95034478],t.n)
+B.Ml=s([B.Ng,B.MJ,B.Ow],t.zg)
 B.rw=s([0,4,12,1,5,13,3,7,15],t.t)
 B.nb=new A.nN("Latest",0,"lastUpdated")
 B.Ty=new A.nN("Most impactful",1,"impact")
@@ -102992,18 +102992,18 @@ B.hp=new A.md(3,"justify")
 B.bn=new A.md(4,"start")
 B.kb=new A.md(5,"end")
 B.Mz=s([B.cL,B.f_,B.ho,B.hp,B.bn,B.kb],A.am("z<md>"))
-B.MY=s([2,1.13276676],t.n)
+B.MZ=s([2,1.13276676],t.n)
 B.LO=s([2.18349805,1.20311921],t.n)
-B.O4=s([2.33888662,1.28698796],t.n)
-B.O7=s([2.48660575,1.36351941],t.n)
+B.O6=s([2.33888662,1.28698796],t.n)
+B.O9=s([2.48660575,1.36351941],t.n)
 B.MD=s([2.62226596,1.44717976],t.n)
 B.MO=s([2.7514899,1.53385819],t.n)
-B.Ns=s([3.36298265,1.98288283],t.n)
-B.N2=s([4.08649929,2.23811846],t.n)
-B.Ni=s([4.85481134,2.47563463],t.n)
+B.Nu=s([3.36298265,1.98288283],t.n)
+B.N3=s([4.08649929,2.23811846],t.n)
+B.Nk=s([4.85481134,2.47563463],t.n)
 B.MI=s([5.62945551,2.72948597],t.n)
-B.N_=s([6.43023796,2.98020421],t.n)
-B.rx=s([B.MY,B.LO,B.O4,B.O7,B.MD,B.MO,B.Ns,B.N2,B.Ni,B.MI,B.N_],t.zg)
+B.N0=s([6.43023796,2.98020421],t.n)
+B.rx=s([B.MZ,B.LO,B.O6,B.O9,B.MD,B.MO,B.Nu,B.N3,B.Nk,B.MI,B.N0],t.zg)
 B.MB=s(["Arial"],t.s)
 B.MC=s([B.kO,B.kP],A.am("z<yr>"))
 B.ME=s(["-apple-system","BlinkMacSystemFont"],t.s)
@@ -103036,7 +103036,7 @@ B.bd=new A.f3(7,"suffixIcon")
 B.c9=new A.f3(8,"helperError")
 B.ca=new A.f3(9,"counter")
 B.dh=new A.f3(10,"container")
-B.N1=s([B.aP,B.bq,B.aq,B.bv,B.bw,B.bx,B.aC,B.bd,B.c9,B.ca,B.dh],A.am("z<f3>"))
+B.N2=s([B.aP,B.bq,B.aq,B.bv,B.bw,B.bx,B.aC,B.bd,B.c9,B.ca,B.dh],A.am("z<f3>"))
 B.OE=new A.lG("en",null,"US")
 B.mw=s([B.OE],t.ss)
 B.rz=s([0,41,61,101,131,181,251,301,360],t.n)
@@ -103052,28 +103052,28 @@ B.Ep=new A.KY(2,"outer")
 B.px=new A.B(0.09803921568627451,0,0,0,B.h)
 B.f=new A.f(0,0)
 B.ET=new A.dG(0.2,B.Ep,B.px,B.f,11)
-B.Ne=s([B.ET],t.sq)
+B.Nf=s([B.ET],t.sq)
 B.D1=new A.DS(0,"left")
 B.D2=new A.DS(1,"right")
-B.Nh=s([B.D1,B.D2],A.am("z<DS>"))
+B.Nj=s([B.D1,B.D2],A.am("z<DS>"))
 B.ab=new A.E4(0,"upstream")
-B.Nj=s([B.ab,B.l],A.am("z<E4>"))
+B.Nl=s([B.ab,B.l],A.am("z<E4>"))
 B.aA=new A.E9(0,"rtl")
 B.a4=new A.E9(1,"ltr")
 B.my=s([B.aA,B.a4],A.am("z<E9>"))
 B.Ge=new A.tL(0,"auto")
 B.Gf=new A.tL(1,"full")
 B.Gg=new A.tL(2,"chromium")
-B.Nq=s([B.Ge,B.Gf,B.Gg],A.am("z<tL>"))
+B.Ns=s([B.Ge,B.Gf,B.Gg],A.am("z<tL>"))
 B.o1=new A.ed(0,"system")
 B.a1y=new A.ed(1,"light")
 B.Dn=new A.ed(2,"dark")
 B.rD=s([B.o1,B.a1y,B.Dn],A.am("z<ed>"))
 B.TB=new A.Pm(null)
 B.X_=new A.jC(B.TB,null)
-B.Nx=s([B.X_],t.p)
+B.Ny=s([B.X_],t.p)
 B.bI=new A.fD(1,"fuchsia")
-B.Ny=s([B.ap,B.bI,B.W,B.bs,B.aX,B.bt],A.am("z<fD>"))
+B.Nz=s([B.ap,B.bI,B.W,B.bs,B.aX,B.bt],A.am("z<fD>"))
 B.DJ=new A.wD(0,"topLeft")
 B.DM=new A.wD(3,"bottomRight")
 B.a3S=new A.mu(B.DJ,B.DM)
@@ -103082,52 +103082,52 @@ B.DK=new A.wD(1,"topRight")
 B.DL=new A.wD(2,"bottomLeft")
 B.a3T=new A.mu(B.DK,B.DL)
 B.a3U=new A.mu(B.DL,B.DK)
-B.Nz=s([B.a3S,B.a3V,B.a3T,B.a3U],A.am("z<mu>"))
-B.NB=s([35,30,20,25,30,35,30,25,25],t.n)
-B.NE=s(["click","scroll"],t.s)
+B.NB=s([B.a3S,B.a3V,B.a3T,B.a3U],A.am("z<mu>"))
+B.ND=s([35,30,20,25,30,35,30,25,25],t.n)
+B.NG=s(["click","scroll"],t.s)
 B.F0=new A.ts()
 B.jA=new A.QA(1,"page")
 B.jB=new A.eX(B.b0,B.jA)
-B.NF=s([B.F0,B.jB],A.am("z<b8>"))
-B.NT=s([],t.QP)
-B.NQ=s([],t.sq)
-B.NO=s([],t.Ug)
+B.NH=s([B.F0,B.jB],A.am("z<b8>"))
+B.NV=s([],t.QP)
+B.NS=s([],t.sq)
+B.NQ=s([],t.Ug)
 B.rI=s([],A.am("z<b3x>"))
-B.NW=s([],t.E)
+B.NY=s([],t.E)
 B.rF=s([],t.B_)
-B.NL=s([],t.fJ)
-B.NV=s([],t.ER)
+B.NN=s([],t.fJ)
+B.NX=s([],t.ER)
 B.a5t=s([],t.ss)
 B.rE=s([],t.tc)
 B.iZ=s([],t.jl)
-B.NP=s([],t.wi)
-B.NR=s([],A.am("z<kt<@>>"))
+B.NR=s([],t.wi)
+B.NT=s([],A.am("z<kt<@>>"))
 B.mA=s([],t.AO)
-B.NY=s([],t.n9)
-B.NU=s([],t.D1)
+B.O_=s([],t.n9)
+B.NW=s([],t.D1)
 B.fE=s([],t.QF)
 B.rG=s([],t.Lx)
-B.NM=s([],t.AS)
-B.NN=s([],t.p)
+B.NO=s([],t.AS)
+B.NP=s([],t.p)
 B.rK=s([],t.n)
-B.NK=s([],t.t)
+B.NM=s([],t.t)
 B.rH=s([],t.ee)
-B.NX=s([],t.XS)
+B.NZ=s([],t.XS)
 B.WX=new A.QX(null)
 B.X0=new A.jC(B.WX,null)
-B.NZ=s([B.X0],t.p)
+B.O0=s([B.X0],t.p)
 B.xR=new A.f(0,2)
 B.ES=new A.dG(0.75,B.cW,B.px,B.xR,1.5)
-B.Oa=s([B.ES],t.sq)
-B.Of=s([47,47,47,47,72,97,122,147],t.t)
+B.Oc=s([B.ES],t.sq)
+B.Oh=s([47,47,47,47,72,97,122,147],t.t)
 B.fF=s([B.di,B.co,B.hC,B.hD,B.kN],t.QP)
 B.Ms=s([0.001200833568784504,0.002389694492170889,0.0002795742885861124],t.n)
-B.NG=s([0.0005891086651375999,0.0029785502573438758,0.0003270666104008398],t.n)
+B.NI=s([0.0005891086651375999,0.0029785502573438758,0.0003270666104008398],t.n)
 B.MG=s([0.00010146692491640572,0.0005364214359186694,0.0032979401770712076],t.n)
-B.Oo=s([B.Ms,B.NG,B.MG],t.zg)
-B.Op=s([45,95,45,20,45,90,45,45,45],t.n)
-B.Oq=s([120,120,20,45,20,15,20,120,120],t.n)
-B.Or=s([B.fx,B.iA],A.am("z<hG>"))
+B.Oq=s([B.Ms,B.NI,B.MG],t.zg)
+B.Or=s([45,95,45,20,45,90,45,45,45],t.n)
+B.Os=s([120,120,20,45,20,15,20,120,120],t.n)
+B.Ot=s([B.fx,B.iA],A.am("z<hG>"))
 B.eB=new A.hR(0,"controlModifier")
 B.eC=new A.hR(1,"shiftModifier")
 B.eD=new A.hR(2,"altModifier")
@@ -103139,7 +103139,7 @@ B.n0=new A.hR(7,"functionModifier")
 B.xN=new A.hR(8,"symbolModifier")
 B.rL=s([B.eB,B.eC,B.eD,B.eE,B.mY,B.mZ,B.n_,B.n0,B.xN],A.am("z<hR>"))
 B.mD=s([!0,!1],t.HZ)
-B.Ox=s(["pointerdown","pointermove","pointerleave","pointerup","pointercancel","touchstart","touchend","touchmove","touchcancel","mousedown","mousemove","mouseleave","mouseup","wheel"],t.s)
+B.Oy=s(["pointerdown","pointermove","pointerleave","pointerup","pointercancel","touchstart","touchend","touchmove","touchcancel","mousedown","mousemove","mouseleave","mouseup","wheel"],t.s)
 B.OB=s([B.iL,B.qT,B.qU,B.r,B.a0,B.ae,B.ak,B.qV,B.mo],A.am("z<fh>"))
 B.OC=s([0.015176349177441876,0.045529047532325624,0.07588174588720938,0.10623444424209313,0.13658714259697685,0.16693984095186062,0.19729253930674434,0.2276452376616281,0.2579979360165119,0.28835063437139563,0.3188300904430532,0.350925934958123,0.3848314933096426,0.42057480301049466,0.458183274052838,0.4976837250274023,0.5391024159806381,0.5824650784040898,0.6277969426914107,0.6751227633498623,0.7244668422128921,0.775853049866786,0.829304845476233,0.8848452951698498,0.942497089126609,1.0022825574869039,1.0642236851973577,1.1283421258858297,1.1946592148522128,1.2631959812511864,1.3339731595349034,1.407011200216447,1.4823302800086415,1.5599503113873272,1.6398909516233677,1.7221716113234105,1.8068114625156377,1.8938294463134073,1.9832442801866852,2.075074464868551,2.1693382909216234,2.2660538449872063,2.36523901573795,2.4669114995532007,2.5710888059345764,2.6777882626779785,2.7870270208169257,2.898822059350997,3.0131901897720907,3.1301480604002863,3.2497121605402226,3.3718988244681087,3.4967242352587946,3.624204428461639,3.754355295633311,3.887192587735158,4.022731918402185,4.160988767090289,4.301978482107941,4.445716283538092,4.592217266055746,4.741496401646282,4.893568542229298,5.048448422192488,5.20615066083972,5.3666897647573375,5.5300801301023865,5.696336044816294,5.865471690767354,6.037501145825082,6.212438385869475,6.390297286737924,6.571091626112461,6.7548350853498045,6.941541251256611,7.131223617812143,7.323895587840543,7.5195704746346665,7.7182615035334345,7.919981813454504,8.124744458384042,8.332562408825165,8.543448553206703,8.757415699253682,8.974476575321063,9.194643831691977,9.417930041841839,9.644347703669503,9.873909240696694,10.106627003236781,10.342513269534024,10.58158024687427,10.8238400726681,11.069304815507364,11.317986476196008,11.569896988756009,11.825048221409341,12.083451977536606,12.345119996613247,12.610063955123938,12.878295467455942,13.149826086772048,13.42466730586372,13.702830557985108,13.984327217668513,14.269168601521828,14.55736596900856,14.848930523210871,15.143873411576273,15.44220572664832,15.743938506781891,16.04908273684337,16.35764934889634,16.66964922287304,16.985093187232053,17.30399201960269,17.62635644741625,17.95219714852476,18.281524751807332,18.614349837764564,18.95068293910138,19.290534541298456,19.633915083172692,19.98083495742689,20.331304511189067,20.685334046541502,21.042933821039977,21.404114048223256,21.76888489811322,22.137256497705877,22.50923893145328,22.884842241736916,23.264076429332462,23.6469514538663,24.033477234264016,24.42366364919083,24.817520537484558,25.21505769858089,25.61628489293138,26.021211842414342,26.429848230738664,26.842203703840827,27.258287870275353,27.678110301598522,28.10168053274597,28.529008062403893,28.96010235337422,29.39497283293396,29.83362889318845,30.276079891419332,30.722335150426627,31.172403958865512,31.62629557157785,32.08401920991837,32.54558406207592,33.010999283389665,33.4802739966603,33.953417292456834,34.430438229418264,34.911345834551085,35.39614910352207,35.88485700094671,36.37747846067349,36.87402238606382,37.37449765026789,37.87891309649659,38.38727753828926,38.89959975977785,39.41588851594697,39.93615253289054,40.460400508064545,40.98864111053629,41.520882981230194,42.05713473317016,42.597404951718396,43.141702194811224,43.6900349931913,44.24241185063697,44.798841244188324,45.35933162437017,45.92389141541209,46.49252901546552,47.065252796817916,47.64207110610409,48.22299226451468,48.808024568002054,49.3971762874833,49.9904556690408,50.587870934119984,51.189430279724725,51.79514187861014,52.40501387947288,53.0190544071392,53.637271562750364,54.259673423945976,54.88626804504493,55.517063457223934,56.15206766869424,56.79128866487574,57.43473440856916,58.08241284012621,58.734331877617365,59.39049941699807,60.05092333227251,60.715611475655585,61.38457167773311,62.057811747619894,62.7353394731159,63.417162620860914,64.10328893648692,64.79372614476921,65.48848194977529,66.18756403501224,66.89098006357258,67.59873767827808,68.31084450182222,69.02730813691093,69.74813616640164,70.47333615344107,71.20291564160104,71.93688215501312,72.67524319850172,73.41800625771542,74.16517879925733,74.9167682708136,75.67278210128072,76.43322770089146,77.1981124613393,77.96744375590167,78.74122893956174,79.51947534912904,80.30219030335869,81.08938110306934,81.88105503125999,82.67721935322541,83.4778813166706,84.28304815182372,85.09272707154808,85.90692527145302,86.72564993000343,87.54890820862819,88.3767072518277,89.2090541872801,90.04595612594655,90.88742016217518,91.73345337380438,92.58406282226491,93.43925555268066,94.29903859396902,95.16341895893969,96.03240364439274,96.9059996312159,97.78421388448044,98.6670533535366,99.55452497210776],t.n)
 B.TX=new A.ae(0.7078,8.3194)
@@ -103726,67 +103726,67 @@ B.Me=s([54,null,null,8589935158],t.Z)
 B.Mf=s([55,null,null,8589935159],t.Z)
 B.Mg=s([56,null,null,8589935160],t.Z)
 B.Mi=s([57,null,null,8589935161],t.Z)
-B.Nm=s([8589934852,8589934852,8589934853,null],t.Z)
+B.No=s([8589934852,8589934852,8589934853,null],t.Z)
 B.LR=s([4294967555,null,4294967555,null],t.Z)
 B.LS=s([4294968065,null,null,8589935154],t.Z)
 B.LT=s([4294968066,null,null,8589935156],t.Z)
 B.LU=s([4294968067,null,null,8589935158],t.Z)
 B.LV=s([4294968068,null,null,8589935160],t.Z)
 B.M_=s([4294968321,null,null,8589935157],t.Z)
-B.Nn=s([8589934848,8589934848,8589934849,null],t.Z)
+B.Np=s([8589934848,8589934848,8589934849,null],t.Z)
 B.LQ=s([4294967423,null,null,8589935150],t.Z)
 B.LW=s([4294968069,null,null,8589935153],t.Z)
 B.LP=s([4294967309,null,null,8589935117],t.Z)
 B.LX=s([4294968070,null,null,8589935159],t.Z)
 B.M0=s([4294968327,null,null,8589935152],t.Z)
-B.No=s([8589934854,8589934854,8589934855,null],t.Z)
+B.Nq=s([8589934854,8589934854,8589934855,null],t.Z)
 B.LY=s([4294968071,null,null,8589935155],t.Z)
 B.LZ=s([4294968072,null,null,8589935161],t.Z)
-B.Np=s([8589934850,8589934850,8589934851,null],t.Z)
-B.xK=new A.dn(["*",B.M1,"+",B.M2,"-",B.M3,".",B.M4,"/",B.M5,"0",B.M6,"1",B.M7,"2",B.M9,"3",B.Mb,"4",B.Mc,"5",B.Md,"6",B.Me,"7",B.Mf,"8",B.Mg,"9",B.Mi,"Alt",B.Nm,"AltGraph",B.LR,"ArrowDown",B.LS,"ArrowLeft",B.LT,"ArrowRight",B.LU,"ArrowUp",B.LV,"Clear",B.M_,"Control",B.Nn,"Delete",B.LQ,"End",B.LW,"Enter",B.LP,"Home",B.LX,"Insert",B.M0,"Meta",B.No,"PageDown",B.LY,"PageUp",B.LZ,"Shift",B.Np],A.am("dn<A,S<m?>>"))
+B.Nr=s([8589934850,8589934850,8589934851,null],t.Z)
+B.xK=new A.dn(["*",B.M1,"+",B.M2,"-",B.M3,".",B.M4,"/",B.M5,"0",B.M6,"1",B.M7,"2",B.M9,"3",B.Mb,"4",B.Mc,"5",B.Md,"6",B.Me,"7",B.Mf,"8",B.Mg,"9",B.Mi,"Alt",B.No,"AltGraph",B.LR,"ArrowDown",B.LS,"ArrowLeft",B.LT,"ArrowRight",B.LU,"ArrowUp",B.LV,"Clear",B.M_,"Control",B.Np,"Delete",B.LQ,"End",B.LW,"Enter",B.LP,"Home",B.LX,"Insert",B.M0,"Meta",B.Nq,"PageDown",B.LY,"PageUp",B.LZ,"Shift",B.Nr],A.am("dn<A,S<m?>>"))
 B.Mh=s([B.rT,null,null,B.xx],t.L)
-B.O0=s([B.mI,null,null,B.xy],t.L)
+B.O2=s([B.mI,null,null,B.xy],t.L)
 B.MX=s([B.mJ,null,null,B.xz],t.L)
-B.Nr=s([B.xl,null,null,B.dH],t.L)
+B.Nt=s([B.xl,null,null,B.dH],t.L)
 B.LE=s([B.xm,null,null,B.xA],t.L)
-B.Om=s([B.mK,null,null,B.mQ],t.L)
-B.Og=s([B.xn,null,null,B.fO],t.L)
+B.Oo=s([B.mK,null,null,B.mQ],t.L)
+B.Oi=s([B.xn,null,null,B.fO],t.L)
 B.Mp=s([B.xo,null,null,B.dI],t.L)
-B.Ou=s([B.xp,null,null,B.fP],t.L)
-B.Oe=s([B.xq,null,null,B.dJ],t.L)
+B.Ov=s([B.xp,null,null,B.fP],t.L)
+B.Og=s([B.xq,null,null,B.dJ],t.L)
 B.Mn=s([B.xr,null,null,B.mR],t.L)
-B.LL=s([B.xs,null,null,B.dK],t.L)
+B.LK=s([B.xs,null,null,B.dK],t.L)
 B.MA=s([B.xt,null,null,B.fQ],t.L)
-B.O2=s([B.xu,null,null,B.dL],t.L)
-B.O6=s([B.xv,null,null,B.fR],t.L)
+B.O4=s([B.xu,null,null,B.dL],t.L)
+B.O8=s([B.xv,null,null,B.fR],t.L)
 B.Mt=s([B.fM,B.fM,B.j8,null],t.L)
-B.On=s([B.j4,null,B.j4,null],t.L)
-B.N3=s([B.cf,null,null,B.dI],t.L)
-B.N4=s([B.c3,null,null,B.dJ],t.L)
-B.N5=s([B.c4,null,null,B.dK],t.L)
-B.Os=s([B.cg,null,null,B.dL],t.L)
-B.Ob=s([B.mH,null,null,B.mR],t.L)
+B.Op=s([B.j4,null,B.j4,null],t.L)
+B.N4=s([B.cf,null,null,B.dI],t.L)
+B.N5=s([B.c3,null,null,B.dJ],t.L)
+B.N6=s([B.c4,null,null,B.dK],t.L)
+B.Ou=s([B.cg,null,null,B.dL],t.L)
+B.Od=s([B.mH,null,null,B.mR],t.L)
 B.Mu=s([B.fL,B.fL,B.j7,null],t.L)
-B.NC=s([B.bk,null,null,B.dH],t.L)
-B.N6=s([B.dE,null,null,B.fO],t.L)
+B.NE=s([B.bk,null,null,B.dH],t.L)
+B.N7=s([B.dE,null,null,B.fO],t.L)
 B.Mm=s([B.j3,null,null,B.mP],t.L)
-B.N7=s([B.dF,null,null,B.fQ],t.L)
-B.Oc=s([B.fK,null,null,B.mQ],t.L)
+B.N8=s([B.dF,null,null,B.fQ],t.L)
+B.Oe=s([B.fK,null,null,B.mQ],t.L)
 B.Mv=s([B.fN,B.fN,B.j9,null],t.L)
-B.N8=s([B.fI,null,null,B.fP],t.L)
-B.NJ=s([B.fJ,null,null,B.fR],t.L)
+B.N9=s([B.fI,null,null,B.fP],t.L)
+B.NL=s([B.fJ,null,null,B.fR],t.L)
 B.Mw=s([B.d4,B.d4,B.dG,null],t.L)
-B.Qk=new A.dn(["*",B.Mh,"+",B.O0,"-",B.MX,".",B.Nr,"/",B.LE,"0",B.Om,"1",B.Og,"2",B.Mp,"3",B.Ou,"4",B.Oe,"5",B.Mn,"6",B.LL,"7",B.MA,"8",B.O2,"9",B.O6,"Alt",B.Mt,"AltGraph",B.On,"ArrowDown",B.N3,"ArrowLeft",B.N4,"ArrowRight",B.N5,"ArrowUp",B.Os,"Clear",B.Ob,"Control",B.Mu,"Delete",B.NC,"End",B.N6,"Enter",B.Mm,"Home",B.N7,"Insert",B.Oc,"Meta",B.Mv,"PageDown",B.N8,"PageUp",B.NJ,"Shift",B.Mw],A.am("dn<A,S<h?>>"))
+B.Qk=new A.dn(["*",B.Mh,"+",B.O2,"-",B.MX,".",B.Nt,"/",B.LE,"0",B.Oo,"1",B.Oi,"2",B.Mp,"3",B.Ov,"4",B.Og,"5",B.Mn,"6",B.LK,"7",B.MA,"8",B.O4,"9",B.O8,"Alt",B.Mt,"AltGraph",B.Op,"ArrowDown",B.N4,"ArrowLeft",B.N5,"ArrowRight",B.N6,"ArrowUp",B.Ou,"Clear",B.Od,"Control",B.Mu,"Delete",B.NE,"End",B.N7,"Enter",B.Mm,"Home",B.N8,"Insert",B.Oe,"Meta",B.Mv,"PageDown",B.N9,"PageUp",B.NL,"Shift",B.Mw],A.am("dn<A,S<h?>>"))
 B.QY={KeyA:0,KeyB:1,KeyC:2,KeyD:3,KeyE:4,KeyF:5,KeyG:6,KeyH:7,KeyI:8,KeyJ:9,KeyK:10,KeyL:11,KeyM:12,KeyN:13,KeyO:14,KeyP:15,KeyQ:16,KeyR:17,KeyS:18,KeyT:19,KeyU:20,KeyV:21,KeyW:22,KeyX:23,KeyY:24,KeyZ:25,Digit1:26,Digit2:27,Digit3:28,Digit4:29,Digit5:30,Digit6:31,Digit7:32,Digit8:33,Digit9:34,Digit0:35,Minus:36,Equal:37,BracketLeft:38,BracketRight:39,Backslash:40,Semicolon:41,Quote:42,Backquote:43,Comma:44,Period:45,Slash:46}
 B.xL=new A.bX(B.QY,["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","1","2","3","4","5","6","7","8","9","0","-","=","[","]","\\",";","'","`",",",".","/"],t.li)
 B.QW={"zh-Hant":0,"zh-TW":1,"zh-MO":2,"zh-HK":3,ja:4,ko:5,zh:6,"zh-Hans":7,"zh-CN":8}
 B.mx=s(["Noto Sans TC"],t.s)
-B.Nu=s(["Noto Sans HK","Noto Sans TC"],t.s)
+B.Nv=s(["Noto Sans HK","Noto Sans TC"],t.s)
 B.Mk=s(["Noto Sans JP"],t.s)
-B.LN=s(["Noto Sans KR"],t.s)
+B.LM=s(["Noto Sans KR"],t.s)
 B.rC=s(["Noto Sans SC"],t.s)
 B.Oz=s(["Noto Sans SC","Noto Sans TC"],t.s)
-B.jd=new A.bX(B.QW,[B.mx,B.mx,B.mx,B.Nu,B.Mk,B.LN,B.rC,B.rC,B.Oz],t.VJ)
+B.jd=new A.bX(B.QW,[B.mx,B.mx,B.mx,B.Nv,B.Mk,B.LM,B.rC,B.rC,B.Oz],t.VJ)
 B.QR={Abort:0,Again:1,AltLeft:2,AltRight:3,ArrowDown:4,ArrowLeft:5,ArrowRight:6,ArrowUp:7,AudioVolumeDown:8,AudioVolumeMute:9,AudioVolumeUp:10,Backquote:11,Backslash:12,Backspace:13,BracketLeft:14,BracketRight:15,BrightnessDown:16,BrightnessUp:17,BrowserBack:18,BrowserFavorites:19,BrowserForward:20,BrowserHome:21,BrowserRefresh:22,BrowserSearch:23,BrowserStop:24,CapsLock:25,Comma:26,ContextMenu:27,ControlLeft:28,ControlRight:29,Convert:30,Copy:31,Cut:32,Delete:33,Digit0:34,Digit1:35,Digit2:36,Digit3:37,Digit4:38,Digit5:39,Digit6:40,Digit7:41,Digit8:42,Digit9:43,DisplayToggleIntExt:44,Eject:45,End:46,Enter:47,Equal:48,Escape:49,Esc:50,F1:51,F10:52,F11:53,F12:54,F13:55,F14:56,F15:57,F16:58,F17:59,F18:60,F19:61,F2:62,F20:63,F21:64,F22:65,F23:66,F24:67,F3:68,F4:69,F5:70,F6:71,F7:72,F8:73,F9:74,Find:75,Fn:76,FnLock:77,GameButton1:78,GameButton10:79,GameButton11:80,GameButton12:81,GameButton13:82,GameButton14:83,GameButton15:84,GameButton16:85,GameButton2:86,GameButton3:87,GameButton4:88,GameButton5:89,GameButton6:90,GameButton7:91,GameButton8:92,GameButton9:93,GameButtonA:94,GameButtonB:95,GameButtonC:96,GameButtonLeft1:97,GameButtonLeft2:98,GameButtonMode:99,GameButtonRight1:100,GameButtonRight2:101,GameButtonSelect:102,GameButtonStart:103,GameButtonThumbLeft:104,GameButtonThumbRight:105,GameButtonX:106,GameButtonY:107,GameButtonZ:108,Help:109,Home:110,Hyper:111,Insert:112,IntlBackslash:113,IntlRo:114,IntlYen:115,KanaMode:116,KeyA:117,KeyB:118,KeyC:119,KeyD:120,KeyE:121,KeyF:122,KeyG:123,KeyH:124,KeyI:125,KeyJ:126,KeyK:127,KeyL:128,KeyM:129,KeyN:130,KeyO:131,KeyP:132,KeyQ:133,KeyR:134,KeyS:135,KeyT:136,KeyU:137,KeyV:138,KeyW:139,KeyX:140,KeyY:141,KeyZ:142,KeyboardLayoutSelect:143,Lang1:144,Lang2:145,Lang3:146,Lang4:147,Lang5:148,LaunchApp1:149,LaunchApp2:150,LaunchAssistant:151,LaunchControlPanel:152,LaunchMail:153,LaunchScreenSaver:154,MailForward:155,MailReply:156,MailSend:157,MediaFastForward:158,MediaPause:159,MediaPlay:160,MediaPlayPause:161,MediaRecord:162,MediaRewind:163,MediaSelect:164,MediaStop:165,MediaTrackNext:166,MediaTrackPrevious:167,MetaLeft:168,MetaRight:169,MicrophoneMuteToggle:170,Minus:171,NonConvert:172,NumLock:173,Numpad0:174,Numpad1:175,Numpad2:176,Numpad3:177,Numpad4:178,Numpad5:179,Numpad6:180,Numpad7:181,Numpad8:182,Numpad9:183,NumpadAdd:184,NumpadBackspace:185,NumpadClear:186,NumpadClearEntry:187,NumpadComma:188,NumpadDecimal:189,NumpadDivide:190,NumpadEnter:191,NumpadEqual:192,NumpadMemoryAdd:193,NumpadMemoryClear:194,NumpadMemoryRecall:195,NumpadMemoryStore:196,NumpadMemorySubtract:197,NumpadMultiply:198,NumpadParenLeft:199,NumpadParenRight:200,NumpadSubtract:201,Open:202,PageDown:203,PageUp:204,Paste:205,Pause:206,Period:207,Power:208,PrintScreen:209,PrivacyScreenToggle:210,Props:211,Quote:212,Resume:213,ScrollLock:214,Select:215,SelectTask:216,Semicolon:217,ShiftLeft:218,ShiftRight:219,ShowAllWindows:220,Slash:221,Sleep:222,Space:223,Super:224,Suspend:225,Tab:226,Turbo:227,Undo:228,WakeUp:229,ZoomToggle:230}
 B.AL=new A.o(458907)
 B.Ar=new A.o(458873)
@@ -104436,9 +104436,9 @@ B.M=new A.bY(4,"selected")
 B.jL=new A.dz([B.M],t.El)
 B.Hm=new A.B(0.23529411764705882,0,0,0,B.h)
 B.EU=new A.dG(0.5,B.cW,B.Hm,B.xS,10)
-B.ND=s([B.EU],t.sq)
+B.NF=s([B.EU],t.sq)
 B.Ud=new A.kB(B.kR,B.u)
-B.VB=new A.hX(null,null,null,B.ND,B.Ud)
+B.VB=new A.hX(null,null,null,B.NF,B.Ud)
 B.VC=new A.vH("Disallowed or malformed share URL.")
 B.VD=new A.Dm(0,"success")
 B.Cp=new A.Dm(1,"dismissed")

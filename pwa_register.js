@@ -1,3 +1,26 @@
+const RELOAD_COOLDOWN_KEY = 'makeshtech_sw_reloaded_at';
+const RELOAD_COOLDOWN_MS = 10000;
+
+function canSafelyReload() {
+  if (document.visibilityState !== 'visible') {
+    return false;
+  }
+  try {
+    const raw = window.sessionStorage.getItem(RELOAD_COOLDOWN_KEY);
+    const now = Date.now();
+    if (raw) {
+      const last = Number.parseInt(raw, 10);
+      if (Number.isFinite(last) && now - last < RELOAD_COOLDOWN_MS) {
+        return false;
+      }
+    }
+    window.sessionStorage.setItem(RELOAD_COOLDOWN_KEY, String(now));
+  } catch (_) {
+    // Allow reload if sessionStorage is restricted in private browsing.
+  }
+  return true;
+}
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
     try {
@@ -19,7 +42,7 @@ if ('serviceWorker' in navigator) {
       let refreshing = false;
 
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (hadController && !refreshing) {
+        if (hadController && !refreshing && canSafelyReload()) {
           refreshing = true;
           window.location.reload();
         }
