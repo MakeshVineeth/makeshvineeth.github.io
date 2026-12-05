@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../domain/models/career_milestone.dart';
@@ -7,7 +8,7 @@ import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import 'career_milestone_card.dart';
 
-/// Responsive career & education timeline with active year pill tracking.
+/// Responsive career & education timeline with flicker-free scroll progression.
 class SplitCareerTimeline extends StatefulWidget {
   /// Ordered career and academic milestones to plot chronologically.
   final List<CareerMilestone> milestones;
@@ -43,14 +44,18 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
   final ValueNotifier<double> _scrollProgress = ValueNotifier<double>(0.0);
   final ValueNotifier<int> _activeIndex = ValueNotifier<int>(0);
   final List<GlobalKey> _nodeKeys = <GlobalKey>[];
+
   int _activeNodeCount = 0;
-  bool _postFrameSyncScheduled = false;
+  bool _geometryMeasureScheduled = false;
+  double? _trackDocTop;
+  double _trackHeight = 0.0;
+  List<double> _nodeCenterYs = const <double>[];
 
   @override
   void initState() {
     super.initState();
     widget.scrollController?.addListener(_handleScroll);
-    _scheduleProgressSync();
+    _scheduleGeometryMeasure();
   }
 
   @override
@@ -60,7 +65,7 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
       _scrollProgress.value = 1.0;
       _activeIndex.value = 0;
     } else {
-      _scheduleProgressSync();
+      _scheduleGeometryMeasure();
     }
   }
 
@@ -71,7 +76,7 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
       oldWidget.scrollController?.removeListener(_handleScroll);
       widget.scrollController?.addListener(_handleScroll);
     }
-    _scheduleProgressSync();
+    _scheduleGeometryMeasure();
   }
 
   @override
@@ -89,29 +94,27 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
     }
   }
 
-  void _scheduleProgressSync() {
-    if (_postFrameSyncScheduled) {
+  double _currentScrollOffset() {
+    final ScrollController? controller = widget.scrollController;
+    if (controller == null || controller.positions.length != 1) {
+      return 0.0;
+    }
+    return controller.offset;
+  }
+
+  void _scheduleGeometryMeasure() {
+    if (_geometryMeasureScheduled) {
       return;
     }
-    _postFrameSyncScheduled = true;
+    _geometryMeasureScheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _postFrameSyncScheduled = false;
-      _updateProgress();
+      _geometryMeasureScheduled = false;
+      _measureGeometry();
     });
   }
 
-  void _handleScroll() {
-    _updateProgress();
-    _scheduleProgressSync();
-  }
-
-  void _updateProgress() {
+  void _measureGeometry() {
     if (!mounted) {
-      return;
-    }
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _scrollProgress.value = 1.0;
-      _activeIndex.value = 0;
       return;
     }
     final RenderObject? renderObject = _trackKey.currentContext
@@ -122,38 +125,11 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
       return;
     }
 
-    final double topDy = renderObject.localToGlobal(Offset.zero).dy;
-    final double trackHeight = renderObject.size.height;
-    final double focalY = MediaQuery.sizeOf(context).height * 0.52;
-    final double nextProgress =
-        ((focalY - topDy) / math.max(1.0, trackHeight - 64.0)).clamp(0.0, 1.0);
-    if ((nextProgress - _scrollProgress.value).abs() > 0.002) {
-      _scrollProgress.value = nextProgress;
-    }
+    _trackHeight = renderObject.size.height;
+    _trackDocTop =
+        renderObject.localToGlobal(Offset.zero).dy + _currentScrollOffset();
 
-    final int nextActive = _resolveActiveIndex(
-      trackBox: renderObject,
-      trackHeight: trackHeight,
-      progress: nextProgress,
-    );
-    if (_activeIndex.value != nextActive) {
-      _activeIndex.value = nextActive;
-    }
-  }
-
-  int _resolveActiveIndex({
-    required RenderBox trackBox,
-    required double trackHeight,
-    required double progress,
-  }) {
-    if (_activeNodeCount <= 1) {
-      return 0;
-    }
-    const double startY = 26.0;
-    final double endY = math.max(startY + 1.0, trackHeight - 24.0);
-    final double activeY = startY + ((endY - startY) * progress);
-
-    int active = 0;
+    final List<double> measuredCenters = <double>[];
     for (int i = 0; i < _activeNodeCount; i++) {
       final RenderObject? nodeObj = _nodeKeys[i].currentContext
           ?.findRenderObject();
@@ -161,12 +137,57 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
         final double centerY = nodeObj
             .localToGlobal(
               Offset(0, nodeObj.size.height / 2),
-              ancestor: trackBox,
+              ancestor: renderObject,
             )
             .dy;
-        if (activeY >= centerY - 72.0) {
-          active = i;
-        }
+        measuredCenters.add(centerY);
+      }
+    }
+    _nodeCenterYs = measuredCenters;
+    _syncProgressFromScroll();
+  }
+
+  void _handleScroll() => _syncProgressFromScroll();
+
+  void _syncProgressFromScroll() {
+    if (!mounted) {
+      return;
+    }
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _scrollProgress.value = 1.0;
+      _activeIndex.value = 0;
+      return;
+    }
+    final double? trackDocTop = _trackDocTop;
+    if (trackDocTop == null || _trackHeight <= 0) {
+      _scheduleGeometryMeasure();
+      return;
+    }
+
+    final double topDy = trackDocTop - _currentScrollOffset();
+    final double focalY = MediaQuery.sizeOf(context).height * 0.52;
+    final double nextProgress =
+        ((focalY - topDy) / math.max(1.0, _trackHeight - 64.0)).clamp(0.0, 1.0);
+    _scrollProgress.value = nextProgress;
+
+    final int nextActive = _resolveActiveIndex(nextProgress);
+    if (_activeIndex.value != nextActive) {
+      _activeIndex.value = nextActive;
+    }
+  }
+
+  int _resolveActiveIndex(double progress) {
+    if (_nodeCenterYs.length <= 1) {
+      return 0;
+    }
+    const double startY = 26.0;
+    final double endY = math.max(startY + 1.0, _trackHeight - 24.0);
+    final double activeY = startY + ((endY - startY) * progress);
+
+    int active = 0;
+    for (int i = 0; i < _nodeCenterYs.length; i++) {
+      if (activeY >= _nodeCenterYs[i] - 72.0) {
+        active = i;
       }
     }
     return active;
@@ -286,40 +307,51 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
     required bool disableAnimations,
     required Widget child,
   }) {
-    return Stack(
-      key: _trackKey,
-      children: <Widget>[
-        Positioned.fill(
-          child: IgnorePointer(
-            child: RepaintBoundary(
-              child: ValueListenableBuilder<double>(
-                valueListenable: _scrollProgress,
-                builder: (BuildContext context, double progress, Widget? _) {
-                  return CustomPaint(
-                    painter: _TimelineRailPainter(
-                      progress: progress,
-                      axisX: axisX,
-                      accent: widget.colors.accent,
-                      accentSecondary: widget.colors.accentSecondary,
-                      railColor: widget.colors.border,
-                      surfaceColor: widget.colors.surface,
-                      showOrb: !disableAnimations,
-                    ),
-                  );
-                },
+    final Widget railPaint = CustomPaint(
+      painter: _TimelineRailPainter(
+        progressListenable: _scrollProgress,
+        accent: widget.colors.accent,
+        accentSecondary: widget.colors.accentSecondary,
+        railColor: widget.colors.border,
+        surfaceColor: widget.colors.surface,
+        showOrb: !disableAnimations,
+      ),
+    );
+
+    final Widget positionedRail = axisX == null
+        ? Positioned.fill(
+            child: IgnorePointer(
+              child: Center(
+                child: SizedBox(
+                  width: 36,
+                  height: double.infinity,
+                  child: railPaint,
+                ),
               ),
             ),
-          ),
-        ),
-        child,
-      ],
+          )
+        : Positioned(
+            top: 0,
+            bottom: 0,
+            left: axisX - 18.0,
+            width: 36,
+            child: IgnorePointer(child: railPaint),
+          );
+
+    return NotificationListener<SizeChangedLayoutNotification>(
+      onNotification: (_) {
+        _scheduleGeometryMeasure();
+        return false;
+      },
+      child: SizeChangedLayoutNotifier(
+        child: Stack(key: _trackKey, children: <Widget>[positionedRail, child]),
+      ),
     );
   }
 }
 
 class _TimelineRailPainter extends CustomPainter {
-  final double progress;
-  final double? axisX;
+  final ValueListenable<double> progressListenable;
   final Color accent;
   final Color accentSecondary;
   final Color railColor;
@@ -327,14 +359,13 @@ class _TimelineRailPainter extends CustomPainter {
   final bool showOrb;
 
   const new({
-    required this.progress,
-    required this.axisX,
+    required this.progressListenable,
     required this.accent,
     required this.accentSecondary,
     required this.railColor,
     required this.surfaceColor,
     required this.showOrb,
-  });
+  }) : super(repaint: progressListenable);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -342,11 +373,11 @@ class _TimelineRailPainter extends CustomPainter {
       return;
     }
 
-    final double x = axisX ?? size.width / 2;
+    final double progress = progressListenable.value.clamp(0.0, 1.0);
+    final double x = size.width / 2;
     const double startY = 26.0;
     final double endY = math.max(startY + 1.0, size.height - 24.0);
-    final double activeY =
-        startY + ((endY - startY) * progress.clamp(0.0, 1.0));
+    final double activeY = startY + ((endY - startY) * progress);
 
     final Paint basePaint = Paint()
       ..color = railColor
@@ -391,8 +422,7 @@ class _TimelineRailPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TimelineRailPainter oldDelegate) {
-    return oldDelegate.progress != progress ||
-        oldDelegate.axisX != axisX ||
+    return oldDelegate.progressListenable != progressListenable ||
         oldDelegate.accent != accent ||
         oldDelegate.accentSecondary != accentSecondary ||
         oldDelegate.railColor != railColor ||

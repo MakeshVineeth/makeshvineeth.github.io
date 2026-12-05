@@ -66,7 +66,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('8 Outcomes'), findsOneWidget);
         expect(find.text('3 Certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.2.0)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.2.1)'), findsOneWidget);
         expect(find.text('Resume updated Nov 27, 2026'), findsOneWidget);
         expect(find.text('OUR PROJECTS'), findsOneWidget);
         expect(
