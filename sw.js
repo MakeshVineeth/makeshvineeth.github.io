@@ -1,4 +1,4 @@
-const CACHE_NAME = 'makeshtech-hub-v9-6-0';
+const CACHE_NAME = 'makeshtech-hub-v9-8-0';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -85,7 +85,6 @@ self.addEventListener('fetch', (event) => {
         try {
           const cached = await caches.match(event.request);
           if (cached) {
-            event.waitUntil(fetchAndCache(event, false).catch(() => undefined));
             return cached;
           }
           return await fetchAndCache(event, false);
