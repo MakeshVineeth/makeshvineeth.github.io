@@ -42,8 +42,8 @@ class PortfolioTopBar extends StatelessWidget {
       (PortfolioViewModel vm) => vm.themeMode,
     );
     final double width = MediaQuery.sizeOf(context).width;
-    final bool showInlineTabs = width >= 680;
-    final bool showContactLink = width >= 420;
+    final bool showInlineTabs = width >= 860;
+    final bool showContactLink = width >= 960;
 
     return SliverAppBar(
       pinned: true,
@@ -87,6 +87,26 @@ class PortfolioTopBar extends StatelessWidget {
                   child: Text(
                     'Contact',
                     style: TextStyle(color: colors.inkSecondary),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+            ] else ...<Widget>[
+              IconButton(
+                key: const ValueKey<String>('nav-contact-button'),
+                tooltip: 'Contact',
+                onPressed: onContactPressed,
+                icon: Icon(
+                  Icons.mail_outline_rounded,
+                  size: 20,
+                  color: colors.inkPrimary,
+                ),
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                  backgroundColor: colors.surfaceMuted,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    side: BorderSide(color: colors.border),
                   ),
                 ),
               ),
@@ -160,7 +180,7 @@ class _TopTabBar extends StatelessWidget {
                         minWidth: 48,
                         minHeight: 48,
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
                         color: isSelected ? colors.badgeBg : Colors.transparent,
                         borderRadius: BorderRadius.circular(10),

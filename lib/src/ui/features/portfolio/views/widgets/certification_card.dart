@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../domain/models/certification_entry.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
+import '../../../../core/widgets/highlighted_text.dart';
 import '../../../../core/widgets/smooth_asset_image.dart';
 import '../../../../core/widgets/zoomable_image_viewer.dart';
 
@@ -80,7 +81,7 @@ class CertificationCard extends StatelessWidget {
                                   fit: BoxFit.contain,
                                   cacheWidth: 640,
                                   excludeFromSemantics: true,
-                                  placeholderColor: Colors.white,
+                                  placeholderColor: colors.surfaceMuted,
                                 ),
                               ),
                             ),
@@ -126,7 +127,7 @@ class CertificationCard extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 5),
                                 Text(
-                                  'View Cert',
+                                  'View cert',
                                   style: styles.monoTag.copyWith(
                                     color: colors.inkPrimary,
                                     fontWeight: FontWeight.w600,
@@ -169,8 +170,8 @@ class CertificationCard extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            Text(
-                              certification.title,
+                            HighlightedText(
+                              text: certification.title,
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(
                                     fontSize: 15.5,
@@ -178,8 +179,8 @@ class CertificationCard extends StatelessWidget {
                                   ),
                             ),
                             const SizedBox(height: 3),
-                            Text(
-                              certification.issuer,
+                            HighlightedText(
+                              text: certification.issuer,
                               style: styles.monoTag.copyWith(
                                 color: colors.inkSecondary,
                               ),
@@ -208,7 +209,7 @@ class CertificationCard extends StatelessWidget {
                         onPressed: onVerifyCredential,
                         icon: const Icon(Icons.open_in_new_rounded, size: 15),
                         label: Text(
-                          certification.credentialLabel ?? 'Verify Credential',
+                          certification.credentialLabel ?? 'Verify credential',
                         ),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: colors.accent,
@@ -439,7 +440,7 @@ class _CertificationPreviewDialogState
                         icon: const Icon(Icons.open_in_new_rounded, size: 17),
                         label: Text(
                           widget.certification.credentialLabel ??
-                              'Verify Credential',
+                              'Verify credential',
                         ),
                         style: FilledButton.styleFrom(
                           minimumSize: const Size(48, 48),

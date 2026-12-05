@@ -99,7 +99,7 @@ class _ContactOptionsDialogState extends State<ContactOptionsDialog> {
       _ContactChannel(
         id: 'resume',
         title: 'Resume (PDF)',
-        subtitle: '${meta.resumeFileName} · Updated ${meta.resumeUpdatedLabel}',
+        subtitle: 'Download latest PDF · ${meta.resumeUpdatedLabel}',
         url: meta.resumeDownloadUrl,
         icon: Icons.download_rounded,
       ),
@@ -135,7 +135,7 @@ class _ContactOptionsDialogState extends State<ContactOptionsDialog> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text('GET IN TOUCH', style: styles.monoKicker),
+                          Text('Get in touch', style: styles.monoKicker),
                           const SizedBox(height: 4),
                           Semantics(
                             header: true,
@@ -183,7 +183,7 @@ class _ContactOptionsDialogState extends State<ContactOptionsDialog> {
                 _ContactChannelTile(
                   channel: _ContactChannel(
                     id: 'share-portfolio',
-                    title: 'Share Portfolio',
+                    title: 'Share portfolio',
                     subtitle:
                         widget.viewModel.snapshot.releaseMetadata.portfolioUrl,
                     url: widget.viewModel.snapshot.releaseMetadata.portfolioUrl,

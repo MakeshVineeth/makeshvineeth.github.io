@@ -290,7 +290,7 @@ class _ResumeDialogHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    'Resume Viewer',
+                    'Resume viewer',
                     style: Theme.of(context).textTheme.titleMedium
                         ?.copyWith(color: colors.inkPrimary),
                   ),

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
-/// Non-blocking image loader with shimmer placeholder, retry recovery, and reveal.
+/// Non-blocking image loader with shimmer placeholder, watchdog, and recovery.
 class SmoothAssetImage extends StatefulWidget {
   /// Relative asset path passed to [Image.asset].
   final String assetPath;
@@ -43,11 +43,13 @@ class SmoothAssetImage extends StatefulWidget {
 }
 
 class _SmoothAssetImageState extends State<SmoothAssetImage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   static const int _maxAutoRetries = 2;
+  static const Duration _loadWatchdogDuration = Duration(seconds: 5);
 
   late final AnimationController _shimmerController;
   Timer? _retryTimer;
+  Timer? _watchdogTimer;
   int _retryAttempt = 0;
   bool _isLoaded = false;
   bool _hasTerminalError = false;
@@ -55,10 +57,19 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _shimmerController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
     );
+    _armWatchdog();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && !_isLoaded && mounted) {
+      _evictAndReload(resetAttempts: true);
+    }
   }
 
   @override
@@ -78,9 +89,11 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.assetPath != widget.assetPath) {
       _retryTimer?.cancel();
+      _watchdogTimer?.cancel();
       _retryAttempt = 0;
       _isLoaded = false;
       _hasTerminalError = false;
+      _armWatchdog();
       if (!MediaQuery.disableAnimationsOf(context)) {
         _shimmerController.repeat();
       }
@@ -89,9 +102,24 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _retryTimer?.cancel();
+    _watchdogTimer?.cancel();
     _shimmerController.dispose();
     super.dispose();
+  }
+
+  void _armWatchdog() {
+    _watchdogTimer?.cancel();
+    if (!kIsWeb) {
+      return;
+    }
+    _watchdogTimer = Timer(_loadWatchdogDuration, () {
+      if (!mounted || _isLoaded || _hasTerminalError) {
+        return;
+      }
+      _scheduleRetry();
+    });
   }
 
   void _markLoaded() {
@@ -100,6 +128,8 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
     }
     _isLoaded = true;
     _hasTerminalError = false;
+    _retryTimer?.cancel();
+    _watchdogTimer?.cancel();
     _shimmerController.stop();
     if (mounted) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -111,6 +141,7 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
   }
 
   void _scheduleRetry() {
+    _watchdogTimer?.cancel();
     if (_retryAttempt >= _maxAutoRetries) {
       if (!_hasTerminalError && mounted) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -129,35 +160,24 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
     final Duration delay = _retryAttempt == 0
         ? const Duration(milliseconds: 350)
         : const Duration(milliseconds: 900);
-    _retryTimer = Timer(delay, _triggerRetry);
+    _retryTimer = Timer(delay, () => _evictAndReload(resetAttempts: false));
   }
 
-  void _triggerRetry() {
+  void _evictAndReload({required bool resetAttempts}) {
     if (!mounted) {
       return;
     }
-    PaintingBinding.instance.imageCache.evict(AssetImage(widget.assetPath));
-    setState(() {
-      _retryAttempt++;
-      _isLoaded = false;
-      _hasTerminalError = false;
-      if (!MediaQuery.disableAnimationsOf(context)) {
-        _shimmerController.repeat();
-      }
-    });
-  }
-
-  void _manualRetry() {
     _retryTimer?.cancel();
     PaintingBinding.instance.imageCache.evict(AssetImage(widget.assetPath));
     setState(() {
-      _retryAttempt = 0;
+      _retryAttempt = resetAttempts ? 0 : _retryAttempt + 1;
       _isLoaded = false;
       _hasTerminalError = false;
       if (!MediaQuery.disableAnimationsOf(context)) {
         _shimmerController.repeat();
       }
     });
+    _armWatchdog();
   }
 
   @override
@@ -185,7 +205,7 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
             ),
           if (_hasTerminalError)
             _RetryImagePlaceholder(
-              onRetry: _manualRetry,
+              onRetry: () => _evictAndReload(resetAttempts: true),
               color: scheme.onSurfaceVariant,
             )
           else
@@ -213,6 +233,7 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
                     if (wasSynchronouslyLoaded) {
                       _isLoaded = true;
                       _hasTerminalError = false;
+                      _watchdogTimer?.cancel();
                       _shimmerController.stop();
                       return child;
                     }
@@ -223,7 +244,7 @@ class _SmoothAssetImageState extends State<SmoothAssetImage>
                       opacity: frame == null ? 0.0 : 1.0,
                       duration: disableAnimations
                           ? Duration.zero
-                          : const Duration(milliseconds: 320),
+                          : const Duration(milliseconds: 280),
                       curve: Curves.easeOutCubic,
                       child: child,
                     );

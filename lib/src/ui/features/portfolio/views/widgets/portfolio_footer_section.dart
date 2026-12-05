@@ -96,7 +96,9 @@ class PortfolioFooterSection extends StatelessWidget {
                   children: <Widget>[
                     for (final SocialLink notice in notices)
                       Text(
-                        notice.label,
+                        notice.kind == SocialLinkKind.copyright
+                            ? '© ${DateTime.now().year} ${notice.label}'
+                            : notice.label,
                         style: Theme.of(context).textTheme.bodyMedium
                             ?.copyWith(color: colors.footerMuted, fontSize: 13),
                       ),
@@ -106,6 +108,12 @@ class PortfolioFooterSection extends StatelessWidget {
                           ?.copyWith(color: colors.footerMuted, fontSize: 13),
                     ),
                   ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'All company, university, and product logos displayed are trademarks of their respective owners and are used solely for identification; MakeshTech claims no ownership or authorship of third-party marks.',
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colors.footerMuted, fontSize: 12),
                 ),
               ],
             ),

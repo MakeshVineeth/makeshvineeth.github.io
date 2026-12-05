@@ -5,6 +5,7 @@ import '../../domain/models/portfolio_snapshot.dart';
 import '../../domain/models/project_category.dart';
 import '../../domain/models/project_entry.dart';
 import '../../domain/models/project_screenshot.dart';
+import '../../domain/models/recruiter_preferences.dart';
 import '../../domain/models/release_metadata.dart';
 import '../../domain/models/skill_category_group.dart';
 import '../../domain/models/social_link.dart';
@@ -20,7 +21,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
     return const PortfolioSnapshot(
       appTitle: 'MakeshTech Hub',
       brandName: 'MakeshTech',
-      eyebrowLabel: 'SOFTWARE ENGINEERING PORTFOLIO',
+      eyebrowLabel: 'Software engineering portfolio',
       headline: 'MakeshTech Hub',
       subtitle: 'Production Google Play releases, engineering calculators, and Open-Source Flutter & Windows apps built with clean architecture.',
       engineerName: 'Vineeth Makesh',
@@ -31,7 +32,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         'Built for engineers, surveyors, and everyday utility.',
       ],
       releaseMetadata: ReleaseMetadata(
-        siteVersion: '9.6.0',
+        siteVersion: '9.8.0',
         siteUpdatedLabel: 'Dec 5, 2026',
         resumeFileName: 'Vineeth_Makesh_Resume_Nov-2026.pdf',
         resumeUpdatedLabel: 'Nov 27, 2026',
@@ -44,7 +45,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ProjectEntry(
           id: 'sccl-logging',
           title: 'SCCL Logging',
-          summary: 'Field-to-cloud geophysical GP logging tool built for Exploration Geophysicists to capture and retrieve operational logistics.',
+          summary: 'Field-to-cloud geophysical GP logging tool built for exploration geophysicists to capture and retrieve operational logistics.',
           url: 'https://play.google.com/store/apps/details?id=com.makeshtech.sccl_logging',
           primaryCategory: ProjectCategory.engineering,
           categories: <ProjectCategory>{ProjectCategory.engineering},
@@ -255,7 +256,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ProjectEntry(
           id: 'flutter-clock',
           title: 'Flutter Clock',
-          summary: 'Online World Clock displaying real-time global time zones and corresponding country flags via WorldTimeAPI.',
+          summary: 'Online world clock displaying real-time global time zones and corresponding country flags via WorldTimeAPI.',
           url: 'https://play.google.com/store/apps/details?id=com.makeshtech.clock',
           primaryCategory: ProjectCategory.utilities,
           categories: <ProjectCategory>{
@@ -293,7 +294,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ProjectEntry(
           id: 'fluent-pad',
           title: 'FluentPad',
-          summary: 'Lightweight modern Notepad application built with C# and Universal Windows Platform (UWP).',
+          summary: 'Lightweight modern notepad application built with C# and Universal Windows Platform (UWP).',
           url: 'https://github.com/MakeshVineeth/FluentPad',
           primaryCategory: ProjectCategory.utilities,
           categories: <ProjectCategory>{
@@ -323,7 +324,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           periodLabel: 'Jul 2026 – Present',
           organization: 'Saxo Bank',
           organizationSubtitle:
-              'Danish Licensed Fintech Bank · Gurugram, India',
+              'Danish licensed fintech bank · Gurugram, India',
           organizationUrl: 'https://www.home.saxo/',
           logoAssetPath: 'assets/logos/saxo-bank.png',
           roleTitle: 'Senior Associate Software Developer',
@@ -348,7 +349,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           periodLabel: 'Jul 2025 – Jun 2026',
           organization: 'Saxo Bank',
           organizationSubtitle:
-              'Danish Licensed Fintech Bank · Gurugram, India',
+              'Danish licensed fintech bank · Gurugram, India',
           organizationUrl: 'https://www.home.saxo/',
           logoAssetPath: 'assets/logos/saxo-bank.png',
           roleTitle: 'Associate Software Developer',
@@ -374,7 +375,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           periodLabel: 'Jul 2023 – Jun 2025',
           organization: 'Saxo Bank',
           organizationSubtitle:
-              'Danish Licensed Fintech Bank · Gurugram, India',
+              'Danish licensed fintech bank · Gurugram, India',
           organizationUrl: 'https://www.home.saxo/',
           logoAssetPath: 'assets/logos/saxo-bank.png',
           roleTitle: 'Junior Software Developer',
@@ -400,7 +401,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           periodLabel: 'Jan 2023 – Jun 2023',
           organization: 'Saxo Bank',
           organizationSubtitle:
-              'Danish Licensed Fintech Bank · Gurugram, India',
+              'Danish licensed fintech bank · Gurugram, India',
           organizationUrl: 'https://www.home.saxo/',
           logoAssetPath: 'assets/logos/saxo-bank.png',
           roleTitle: 'Software Engineering Intern',
@@ -488,7 +489,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         OrgAchievement(
           id: 'ach-kafka-memory',
           metric: '100 MB → 10 MB',
-          title: 'BDRC SQL to C# Kafka Migration',
+          title: 'BDRC SQL to C# Kafka migration',
           organization: 'Saxo Bank',
           categoryTag: '.NET 10 & Protobuf',
           impact: 'Rewrote **4 SQL stored procedures** into **streaming LINQ C# processors** across **7 Kafka topics** with **column-level verification**, cutting batch memory **90%** (**100 MB → 10 MB**).',
@@ -496,72 +497,72 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         OrgAchievement(
           id: 'ach-crs-build',
           metric: '1h 45m → < 30m',
-          title: 'CRS Monolith CI Build Acceleration',
+          title: 'CRS monolith CI build acceleration',
           organization: 'Saxo Bank',
           categoryTag: 'Azure DevOps CI',
           impact: 'Eliminated **10–15 min** test-discovery stalls with tuned **`.runsettings`** (**15 min best case**) while decomposing a **72+ project monolith**.',
         ),
         OrgAchievement(
           id: 'ach-dashboard-perf',
-          metric: '30s+ → Sub-second',
-          title: 'Regulatory UI Keyset Pagination & Grids',
+          metric: '30s+ → sub-second',
+          title: 'Regulatory UI keyset pagination & grids',
           organization: 'Saxo Bank',
           categoryTag: 'SQL Query Store',
           impact: 'Turned **30+ second timeouts into sub-second loads** across **14+ authorities** and **millions of daily records** via **keyset pagination**, indexing, caching, and parallel APIs.',
         ),
         OrgAchievement(
           id: 'ach-security-dora',
-          metric: 'Zero Findings',
-          title: 'DNV Pen-Test & DORA SAST Compliance',
+          metric: 'Zero findings',
+          title: 'DNV pen-test & DORA SAST compliance',
           organization: 'Saxo Bank',
           categoryTag: 'Security & SailPoint',
           impact: 'Passed external **DNV penetration testing with zero findings** behind SSO/SailPoint governance and cleared **100% of Veracode DORA issues**.',
         ),
         OrgAchievement(
           id: 'ach-jurisdictions',
-          metric: '5 Jurisdictions',
-          title: 'Global Regulatory & KDE3 Delivery',
+          metric: '5 jurisdictions',
+          title: 'Global regulatory & KDE3 delivery',
           organization: 'Saxo Bank',
-          categoryTag: 'FinTech Compliance',
+          categoryTag: 'Fintech compliance',
           impact: 'Shipped multi-region releases including **~1,000 production position loads** and built the **KDE3 XSD/XML module** from scratch in **one sprint**.',
         ),
         OrgAchievement(
           id: 'ach-ai-studio',
           metric: 'AI Studio',
-          title: 'Agentic Spec-to-ADO Delivery Pipeline',
+          title: 'Agentic spec-to-ADO delivery pipeline',
           organization: 'Saxo Bank',
-          categoryTag: 'AI-Native Dev',
+          categoryTag: 'AI-native dev',
           impact: 'Built an internal **agentic pipeline** converting specs of any format, scanning **PII**, publishing docs, and creating **Azure DevOps stories**.',
         ),
         OrgAchievement(
           id: 'ach-sftr-platform',
-          metric: '0 → 1 Platform',
-          title: 'SFTR Self-Service Platform on AKS',
+          metric: '0 → 1 platform',
+          title: 'SFTR self-service platform on AKS',
           organization: 'Saxo Bank',
           categoryTag: 'Kubernetes & gRPC',
           impact: 'Architected **.NET Core AKS microservices**, an OpenAPI-to-**gRPC** gateway, and self-service workflows replacing **error-prone manual edits**.',
         ),
         OrgAchievement(
           id: 'ach-outsystems-blocks',
-          metric: '20+ Blocks',
-          title: 'OutSystems Low-Code Foundation',
+          metric: '20+ blocks',
+          title: 'OutSystems low-code foundation',
           organization: 'Saxo Bank',
-          categoryTag: 'Platform Adoption',
+          categoryTag: 'Platform adoption',
           impact: 'Built **20+ reusable UI and logic components**, retiring legacy desktop forms and powering **every subsequent team application**.',
         ),
         OrgAchievement(
           id: 'ach-renovate-bot',
-          metric: 'Area-Level CI',
-          title: 'RenovateBot Dependency Automation',
+          metric: 'Area-level CI',
+          title: 'RenovateBot dependency automation',
           organization: 'Saxo Bank',
-          categoryTag: 'DevOps & Security',
+          categoryTag: 'DevOps & security',
           impact: 'Proposed and rolled out multi-repo **RenovateBot** with **automerge policies**, grouped package rules, release-note PR bodies, and resolved branch-update permission blockers.',
         ),
       ],
       skillCategories: <SkillCategoryGroup>[
         SkillCategoryGroup(
           id: 'ai-native-dev',
-          title: 'AI-Native Dev',
+          title: 'AI-native dev',
           subtitle: 'Agentic UI protocols, workflows, evaluations, and MCP integrations',
           skills: <String>[
             'A2UI',
@@ -571,29 +572,32 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
             'LiteLLM',
             'GitHub Copilot',
             'RAG',
-            'Spec-Driven Development',
-            'Agent Skills & Evals',
+            'Spec-driven development',
+            'Agent skills & evals',
+            'Custom MCP servers',
             'MCP (Azure DevOps)',
             'MCP (Confluence)',
             'MCP (SonarQube)',
+            'MCP (Elasticsearch)',
+            'MCP (Databricks)',
           ],
         ),
         SkillCategoryGroup(
           id: 'backend-messaging',
-          title: 'Backend & Messaging',
+          title: 'Backend & messaging',
           subtitle: 'Distributed services, streaming workers, and automation',
           skills: <String>[
             'C#',
             '.NET (6 / 8 / 10)',
             'gRPC',
             'Apache Kafka',
-            'Microservices & Distributed Systems',
+            'Microservices & distributed systems',
             'PowerShell',
           ],
         ),
         SkillCategoryGroup(
           id: 'apis-data',
-          title: 'APIs & Data',
+          title: 'APIs & data',
           subtitle: 'Contracts, relational tuning, and cloud storage',
           skills: <String>[
             'OpenAPI',
@@ -604,13 +608,13 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ),
         SkillCategoryGroup(
           id: 'devops-platform',
-          title: 'DevOps & Platform',
+          title: 'DevOps & platform',
           subtitle: 'Container orchestration, packaging, and CI/CD pipelines',
           skills: <String>[
             'Docker',
-            'Kubernetes (AKS & On-Prem)',
+            'Kubernetes (AKS & on-prem)',
             'k9s',
-            'Helm Charts',
+            'Helm charts',
             'Azure DevOps CI/CD',
             'Git',
             'Linux (WSL)',
@@ -618,7 +622,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ),
         SkillCategoryGroup(
           id: 'gitops-policy',
-          title: 'GitOps & Policy',
+          title: 'GitOps & policy',
           subtitle:
               'Declarative cluster state, policy enforcement, and secrets',
           skills: <String>[
@@ -644,13 +648,13 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         ),
         SkillCategoryGroup(
           id: 'app-security',
-          title: 'Application Security',
+          title: 'Application security',
           subtitle: 'SAST scanning, CVE patching, identity, and pen-test prep',
           skills: <String>[
             'Veracode (SAST)',
             'Sysdig',
             'SonarQube',
-            'CVE Remediation',
+            'CVE remediation',
             'OWASP Top 10',
             'OWASP ZAP',
             'BurpSuite',
@@ -658,26 +662,26 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
             'Kali Linux',
             'VAPT',
             'SailPoint / OAuth SSO',
-            'Entra ID (App Registrations)',
+            'Entra ID (app registrations)',
           ],
         ),
         SkillCategoryGroup(
           id: 'engineering-practices',
-          title: 'Engineering Practices',
+          title: 'Engineering practices',
           subtitle:
               'Modular design, documentation, and internal developer portals',
           skills: <String>[
             'SOLID',
-            'Design Patterns',
-            'Secure Coding',
+            'Design patterns',
+            'Secure coding',
             'ADRs',
             'C4 Model',
-            'Backstage (Catalog & TechDocs)',
+            'Backstage (catalog & TechDocs)',
           ],
         ),
         SkillCategoryGroup(
           id: 'frontend-mobile',
-          title: 'Frontend & Mobile',
+          title: 'Frontend & mobile',
           subtitle:
               'Cross-platform apps, responsive web, and enterprise low-code',
           skills: <String>[
@@ -696,7 +700,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           issuer: 'OutSystems',
           issuedDate: 'Issued Jan 26, 2025',
           credentialUrl: 'https://www.outsystems.com/profile/mce6annazf/learn',
-          credentialLabel: 'Verify Credential',
+          credentialLabel: 'Verify credential',
           imageAssetPath: 'assets/certs/outsystems-o11-cert.webp',
         ),
         CertificationEntry(
@@ -721,15 +725,61 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           issuedDate: 'Issued Jun 11, 2022',
           imageAssetPath: 'assets/certs/cisco-intro-cybersecurity-cert.webp',
         ),
+        CertificationEntry(
+          id: 'indian-servers-android',
+          title: 'Android Application Development Internship',
+          issuer: 'Indian Servers',
+          issuedDate: 'Issued Jun 29, 2019',
+          imageAssetPath:
+              'assets/certs/indian-servers-android-internship-cert.webp',
+        ),
+        CertificationEntry(
+          id: 'klu-merit-rank-1',
+          title: 'Certificate of Merit — 1st Rank, BCA',
+          issuer: 'Koneru Lakshmaiah Education Foundation',
+          issuedDate: 'Issued Mar 16, 2019',
+          imageAssetPath: 'assets/certs/klu-merit-rank-1-cert.webp',
+        ),
       ],
       honors: <String>[
         'Academic Award — Best Academic Performance (KL University Annual Fest)',
       ],
       spokenLanguages: <String>[
-        'English · Full Professional',
-        'Hindi · Professional Working',
-        'Telugu · Native / Bilingual',
+        'English · Full professional',
+        'Hindi · Professional working',
+        'Telugu · Native / bilingual',
       ],
+      recruiterPreferences: RecruiterPreferences(
+        locations: <PreferenceItem>[
+          PreferenceItem(label: 'Hyderabad', level: PreferenceLevel.first),
+          PreferenceItem(
+            label: 'Bengaluru (Bangalore)',
+            level: PreferenceLevel.second,
+          ),
+          PreferenceItem(
+            label: 'Gurugram (Gurgaon)',
+            level: PreferenceLevel.open,
+          ),
+          PreferenceItem(label: 'Noida', level: PreferenceLevel.open),
+          PreferenceItem(label: 'Vijayawada', level: PreferenceLevel.open),
+          PreferenceItem(
+            label: 'Visakhapatnam (Vizag)',
+            level: PreferenceLevel.open,
+          ),
+          PreferenceItem(label: 'Pune', level: PreferenceLevel.open),
+          PreferenceItem(label: 'Chennai', level: PreferenceLevel.lowest),
+        ],
+        workArrangements: <PreferenceItem>[
+          PreferenceItem(label: 'Hybrid', level: PreferenceLevel.first),
+          PreferenceItem(
+            label: 'On-site (5 days/week)',
+            level: PreferenceLevel.second,
+          ),
+          PreferenceItem(label: 'Remote', level: PreferenceLevel.lowest),
+        ],
+        joiningTimelineNote:
+            'Standard notice period applies (details shared on request)',
+      ),
       socialLinks: <SocialLink>[
         SocialLink(
           label: 'Email',
@@ -757,14 +807,11 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
           url: 'https://play.google.com/store/apps/dev?id=6977904785627641800',
         ),
         SocialLink(
-          label: 'Privacy Policy',
+          label: 'Privacy policy',
           kind: SocialLinkKind.privacy,
           url: 'https://makeshvineeth.github.io/privacy_policy/',
         ),
-        SocialLink(
-          label: '© 2026 MakeshTech Inc.',
-          kind: SocialLinkKind.copyright,
-        ),
+        SocialLink(label: 'MakeshTech Inc.', kind: SocialLinkKind.copyright),
       ],
     );
   }

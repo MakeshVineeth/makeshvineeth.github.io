@@ -28,7 +28,15 @@ void main() {
       expect(snapshot.careerMilestones.length, 7);
       expect(snapshot.orgAchievements.length, 9);
       expect(snapshot.skillCategories.length, 9);
-      expect(snapshot.certifications.length, 4);
+      expect(snapshot.certifications.length, 6);
+      expect(
+        snapshot.certifications.any((c) => c.id == 'indian-servers-android'),
+        isTrue,
+      );
+      expect(
+        snapshot.certifications.any((c) => c.id == 'klu-merit-rank-1'),
+        isTrue,
+      );
       expect(
         snapshot.honors,
         contains(
@@ -40,7 +48,16 @@ void main() {
       expect(File('assets/logos/makeshtech-logo.png').existsSync(), isTrue);
       expect(File('assets/logos/tcs-ion.png').existsSync(), isTrue);
 
-      expect(snapshot.releaseMetadata.siteVersion, '9.6.0');
+      expect(snapshot.releaseMetadata.siteVersion, '9.8.0');
+      expect(snapshot.currentRole?.organization, 'Saxo Bank');
+      expect(snapshot.highestEducation?.organization, 'Amity University');
+      expect(snapshot.recruiterPreferences.locations.first.label, 'Hyderabad');
+      expect(snapshot.recruiterPreferences.locations.last.label, 'Chennai');
+      expect(
+        snapshot.recruiterPreferences.workArrangements.first.label,
+        'Hybrid',
+      );
+      expect(snapshot.recruiterPreferences.joiningTimelineNote, isNotNull);
       expect(
         UrlSecurityPolicy.parseAllowedUri(
           snapshot.releaseMetadata.portfolioUrl,
@@ -127,7 +144,11 @@ void main() {
           'Firebase (Firestore)',
           'OWASP ZAP',
           'Nessus',
-          'Spec-Driven Development',
+          'Spec-driven development',
+          'Custom MCP servers',
+          'MCP (Elasticsearch)',
+          'MCP (Databricks)',
+          'MCP (SonarQube)',
           'OpenCode',
           'LiteLLM',
           'RAG',
@@ -166,7 +187,7 @@ void main() {
         snapshot.socialLinks.any((SocialLink s) => s.kind == SocialLinkKind.x),
         isTrue,
       );
-      expect(snapshot.socialLinks.last.label, '© 2026 MakeshTech Inc.');
+      expect(snapshot.socialLinks.last.label, 'MakeshTech Inc.');
       expect(snapshot.socialLinks.last.isNavigable, isFalse);
 
       for (final ProjectEntry project in snapshot.projects) {

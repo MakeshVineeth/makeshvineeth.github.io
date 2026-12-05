@@ -12,12 +12,12 @@ import '../../../core/widgets/smooth_wheel_scroll_wrapper.dart';
 import '../view_models/portfolio_view_model.dart';
 import 'widgets/career_timeline_section.dart';
 import 'widgets/contact_options_dialog.dart';
-import 'widgets/org_achievements_section.dart';
 import 'widgets/portfolio_footer_section.dart';
 import 'widgets/portfolio_hero_section.dart';
 import 'widgets/portfolio_search_bar.dart';
 import 'widgets/portfolio_top_bar.dart';
 import 'widgets/projects_showcase_section.dart';
+import 'widgets/quick_facts_section.dart';
 import 'widgets/skills_matrix_section.dart';
 
 /// Primary scrollable portfolio view switching cleanly across top-level tabs.
@@ -170,10 +170,12 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView>
         SliverToBoxAdapter(
           child: CareerTimelineSection(scrollController: _scrollController),
         ),
-        const SliverToBoxAdapter(child: OrgAchievementsSection()),
       ],
       PortfolioSectionTab.skills => const <Widget>[
         SliverToBoxAdapter(child: SkillsMatrixSection()),
+      ],
+      PortfolioSectionTab.quickFacts => const <Widget>[
+        SliverToBoxAdapter(child: QuickFactsSection()),
       ],
     };
   }
@@ -183,7 +185,7 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView>
     final PortfolioSectionTab activeTab = context.select(
       (PortfolioViewModel vm) => vm.activeTab,
     );
-    final bool useBottomNav = MediaQuery.sizeOf(context).width < 680;
+    final bool useBottomNav = MediaQuery.sizeOf(context).width < 860;
     final PortfolioColors colors = PortfolioColors.of(context);
 
     return Scaffold(
@@ -265,6 +267,8 @@ class _BottomSectionNavBar extends StatelessWidget {
         selected ? Icons.timeline_rounded : Icons.timeline_outlined,
       PortfolioSectionTab.skills =>
         selected ? Icons.layers_rounded : Icons.layers_outlined,
+      PortfolioSectionTab.quickFacts =>
+        selected ? Icons.fact_check_rounded : Icons.fact_check_outlined,
     };
   }
 

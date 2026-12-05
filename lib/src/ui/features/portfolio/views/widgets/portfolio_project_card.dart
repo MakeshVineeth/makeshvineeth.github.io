@@ -8,6 +8,7 @@ import '../../../../../domain/models/project_screenshot.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/carousel_scroll_behavior.dart';
+import '../../../../core/widgets/highlighted_text.dart';
 import '../../../../core/widgets/smooth_asset_image.dart';
 
 /// Interactive showcase card displaying a single [ProjectEntry].
@@ -172,16 +173,16 @@ class _PortfolioProjectCardState extends State<PortfolioProjectCard> {
                     platformStyle: monoStyles.monoPlatform,
                   ),
                   const SizedBox(height: 14),
-                  Text(
-                    project.title,
+                  HighlightedText(
+                    text: project.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleMedium
                         ?.copyWith(color: colors.inkPrimary),
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    project.summary,
+                  HighlightedText(
+                    text: project.summary,
                     maxLines: summaryMaxLines,
                     overflow: widget.boundedHeight
                         ? TextOverflow.ellipsis

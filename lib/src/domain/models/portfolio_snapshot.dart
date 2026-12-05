@@ -2,6 +2,7 @@ import 'career_milestone.dart';
 import 'certification_entry.dart';
 import 'org_achievement.dart';
 import 'project_entry.dart';
+import 'recruiter_preferences.dart';
 import 'release_metadata.dart';
 import 'skill_category_group.dart';
 import 'social_link.dart';
@@ -53,6 +54,9 @@ class PortfolioSnapshot {
   /// Spoken languages paired with proficiency levels.
   final List<String> spokenLanguages;
 
+  /// Recruiter-facing location, work-arrangement, and joining preferences.
+  final RecruiterPreferences recruiterPreferences;
+
   /// Footer navigation and copyright entries.
   final List<SocialLink> socialLinks;
 
@@ -78,6 +82,7 @@ class PortfolioSnapshot {
     this.certifications = const <CertificationEntry>[],
     this.honors = const <String>[],
     this.spokenLanguages = const <String>[],
+    this.recruiterPreferences = const RecruiterPreferences(),
   });
 
   /// Earliest recorded academic or industry milestone start year.
@@ -98,6 +103,44 @@ class PortfolioSnapshot {
     return careerMilestones
         .map((CareerMilestone m) => m.endYear ?? m.startYear)
         .reduce((int a, int b) => a > b ? a : b);
+  }
+
+  /// Most recent ongoing work milestone, or `null` when none is current.
+  CareerMilestone? get currentRole {
+    for (final CareerMilestone milestone in careerMilestones) {
+      if (milestone.kind == CareerMilestoneKind.work &&
+          milestone.endYear == null) {
+        return milestone;
+      }
+    }
+    return null;
+  }
+
+  /// Highest completed degree, taken as the latest-ending education milestone.
+  CareerMilestone? get highestEducation {
+    CareerMilestone? best;
+    for (final CareerMilestone milestone in careerMilestones) {
+      if (milestone.kind != CareerMilestoneKind.education) {
+        continue;
+      }
+      final int bestEnd = best == null ? -1 : (best.endYear ?? best.startYear);
+      if ((milestone.endYear ?? milestone.startYear) > bestEnd) {
+        best = milestone;
+      }
+    }
+    return best;
+  }
+
+  /// Earliest start year across industry roles, or `null` when none exist.
+  int? get workStartYear {
+    int? earliest;
+    for (final CareerMilestone milestone in careerMilestones) {
+      if (milestone.kind == CareerMilestoneKind.work &&
+          (earliest == null || milestone.startYear < earliest)) {
+        earliest = milestone.startYear;
+      }
+    }
+    return earliest;
   }
 
   /// Dynamic count of industry roles excluding university degree entries.

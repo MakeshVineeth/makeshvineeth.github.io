@@ -76,11 +76,11 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('MakeshTech Hub'), findsOneWidget);
-        expect(find.text('6 Apps'), findsOneWidget);
+        expect(find.text('6 apps'), findsOneWidget);
         expect(find.text('6 Open-Source'), findsOneWidget);
-        expect(find.text('9 Outcomes'), findsOneWidget);
-        expect(find.text('4 Certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.6.0)'), findsOneWidget);
+        expect(find.text('9 outcomes'), findsOneWidget);
+        expect(find.text('6 certs'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.8.0)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(
@@ -89,7 +89,7 @@ void main() {
         await tester.pump();
         expect(spyShare.shared.last.url, 'https://makeshvineeth.github.io/');
         expect(find.text('Resume updated Nov 27, 2026'), findsOneWidget);
-        expect(find.text('OUR PROJECTS'), findsOneWidget);
+        expect(find.text('Our projects'), findsOneWidget);
         expect(
           tester
               .getSize(
@@ -134,7 +134,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(ResumePreviewDialog), findsOneWidget);
-        expect(find.text('Resume Viewer'), findsOneWidget);
+        expect(find.text('Resume viewer'), findsOneWidget);
         expect(
           find.byKey(const ValueKey<String>('resume-zoom-percent-label')),
           findsOneWidget,
@@ -443,7 +443,14 @@ void main() {
         final Finder searchField = find.byKey(
           const ValueKey<String>('portfolio-search-input'),
         );
+        await tester.tap(searchField);
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('portfolio-search-dropdown')),
+          findsOneWidget,
+        );
         await tester.enterText(searchField, 'contor');
+        await tester.testTextInput.receiveAction(TextInputAction.search);
         await tester.pumpAndSettle();
         await tester.scrollUntilVisible(
           find.text('ContourGen: Survey Contour Map'),
@@ -461,6 +468,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.enterText(searchField, 'a2ui');
+        await tester.testTextInput.receiveAction(TextInputAction.done);
         await tester.pumpAndSettle();
         expect(
           find.byKey(const ValueKey<String>('search-jump-skills')),
@@ -553,15 +561,60 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Grade · 9.58'), findsOneWidget);
 
+        // Clickable EXPERIENCE and EDUCATION pills jump within the same page
         await tester.scrollUntilVisible(
-          find.text('100 MB → 10 MB'),
-          300,
+          find.byKey(const ValueKey<String>('timeline-jump-education')),
+          -300,
           scrollable: find.byType(Scrollable).first,
         );
         await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('timeline-jump-education')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Grade · 8.02'), findsOneWidget);
+
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey<String>('timeline-jump-experience')),
+          -300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('timeline-jump-experience')),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(
+            const ValueKey<String>('org-outcomes-saxo-senior-associate'),
+          ),
+          findsOneWidget,
+        );
+
+        // Jump from latest Saxo card into extensible Company Impact sub-view
+        await tester.tap(
+          find.byKey(
+            const ValueKey<String>('org-outcomes-saxo-senior-associate'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('impact-org-all')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('impact-org-saxo-bank')),
+          findsOneWidget,
+        );
         expect(find.text('100 MB → 10 MB'), findsOneWidget);
+        expect(find.text('RenovateBot dependency automation'), findsOneWidget);
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('experience-mode-timeline')),
+        );
+        await tester.pumpAndSettle();
 
         // Tapping brand header navigates cleanly from Experience back to Projects home
         await tester.tap(find.byKey(const ValueKey<String>('nav-brand-home')));
@@ -571,9 +624,12 @@ void main() {
         // Switch to dedicated Skills tab: verifies A2UI, AG-UI, OutSystems, certs & O11 link
         await tester.tap(find.byKey(const ValueKey<String>('nav-tab-skills')));
         await tester.pumpAndSettle();
-        expect(find.text('AI-Native Dev'), findsOneWidget);
+        expect(find.text('AI-native dev'), findsOneWidget);
         expect(find.text('A2UI'), findsOneWidget);
         expect(find.text('AG-UI (AGUI)'), findsOneWidget);
+        expect(find.text('Custom MCP servers'), findsOneWidget);
+        expect(find.text('MCP (Elasticsearch)'), findsOneWidget);
+        expect(find.text('MCP (Databricks)'), findsOneWidget);
         expect(find.text('Firebase (Firestore)'), findsOneWidget);
         expect(find.text('OutSystems (O11)'), findsOneWidget);
         expect(find.text('Calculator Lite'), findsNothing);
@@ -637,8 +693,30 @@ void main() {
           ),
           findsOneWidget,
         );
+        await tester.scrollUntilVisible(
+          find.byKey(
+            const ValueKey<String>('cert-preview-indian-servers-android'),
+          ),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(
+            const ValueKey<String>('cert-preview-indian-servers-android'),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('cert-preview-klu-merit-rank-1')),
+          findsOneWidget,
+        );
+        await tester.ensureVisible(
+          find.byKey(const ValueKey<String>('cert-preview-klu-merit-rank-1')),
+        );
+        await tester.pumpAndSettle();
         await tester.tap(
-          find.byKey(const ValueKey<String>('cert-preview-cisco-cyber')),
+          find.byKey(const ValueKey<String>('cert-preview-klu-merit-rank-1')),
         );
         await tester.pumpAndSettle();
         expect(find.byType(CertificationPreviewDialog), findsOneWidget);
@@ -662,8 +740,24 @@ void main() {
           ),
           findsOneWidget,
         );
-        expect(find.text('English · Full Professional'), findsOneWidget);
+        expect(find.text('English · Full professional'), findsOneWidget);
 
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+        // Switch to Quick facts tab and verify dynamic current role & preferences
+        await tester.tap(
+          find.byKey(const ValueKey<String>('nav-tab-quickFacts')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Hiring preferences at a glance'), findsOneWidget);
+        expect(
+          find.text('Senior Associate Software Developer · Saxo Bank'),
+          findsOneWidget,
+        );
+        expect(find.text('Hyderabad'), findsOneWidget);
+        expect(find.text('Bengaluru (Bangalore)'), findsOneWidget);
+        expect(find.text('Hybrid'), findsOneWidget);
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
 
@@ -686,12 +780,17 @@ void main() {
           'mailto:makeshvineeth9@gmail.com',
         );
 
-        await tester.ensureVisible(find.text('© 2026 MakeshTech Inc.'));
+        final String copyrightText = '© ${DateTime.now().year} MakeshTech Inc.';
+        await tester.ensureVisible(find.text(copyrightText));
         await tester.pumpAndSettle();
         final int launchedBeforeCopyright = spyGateway.launched.length;
-        await tester.tap(find.text('© 2026 MakeshTech Inc.'));
+        await tester.tap(find.text(copyrightText));
         await tester.pump();
         expect(spyGateway.launched.length, launchedBeforeCopyright);
+        expect(
+          find.textContaining('trademarks of their respective owners'),
+          findsOneWidget,
+        );
 
         // Jump back to top using floating control & verify pull-to-refresh triggers PageRefreshGateway
         await tester.tap(

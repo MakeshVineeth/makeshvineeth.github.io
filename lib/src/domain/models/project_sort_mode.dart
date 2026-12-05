@@ -4,7 +4,7 @@ enum ProjectSortMode {
   lastUpdated('Latest'),
 
   /// Orders flagship projects by engineering and user impact first.
-  impact('Most Impactful');
+  impact('Most impactful');
 
   /// Short label displayed on sort controls.
   final String label;

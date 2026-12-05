@@ -121,7 +121,7 @@ class PortfolioHeroSection extends StatelessWidget {
                         FilledButton.icon(
                           onPressed: onExploreProjects,
                           icon: const Icon(Icons.apps_rounded, size: 18),
-                          label: const Text('Explore Projects'),
+                          label: const Text('Explore projects'),
                         ),
                         Semantics(
                           hint: 'Downloads latest PDF resume',
@@ -133,7 +133,7 @@ class PortfolioHeroSection extends StatelessWidget {
                                   .openExternalLink(meta.resumeDownloadUrl),
                             ),
                             icon: const Icon(Icons.download_rounded, size: 18),
-                            label: const Text('Download Resume'),
+                            label: const Text('Download resume'),
                           ),
                         ),
                         Semantics(
@@ -179,7 +179,7 @@ class PortfolioHeroSection extends StatelessWidget {
                                   ),
                             ),
                             icon: const Icon(Icons.shop_outlined, size: 18),
-                            label: const Text('Play Store Apps'),
+                            label: const Text('Play Store apps'),
                           ),
                         ),
                       ],
@@ -224,7 +224,7 @@ class PortfolioHeroSection extends StatelessWidget {
                       runSpacing: 14,
                       children: <Widget>[
                         _HeroMetric(
-                          value: '$playStoreCount Apps',
+                          value: '$playStoreCount apps',
                           label: 'Live on Google Play',
                           valueStyle: monoStyles.monoMetric,
                         ),
@@ -234,13 +234,13 @@ class PortfolioHeroSection extends StatelessWidget {
                           valueStyle: monoStyles.monoMetric,
                         ),
                         _HeroMetric(
-                          value: '${snapshot.orgAchievements.length} Outcomes',
-                          label: 'Enterprise FinTech Impact',
+                          value: '${snapshot.orgAchievements.length} outcomes',
+                          label: 'Enterprise fintech impact',
                           valueStyle: monoStyles.monoMetric,
                         ),
                         _HeroMetric(
-                          value: '${snapshot.certifications.length} Certs',
-                          label: 'Verified Credentials',
+                          value: '${snapshot.certifications.length} certs',
+                          label: 'Verified credentials',
                           valueStyle: monoStyles.monoMetric,
                         ),
                       ],

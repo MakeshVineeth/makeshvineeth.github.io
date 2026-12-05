@@ -1,14 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:makesh_gitpage/src/data/repositories/curated_portfolio_repository.dart';
+import 'package:makesh_gitpage/src/domain/models/experience_view_mode.dart';
 import 'package:makesh_gitpage/src/domain/models/launch_outcome.dart';
 import 'package:makesh_gitpage/src/domain/models/portfolio_section_tab.dart';
 import 'package:makesh_gitpage/src/domain/models/project_category.dart';
 import 'package:makesh_gitpage/src/domain/models/project_entry.dart';
 import 'package:makesh_gitpage/src/domain/models/project_sort_mode.dart';
 import 'package:makesh_gitpage/src/domain/models/share_outcome.dart';
+import 'package:makesh_gitpage/src/domain/models/user_preferences.dart';
 import 'package:makesh_gitpage/src/domain/services/content_share_gateway.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
 import 'package:makesh_gitpage/src/domain/services/page_refresh_gateway.dart';
+import 'package:makesh_gitpage/src/domain/services/user_preferences_store.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/view_models/portfolio_view_model.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,6 +46,18 @@ class _FakeContentShareGateway implements ContentShareGateway {
   Future<ShareOutcome> shareContent(SharePayload payload) async {
     sharedPayloads.add(payload);
     return nextOutcome;
+  }
+}
+
+class _InMemoryPreferencesStore implements UserPreferencesStore {
+  UserPreferencesSnapshot stored = const UserPreferencesSnapshot();
+
+  @override
+  UserPreferencesSnapshot load() => stored;
+
+  @override
+  void save(UserPreferencesSnapshot preferences) {
+    stored = preferences;
   }
 }
 
@@ -215,6 +230,66 @@ void main() {
           shareGateway.sharedPayloads.last.url,
           'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',
         );
+      },
+    );
+
+    test('switches Experience sub-views and filters organizational achievements dynamically', () {
+      expect(viewModel.experienceViewMode, ExperienceViewMode.timeline);
+      expect(viewModel.achievementOrganizations, <String>['Saxo Bank']);
+      expect(viewModel.countAchievementsForOrganization('Saxo Bank'), 9);
+      expect(viewModel.countAchievementsForOrganization('Unknown Co'), 0);
+
+      viewModel.selectExperienceViewMode(ExperienceViewMode.impact);
+      expect(viewModel.experienceViewMode, ExperienceViewMode.impact);
+      expect(viewModel.visibleAchievements.length, 9);
+
+      viewModel.selectAchievementOrganization('Saxo Bank');
+      expect(viewModel.selectedAchievementOrg, 'Saxo Bank');
+      expect(viewModel.visibleAchievements.length, 9);
+
+      viewModel.selectExperienceViewMode(ExperienceViewMode.timeline);
+      viewModel.openOrganizationImpact('Saxo Bank');
+      expect(viewModel.experienceViewMode, ExperienceViewMode.impact);
+      expect(viewModel.selectedAchievementOrg, 'Saxo Bank');
+
+      viewModel.resetToHome();
+      expect(viewModel.experienceViewMode, ExperienceViewMode.timeline);
+      expect(viewModel.selectedAchievementOrg, isNull);
+    });
+
+    test(
+      'persists theme, active tab, and recent search queries across sessions',
+      () {
+        final _InMemoryPreferencesStore store = _InMemoryPreferencesStore();
+        final PortfolioViewModel first = PortfolioViewModel(
+          repository: const CuratedPortfolioRepository(),
+          linkGateway: gateway,
+          preferencesStore: store,
+        );
+        first.setThemeMode(ThemeMode.dark);
+        first.selectTab(PortfolioSectionTab.quickFacts);
+        first.recordRecentSearch('Hyderabad');
+        first.recordRecentSearch('Databricks');
+        first.dispose();
+
+        final PortfolioViewModel restored = PortfolioViewModel(
+          repository: const CuratedPortfolioRepository(),
+          linkGateway: gateway,
+          preferencesStore: store,
+        );
+        addTearDown(restored.dispose);
+
+        expect(restored.themeMode, ThemeMode.dark);
+        expect(restored.activeTab, PortfolioSectionTab.quickFacts);
+        expect(restored.recentSearches, <String>['Databricks', 'Hyderabad']);
+
+        restored.setSearchQuery('Hyderabad');
+        expect(
+          restored.searchMatchCountForTab(PortfolioSectionTab.quickFacts),
+          greaterThan(0),
+        );
+        restored.removeRecentSearch('Hyderabad');
+        expect(restored.recentSearches, <String>['Databricks']);
       },
     );
   });

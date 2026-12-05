@@ -8,4 +8,7 @@ enum const PortfolioSectionTab(final String label) {
 
   /// Categorized engineering skill sets and professional certifications.
   skills('Skills'),
+
+  /// Recruiter-focused summary of current role, preferences, and credentials.
+  quickFacts('Quick facts'),
 }

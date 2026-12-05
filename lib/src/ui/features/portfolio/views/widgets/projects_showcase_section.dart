@@ -36,12 +36,12 @@ class ProjectsShowcaseHeader extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('OUR PROJECTS', style: monoStyles.monoKicker),
+            Text('Our projects', style: monoStyles.monoKicker),
             const SizedBox(height: 8),
             Semantics(
               header: true,
               child: Text(
-                'Production Google Play & Open-Source Releases',
+                'Production Google Play & Open-Source releases',
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),

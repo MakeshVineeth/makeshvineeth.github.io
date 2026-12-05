@@ -23,12 +23,20 @@ class CareerMilestoneCard extends StatefulWidget {
   /// Active secondary typography styles.
   final PortfolioTextStyles styles;
 
+  /// Count of recorded company outcomes shown as a quick-jump badge when > 0.
+  final int orgOutcomeCount;
+
+  /// Callback invoked when the visitor opens this company's outcomes view.
+  final VoidCallback? onViewOrgOutcomes;
+
   /// Creates a [CareerMilestoneCard].
   const new({
     required this.milestone,
     required this.colors,
     required this.styles,
     this.expandHighlightsByDefault = false,
+    this.orgOutcomeCount = 0,
+    this.onViewOrgOutcomes,
     super.key,
   });
 
@@ -147,11 +155,40 @@ class _CareerMilestoneCardState extends State<CareerMilestoneCard> {
                       ),
                     ),
                   ),
+                  if (widget.orgOutcomeCount > 0 &&
+                      widget.onViewOrgOutcomes != null)
+                    Semantics(
+                      hint:
+                          'View ${widget.orgOutcomeCount} engineering outcomes at ${milestone.organization}',
+                      child: OutlinedButton.icon(
+                        key: ValueKey<String>('org-outcomes-${milestone.id}'),
+                        onPressed: widget.onViewOrgOutcomes,
+                        icon: const Icon(Icons.auto_graph_rounded, size: 15),
+                        label: Text('${widget.orgOutcomeCount} outcomes'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: colors.accent,
+                          backgroundColor: colors.badgeBg.withValues(
+                            alpha: 0.55,
+                          ),
+                          side: BorderSide(
+                            color: colors.accent.withValues(alpha: 0.35),
+                          ),
+                          minimumSize: const Size(48, 48),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                          textStyle: styles.monoTag.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
                 ],
               ),
               const SizedBox(height: 12),
-              Text(
-                milestone.summary,
+              HighlightedText(
+                text: milestone.summary,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: colors.inkPrimary,
                   fontWeight: FontWeight.w500,

@@ -19,6 +19,12 @@ class SplitCareerTimeline extends StatefulWidget {
   /// Whether cards should auto-expand highlights during active search queries.
   final bool expandHighlightsByDefault;
 
+  /// Optional callback returning recorded outcome count for an organization.
+  final int Function(String organization)? orgOutcomeCountFor;
+
+  /// Optional callback invoked when the visitor opens an org's outcomes view.
+  final ValueChanged<String>? onOpenOrgImpact;
+
   /// Active theme palette.
   final PortfolioColors colors;
 
@@ -32,6 +38,8 @@ class SplitCareerTimeline extends StatefulWidget {
     required this.styles,
     this.scrollController,
     this.expandHighlightsByDefault = false,
+    this.orgOutcomeCountFor,
+    this.onOpenOrgImpact,
     super.key,
   });
 
@@ -41,6 +49,8 @@ class SplitCareerTimeline extends StatefulWidget {
 
 class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
   final GlobalKey _trackKey = GlobalKey();
+  final GlobalKey _firstWorkKey = GlobalKey();
+  final GlobalKey _firstEducationKey = GlobalKey();
   final ValueNotifier<double> _scrollProgress = ValueNotifier<double>(0.0);
   final ValueNotifier<int> _activeIndex = ValueNotifier<int>(0);
   final List<GlobalKey> _nodeKeys = <GlobalKey>[];
@@ -234,18 +244,69 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
     return bands;
   }
 
+  Set<String> _firstWorkIdsPerOrganization() {
+    final Set<String> seenOrgs = <String>{};
+    final Set<String> firstIds = <String>{};
+    for (final CareerMilestone milestone in widget.milestones) {
+      if (milestone.kind == CareerMilestoneKind.work &&
+          seenOrgs.add(milestone.organization)) {
+        firstIds.add(milestone.id);
+      }
+    }
+    return firstIds;
+  }
+
+  int _outcomeCountFor(CareerMilestone? milestone, Set<String> firstOrgIds) {
+    if (milestone == null ||
+        widget.orgOutcomeCountFor == null ||
+        !firstOrgIds.contains(milestone.id)) {
+      return 0;
+    }
+    return widget.orgOutcomeCountFor!(milestone.organization);
+  }
+
+  void _scrollToSectionKey(GlobalKey key) {
+    final BuildContext? targetContext = key.currentContext;
+    if (targetContext == null) {
+      return;
+    }
+    final Duration duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 420);
+    Scrollable.ensureVisible(
+      targetContext,
+      alignment: 0.06,
+      duration: duration,
+      curve: Curves.easeInOutCubic,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final double width = MediaQuery.sizeOf(context).width;
     final bool isCompact = width < 820;
     final bool disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final Set<String> firstOrgIds = _firstWorkIdsPerOrganization();
 
     if (isCompact) {
       _syncNodeKeys(widget.milestones.length);
+      final int firstWorkIdx = widget.milestones.indexWhere(
+        (CareerMilestone m) => m.kind == CareerMilestoneKind.work,
+      );
+      final int firstEduIdx = widget.milestones.indexWhere(
+        (CareerMilestone m) => m.kind == CareerMilestoneKind.education,
+      );
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          _CompactTrackLegend(colors: widget.colors, styles: widget.styles),
+          _CompactTrackLegend(
+            hasWork: firstWorkIdx != -1,
+            hasEducation: firstEduIdx != -1,
+            onJumpExperience: () => _scrollToSectionKey(_firstWorkKey),
+            onJumpEducation: () => _scrollToSectionKey(_firstEducationKey),
+            colors: widget.colors,
+            styles: widget.styles,
+          ),
           const SizedBox(height: 16),
           _buildTrackedStack(
             axisX: 26.0,
@@ -256,6 +317,18 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
                 for (int i = 0; i < widget.milestones.length; i++)
                   _CompactTimelineRow(
                     milestone: widget.milestones[i],
+                    sectionAnchorKey: i == firstWorkIdx
+                        ? _firstWorkKey
+                        : (i == firstEduIdx ? _firstEducationKey : null),
+                    orgOutcomeCount: _outcomeCountFor(
+                      widget.milestones[i],
+                      firstOrgIds,
+                    ),
+                    onViewOrgOutcomes: widget.onOpenOrgImpact == null
+                        ? null
+                        : () => widget.onOpenOrgImpact!(
+                            widget.milestones[i].organization,
+                          ),
                     index: i,
                     nodeKey: _nodeKeys[i],
                     isLast: i == widget.milestones.length - 1,
@@ -273,10 +346,23 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
 
     final List<_TimelineBand> bands = _buildBands();
     _syncNodeKeys(bands.length);
+    final int firstWorkBandIdx = bands.indexWhere(
+      (_TimelineBand b) => b.work != null,
+    );
+    final int firstEduBandIdx = bands.indexWhere(
+      (_TimelineBand b) => b.education != null,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        _DualTrackColumnHeaders(colors: widget.colors, styles: widget.styles),
+        _DualTrackColumnHeaders(
+          hasWork: firstWorkBandIdx != -1,
+          hasEducation: firstEduBandIdx != -1,
+          onJumpExperience: () => _scrollToSectionKey(_firstWorkKey),
+          onJumpEducation: () => _scrollToSectionKey(_firstEducationKey),
+          colors: widget.colors,
+          styles: widget.styles,
+        ),
         const SizedBox(height: 18),
         _buildTrackedStack(
           axisX: null,
@@ -287,6 +373,20 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
               for (int i = 0; i < bands.length; i++)
                 _DualTrackBandRow(
                   band: bands[i],
+                  workAnchorKey: i == firstWorkBandIdx ? _firstWorkKey : null,
+                  educationAnchorKey: i == firstEduBandIdx
+                      ? _firstEducationKey
+                      : null,
+                  workOutcomeCount: _outcomeCountFor(
+                    bands[i].work,
+                    firstOrgIds,
+                  ),
+                  onOpenWorkOutcomes:
+                      bands[i].work == null || widget.onOpenOrgImpact == null
+                      ? null
+                      : () => widget.onOpenOrgImpact!(
+                          bands[i].work!.organization,
+                        ),
                   index: i,
                   nodeKey: _nodeKeys[i],
                   isLast: i == bands.length - 1,
@@ -440,10 +540,21 @@ class _TimelineBand {
 }
 
 class _DualTrackColumnHeaders extends StatelessWidget {
+  final bool hasWork;
+  final bool hasEducation;
+  final VoidCallback onJumpExperience;
+  final VoidCallback onJumpEducation;
   final PortfolioColors colors;
   final PortfolioTextStyles styles;
 
-  const new({required this.colors, required this.styles});
+  const new({
+    required this.hasWork,
+    required this.hasEducation,
+    required this.onJumpExperience,
+    required this.onJumpEducation,
+    required this.colors,
+    required this.styles,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -451,21 +562,25 @@ class _DualTrackColumnHeaders extends StatelessWidget {
       children: <Widget>[
         Expanded(
           child: _TrackPillHeader(
-            label: 'EXPERIENCE',
+            buttonKey: const ValueKey<String>('timeline-jump-experience'),
+            label: 'Experience',
             icon: Icons.work_outline_rounded,
             accent: colors.accent,
             colors: colors,
             styles: styles,
+            onPressed: hasWork ? onJumpExperience : null,
           ),
         ),
         const SizedBox(width: 76),
         Expanded(
           child: _TrackPillHeader(
-            label: 'EDUCATION',
+            buttonKey: const ValueKey<String>('timeline-jump-education'),
+            label: 'Education',
             icon: Icons.school_outlined,
             accent: colors.accentSecondary,
             colors: colors,
             styles: styles,
+            onPressed: hasEducation ? onJumpEducation : null,
           ),
         ),
       ],
@@ -474,38 +589,60 @@ class _DualTrackColumnHeaders extends StatelessWidget {
 }
 
 class _TrackPillHeader extends StatelessWidget {
+  final Key buttonKey;
   final String label;
   final IconData icon;
   final Color accent;
   final PortfolioColors colors;
   final PortfolioTextStyles styles;
+  final VoidCallback? onPressed;
 
   const new({
+    required this.buttonKey,
     required this.label,
     required this.icon,
     required this.accent,
     required this.colors,
     required this.styles,
+    required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
+      button: onPressed != null,
       header: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: colors.surface,
+      hint: onPressed != null ? 'Scrolls to $label section' : null,
+      child: Material(
+        color: colors.surface,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: colors.border),
+          side: BorderSide(color: colors.border),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Icon(icon, size: 17, color: accent),
-            const SizedBox(width: 8),
-            Text(label, style: styles.monoKicker.copyWith(color: accent)),
-          ],
+        child: InkWell(
+          key: buttonKey,
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(12),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Row(
+                children: <Widget>[
+                  Icon(icon, size: 17, color: accent),
+                  const SizedBox(width: 8),
+                  Text(label, style: styles.monoKicker.copyWith(color: accent)),
+                  const Spacer(),
+                  if (onPressed != null)
+                    Icon(
+                      Icons.south_rounded,
+                      size: 15,
+                      color: colors.inkSecondary,
+                    ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -513,10 +650,21 @@ class _TrackPillHeader extends StatelessWidget {
 }
 
 class _CompactTrackLegend extends StatelessWidget {
+  final bool hasWork;
+  final bool hasEducation;
+  final VoidCallback onJumpExperience;
+  final VoidCallback onJumpEducation;
   final PortfolioColors colors;
   final PortfolioTextStyles styles;
 
-  const new({required this.colors, required this.styles});
+  const new({
+    required this.hasWork,
+    required this.hasEducation,
+    required this.onJumpExperience,
+    required this.onJumpEducation,
+    required this.colors,
+    required this.styles,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -525,16 +673,20 @@ class _CompactTrackLegend extends StatelessWidget {
       runSpacing: 8,
       children: <Widget>[
         _LegendChip(
+          buttonKey: const ValueKey<String>('timeline-jump-experience'),
           label: 'EXPERIENCE',
           accent: colors.accent,
           colors: colors,
           styles: styles,
+          onPressed: hasWork ? onJumpExperience : null,
         ),
         _LegendChip(
+          buttonKey: const ValueKey<String>('timeline-jump-education'),
           label: 'EDUCATION',
           accent: colors.accentSecondary,
           colors: colors,
           styles: styles,
+          onPressed: hasEducation ? onJumpEducation : null,
         ),
       ],
     );
@@ -542,38 +694,64 @@ class _CompactTrackLegend extends StatelessWidget {
 }
 
 class _LegendChip extends StatelessWidget {
+  final Key buttonKey;
   final String label;
   final Color accent;
   final PortfolioColors colors;
   final PortfolioTextStyles styles;
+  final VoidCallback? onPressed;
 
   const new({
+    required this.buttonKey,
     required this.label,
     required this.accent,
     required this.colors,
     required this.styles,
+    required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
+    return Semantics(
+      button: onPressed != null,
+      hint: onPressed != null ? 'Scrolls to $label section' : null,
+      child: Material(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: colors.border),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+        shape: StadiumBorder(side: BorderSide(color: colors.border)),
+        child: InkWell(
+          key: buttonKey,
+          onTap: onPressed,
+          customBorder: const StadiumBorder(),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: accent,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 7),
+                  Text(label, style: styles.monoKicker.copyWith(color: accent)),
+                  if (onPressed != null) ...<Widget>[
+                    const SizedBox(width: 5),
+                    Icon(
+                      Icons.south_rounded,
+                      size: 13,
+                      color: colors.inkSecondary,
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
-          const SizedBox(width: 7),
-          Text(label, style: styles.monoKicker.copyWith(color: accent)),
-        ],
+        ),
       ),
     );
   }
@@ -581,6 +759,10 @@ class _LegendChip extends StatelessWidget {
 
 class _DualTrackBandRow extends StatelessWidget {
   final _TimelineBand band;
+  final GlobalKey? workAnchorKey;
+  final GlobalKey? educationAnchorKey;
+  final int workOutcomeCount;
+  final VoidCallback? onOpenWorkOutcomes;
   final int index;
   final GlobalKey nodeKey;
   final bool isLast;
@@ -598,6 +780,10 @@ class _DualTrackBandRow extends StatelessWidget {
     required this.expandHighlightsByDefault,
     required this.colors,
     required this.styles,
+    this.workAnchorKey,
+    this.educationAnchorKey,
+    this.workOutcomeCount = 0,
+    this.onOpenWorkOutcomes,
   });
 
   @override
@@ -618,11 +804,16 @@ class _DualTrackBandRow extends StatelessWidget {
               padding: const EdgeInsets.only(right: 16),
               child: work == null
                   ? const SizedBox.shrink()
-                  : CareerMilestoneCard(
-                      milestone: work,
-                      expandHighlightsByDefault: expandHighlightsByDefault,
-                      colors: colors,
-                      styles: styles,
+                  : Container(
+                      key: workAnchorKey,
+                      child: CareerMilestoneCard(
+                        milestone: work,
+                        expandHighlightsByDefault: expandHighlightsByDefault,
+                        orgOutcomeCount: workOutcomeCount,
+                        onViewOrgOutcomes: onOpenWorkOutcomes,
+                        colors: colors,
+                        styles: styles,
+                      ),
                     ),
             ),
           ),
@@ -649,11 +840,14 @@ class _DualTrackBandRow extends StatelessWidget {
               padding: const EdgeInsets.only(left: 16),
               child: edu == null
                   ? const SizedBox.shrink()
-                  : CareerMilestoneCard(
-                      milestone: edu,
-                      expandHighlightsByDefault: expandHighlightsByDefault,
-                      colors: colors,
-                      styles: styles,
+                  : Container(
+                      key: educationAnchorKey,
+                      child: CareerMilestoneCard(
+                        milestone: edu,
+                        expandHighlightsByDefault: expandHighlightsByDefault,
+                        colors: colors,
+                        styles: styles,
+                      ),
                     ),
             ),
           ),
@@ -665,6 +859,9 @@ class _DualTrackBandRow extends StatelessWidget {
 
 class _CompactTimelineRow extends StatelessWidget {
   final CareerMilestone milestone;
+  final GlobalKey? sectionAnchorKey;
+  final int orgOutcomeCount;
+  final VoidCallback? onViewOrgOutcomes;
   final int index;
   final GlobalKey nodeKey;
   final bool isLast;
@@ -682,6 +879,9 @@ class _CompactTimelineRow extends StatelessWidget {
     required this.expandHighlightsByDefault,
     required this.colors,
     required this.styles,
+    this.sectionAnchorKey,
+    this.orgOutcomeCount = 0,
+    this.onViewOrgOutcomes,
   });
 
   @override
@@ -690,40 +890,45 @@ class _CompactTimelineRow extends StatelessWidget {
         ? colors.accent
         : colors.accentSecondary;
 
-    return Padding(
-      key: ValueKey<String>('mobile-timeline-node-${milestone.id}'),
-      padding: EdgeInsets.only(bottom: isLast ? 0 : 16),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          SizedBox(
-            width: 52,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 16),
-              child: Center(
-                child: _YearBadgeNode(
-                  key: nodeKey,
-                  label: milestone.yearMarker,
-                  index: index,
-                  accent: accent,
-                  activeIndex: activeIndex,
-                  colors: colors,
-                  styles: styles,
-                  compact: true,
+    return Container(
+      key: sectionAnchorKey,
+      child: Padding(
+        key: ValueKey<String>('mobile-timeline-node-${milestone.id}'),
+        padding: EdgeInsets.only(bottom: isLast ? 0 : 16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            SizedBox(
+              width: 52,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: Center(
+                  child: _YearBadgeNode(
+                    key: nodeKey,
+                    label: milestone.yearMarker,
+                    index: index,
+                    accent: accent,
+                    activeIndex: activeIndex,
+                    colors: colors,
+                    styles: styles,
+                    compact: true,
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: CareerMilestoneCard(
-              milestone: milestone,
-              expandHighlightsByDefault: expandHighlightsByDefault,
-              colors: colors,
-              styles: styles,
+            const SizedBox(width: 10),
+            Expanded(
+              child: CareerMilestoneCard(
+                milestone: milestone,
+                expandHighlightsByDefault: expandHighlightsByDefault,
+                orgOutcomeCount: orgOutcomeCount,
+                onViewOrgOutcomes: onViewOrgOutcomes,
+                colors: colors,
+                styles: styles,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

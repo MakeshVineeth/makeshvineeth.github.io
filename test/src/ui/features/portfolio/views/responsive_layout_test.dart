@@ -51,22 +51,24 @@ void main() {
 
             final Finder scrollable = find.byType(Scrollable).first;
             await tester.scrollUntilVisible(
-              find.text('OUR PROJECTS'),
+              find.text('Our projects'),
               300,
               scrollable: scrollable,
             );
             await tester.pumpAndSettle();
-            expect(find.text('OUR PROJECTS'), findsOneWidget);
+            expect(find.text('Our projects'), findsOneWidget);
 
+            final String copyrightText =
+                '© ${DateTime.now().year} MakeshTech Inc.';
             await tester.scrollUntilVisible(
-              find.text('© 2026 MakeshTech Inc.'),
+              find.text(copyrightText),
               400,
               scrollable: scrollable,
             );
             await tester.pumpAndSettle();
-            expect(find.text('© 2026 MakeshTech Inc.'), findsOneWidget);
+            expect(find.text(copyrightText), findsOneWidget);
 
-            final String expKey = size.width >= 680
+            final String expKey = size.width >= 860
                 ? 'nav-tab-experience'
                 : 'bottom-tab-experience';
             await tester.tap(find.byKey(ValueKey<String>(expKey)));
@@ -83,12 +85,19 @@ void main() {
               );
             }
 
-            final String skillsKey = size.width >= 680
+            final String skillsKey = size.width >= 860
                 ? 'nav-tab-skills'
                 : 'bottom-tab-skills';
             await tester.tap(find.byKey(ValueKey<String>(skillsKey)));
             await tester.pumpAndSettle();
-            expect(find.text('AI-Native Dev'), findsOneWidget);
+            expect(find.text('AI-native dev'), findsOneWidget);
+
+            final String quickFactsKey = size.width >= 860
+                ? 'nav-tab-quickFacts'
+                : 'bottom-tab-quickFacts';
+            await tester.tap(find.byKey(ValueKey<String>(quickFactsKey)));
+            await tester.pumpAndSettle();
+            expect(find.text('Hiring preferences at a glance'), findsOneWidget);
 
             expect(tester.takeException(), isNull);
           },

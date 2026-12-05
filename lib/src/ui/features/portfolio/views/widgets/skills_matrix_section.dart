@@ -7,6 +7,7 @@ import '../../../../../domain/models/certification_entry.dart';
 import '../../../../../domain/models/skill_category_group.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
+import '../../../../core/widgets/highlighted_text.dart';
 import '../../../../core/widgets/max_width_section.dart';
 import '../../view_models/portfolio_view_model.dart';
 import 'certification_card.dart';
@@ -44,12 +45,12 @@ class SkillsMatrixSection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text('CATEGORIZED SKILL SET', style: monoStyles.monoKicker),
+            Text('Categorized skill set', style: monoStyles.monoKicker),
             const SizedBox(height: 8),
             Semantics(
               header: true,
               child: Text(
-                'Technical Stack & Engineering Domains',
+                'Technical stack & engineering domains',
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
@@ -72,12 +73,12 @@ class SkillsMatrixSection extends StatelessWidget {
               ),
             if (certifications.isNotEmpty) ...<Widget>[
               const SizedBox(height: 36),
-              Text('VERIFIED CREDENTIALS', style: monoStyles.monoKicker),
+              Text('Verified credentials', style: monoStyles.monoKicker),
               const SizedBox(height: 8),
               Semantics(
                 header: true,
                 child: Text(
-                  'Certifications & Honors',
+                  'Certifications & honors',
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
@@ -225,7 +226,7 @@ class _HonorsAndLanguagesRow extends StatelessWidget {
       if (honors.isNotEmpty)
         SkillCategoryGroup(
           id: 'honors-awards',
-          title: 'Honors & Awards',
+          title: 'Honors & awards',
           subtitle: 'Academic and institutional recognitions',
           skills: honors,
         ),
@@ -327,8 +328,8 @@ class _SkillCategoryCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      group.title,
+                    child: HighlightedText(
+                      text: group.title,
                       style: Theme.of(context).textTheme.titleMedium
                           ?.copyWith(color: colors.inkPrimary),
                     ),
@@ -336,8 +337,8 @@ class _SkillCategoryCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              Text(
-                group.subtitle,
+              HighlightedText(
+                text: group.subtitle,
                 style: Theme.of(context).textTheme.bodyMedium
                     ?.copyWith(fontSize: 13),
               ),
@@ -357,8 +358,8 @@ class _SkillCategoryCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: colors.border),
                         ),
-                        child: Text(
-                          skill,
+                        child: HighlightedText(
+                          text: skill,
                           style: monoStyles.monoTag.copyWith(
                             color: colors.inkPrimary,
                           ),

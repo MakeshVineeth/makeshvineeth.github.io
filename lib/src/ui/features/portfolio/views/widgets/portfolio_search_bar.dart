@@ -4,12 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../domain/models/portfolio_section_tab.dart';
+import '../../../../../domain/models/search_suggestion.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/max_width_section.dart';
 import '../../view_models/portfolio_view_model.dart';
 
-/// Minimalistic fuzzy search bar filtering across projects, career, and skills.
+/// Minimalistic fuzzy search bar with dynamic suggestions and recent history.
 class PortfolioSearchBar extends StatefulWidget {
   /// Callback invoked when the user jumps to matches inside another [PortfolioSectionTab].
   final ValueChanged<PortfolioSectionTab> onSelectTab;
@@ -22,21 +23,17 @@ class PortfolioSearchBar extends StatefulWidget {
 }
 
 class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
-  static const List<String> _placeholderHints = <String>[
-    'Search "Kafka", "Kubernetes", or "A2UI"…',
-    'Search "Saxo Bank", "Senior Associate", or "Helm"…',
-    'Search "ContourGen", "Flutter", or "Calculator"…',
-    'Search "OutSystems", "Veracode", or "SQL"…',
-  ];
-
   final TextEditingController _controller = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
   Timer? _hintTimer;
   int _hintIndex = 0;
+  bool _isDropdownOpen = false;
 
   @override
   void initState() {
     super.initState();
     _controller.addListener(_onControllerChanged);
+    _focusNode.addListener(_onFocusChanged);
   }
 
   @override
@@ -48,6 +45,9 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
   @override
   void dispose() {
     _hintTimer?.cancel();
+    _focusNode
+      ..removeListener(_onFocusChanged)
+      ..dispose();
     _controller
       ..removeListener(_onControllerChanged)
       ..dispose();
@@ -60,6 +60,13 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
     }
   }
 
+  void _onFocusChanged() {
+    if (!mounted) {
+      return;
+    }
+    setState(() => _isDropdownOpen = _focusNode.hasFocus);
+  }
+
   void _syncHintTimer({required bool disableAnimations}) {
     if (disableAnimations) {
       _hintTimer?.cancel();
@@ -70,14 +77,24 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
       if (!mounted || _controller.text.isNotEmpty) {
         return;
       }
-      setState(() {
-        _hintIndex = (_hintIndex + 1) % _placeholderHints.length;
-      });
+      final int hintCount = context
+          .read<PortfolioViewModel>()
+          .searchPlaceholderHints
+          .length;
+      if (hintCount <= 1) {
+        return;
+      }
+      setState(() => _hintIndex = (_hintIndex + 1) % hintCount);
     });
   }
 
-  void _syncExternalClear(String vmQuery) {
-    if (vmQuery.isEmpty && _controller.text.isNotEmpty) {
+  void _syncExternalQuery(String vmQuery) {
+    if (vmQuery != _controller.text && !_focusNode.hasFocus) {
+      _controller.value = TextEditingValue(
+        text: vmQuery,
+        selection: TextSelection.collapsed(offset: vmQuery.length),
+      );
+    } else if (vmQuery.isEmpty && _controller.text.isNotEmpty) {
       _controller.clear();
     }
   }
@@ -85,6 +102,28 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
   void _clearSearch() {
     _controller.clear();
     context.read<PortfolioViewModel>().clearSearchQuery();
+  }
+
+  void _submitSearch(String value) {
+    final PortfolioViewModel vm = context.read<PortfolioViewModel>();
+    vm
+      ..setSearchQuery(value)
+      ..recordRecentSearch(value);
+    _focusNode.unfocus();
+  }
+
+  void _selectSuggestion(SearchSuggestion suggestion) {
+    final PortfolioViewModel vm = context.read<PortfolioViewModel>();
+    final PortfolioSectionTab previousTab = vm.activeTab;
+    _controller.value = TextEditingValue(
+      text: suggestion.query,
+      selection: TextSelection.collapsed(offset: suggestion.query.length),
+    );
+    vm.applySearchSuggestion(suggestion);
+    _focusNode.unfocus();
+    if (suggestion.targetTab != previousTab) {
+      widget.onSelectTab(suggestion.targetTab);
+    }
   }
 
   @override
@@ -98,11 +137,15 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
     final String query = context.select(
       (PortfolioViewModel vm) => vm.searchQuery,
     );
-    _syncExternalClear(query);
+    _syncExternalQuery(query);
 
     final PortfolioViewModel vm = context.watch<PortfolioViewModel>();
     final bool hasQuery = vm.hasSearchQuery;
     final int activeCount = vm.searchMatchCountForTab(activeTab);
+    final List<String> hints = vm.searchPlaceholderHints;
+    final List<SearchSuggestion> suggestions = _isDropdownOpen
+        ? vm.suggestionsForQuery(_controller.text)
+        : const <SearchSuggestion>[];
 
     return MaxWidthSection(
       child: Padding(
@@ -115,15 +158,17 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
               children: <Widget>[
                 Semantics(
                   textField: true,
-                  label: 'Fuzzy search across projects, experience, and skills',
+                  label: 'Fuzzy search across projects, experience, skills, and quick facts',
                   child: DecoratedBox(
                     key: const ValueKey<String>('portfolio-search-container'),
                     decoration: BoxDecoration(
                       color: colors.surface,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                        color: hasQuery ? colors.accent : colors.border,
-                        width: hasQuery ? 1.4 : 1.0,
+                        color: hasQuery || _isDropdownOpen
+                            ? colors.accent
+                            : colors.border,
+                        width: hasQuery || _isDropdownOpen ? 1.4 : 1.0,
                       ),
                     ),
                     child: Row(
@@ -133,7 +178,7 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
                           child: Icon(
                             Icons.search_rounded,
                             size: 20,
-                            color: hasQuery
+                            color: hasQuery || _isDropdownOpen
                                 ? colors.accent
                                 : colors.inkSecondary,
                           ),
@@ -143,11 +188,12 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
                           child: Stack(
                             alignment: Alignment.centerLeft,
                             children: <Widget>[
-                              if (_controller.text.isEmpty)
+                              if (_controller.text.isEmpty && hints.isNotEmpty)
                                 Positioned.fill(
                                   child: _buildAnimatedHint(
                                     context,
                                     colors,
+                                    hints: hints,
                                     disableAnimations: disableAnimations,
                                   ),
                                 ),
@@ -156,7 +202,10 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
                                   'portfolio-search-input',
                                 ),
                                 controller: _controller,
+                                focusNode: _focusNode,
+                                textInputAction: TextInputAction.search,
                                 onChanged: vm.setSearchQuery,
+                                onSubmitted: _submitSearch,
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(color: colors.inkPrimary),
                                 decoration: const InputDecoration(
@@ -209,6 +258,15 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
                     ),
                   ),
                 ),
+                if (_isDropdownOpen && suggestions.isNotEmpty)
+                  _SearchSuggestionDropdown(
+                    suggestions: suggestions,
+                    colors: colors,
+                    styles: styles,
+                    onSelect: _selectSuggestion,
+                    onRemoveRecent: vm.removeRecentSearch,
+                    onClose: _focusNode.unfocus,
+                  ),
                 if (hasQuery)
                   _buildCrossTabSuggestions(
                     context,
@@ -228,10 +286,12 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
   Widget _buildAnimatedHint(
     BuildContext context,
     PortfolioColors colors, {
+    required List<String> hints,
     required bool disableAnimations,
   }) {
     final TextStyle? hintStyle = Theme.of(context).textTheme.bodyMedium
         ?.copyWith(color: colors.inkSecondary);
+    final int safeIndex = _hintIndex % hints.length;
 
     return IgnorePointer(
       child: ExcludeSemantics(
@@ -258,10 +318,10 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
                 );
               },
               child: Align(
-                key: ValueKey<int>(_hintIndex),
+                key: ValueKey<int>(safeIndex),
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  _placeholderHints[_hintIndex],
+                  hints[safeIndex],
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: hintStyle,
@@ -293,7 +353,10 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
       pills.add(
         OutlinedButton.icon(
           key: ValueKey<String>('search-jump-${tab.name}'),
-          onPressed: () => widget.onSelectTab(tab),
+          onPressed: () {
+            _focusNode.unfocus();
+            widget.onSelectTab(tab);
+          },
           icon: const Icon(Icons.arrow_forward_rounded, size: 15),
           label: Text('$matches in ${tab.label}'),
           style: OutlinedButton.styleFrom(
@@ -325,6 +388,244 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
           ),
           ...pills,
         ],
+      ),
+    );
+  }
+}
+
+class _SearchSuggestionDropdown extends StatelessWidget {
+  final List<SearchSuggestion> suggestions;
+  final PortfolioColors colors;
+  final PortfolioTextStyles styles;
+  final ValueChanged<SearchSuggestion> onSelect;
+  final ValueChanged<String> onRemoveRecent;
+  final VoidCallback onClose;
+
+  const new({
+    required this.suggestions,
+    required this.colors,
+    required this.styles,
+    required this.onSelect,
+    required this.onRemoveRecent,
+    required this.onClose,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final List<SearchSuggestion> recent = suggestions
+        .where((SearchSuggestion s) => s.isRecent)
+        .toList(growable: false);
+    final List<SearchSuggestion> suggested = suggestions
+        .where((SearchSuggestion s) => !s.isRecent)
+        .toList(growable: false);
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: DecoratedBox(
+        key: const ValueKey<String>('portfolio-search-dropdown'),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: colors.border),
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: colors.inkPrimary.withValues(alpha: 0.08),
+              blurRadius: 18,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(13),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              if (recent.isNotEmpty) ...<Widget>[
+                _DropdownGroupHeader(
+                  label: 'Recent searches',
+                  colors: colors,
+                  styles: styles,
+                  onClose: suggested.isEmpty ? onClose : null,
+                ),
+                for (int i = 0; i < recent.length; i++)
+                  _SuggestionTile(
+                    tileKey: ValueKey<String>('search-recent-$i'),
+                    suggestion: recent[i],
+                    colors: colors,
+                    styles: styles,
+                    onSelect: () => onSelect(recent[i]),
+                    onRemove: () => onRemoveRecent(recent[i].query),
+                  ),
+              ],
+              if (suggested.isNotEmpty) ...<Widget>[
+                if (recent.isNotEmpty)
+                  Divider(height: 1, thickness: 1, color: colors.border),
+                _DropdownGroupHeader(
+                  label: 'Suggested for recruiters',
+                  colors: colors,
+                  styles: styles,
+                  onClose: onClose,
+                ),
+                for (int i = 0; i < suggested.length; i++)
+                  _SuggestionTile(
+                    tileKey: ValueKey<String>('search-suggestion-$i'),
+                    suggestion: suggested[i],
+                    colors: colors,
+                    styles: styles,
+                    onSelect: () => onSelect(suggested[i]),
+                  ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DropdownGroupHeader extends StatelessWidget {
+  final String label;
+  final PortfolioColors colors;
+  final PortfolioTextStyles styles;
+  final VoidCallback? onClose;
+
+  const new({
+    required this.label,
+    required this.colors,
+    required this.styles,
+    this.onClose,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 6, 4),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Text(
+              label,
+              style: styles.monoTag.copyWith(
+                color: colors.inkSecondary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          if (onClose != null)
+            IconButton(
+              key: const ValueKey<String>('search-dropdown-close'),
+              tooltip: 'Close suggestions',
+              onPressed: onClose,
+              icon: Icon(
+                Icons.keyboard_arrow_up_rounded,
+                size: 20,
+                color: colors.inkSecondary,
+              ),
+              style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SuggestionTile extends StatelessWidget {
+  final Key tileKey;
+  final SearchSuggestion suggestion;
+  final PortfolioColors colors;
+  final PortfolioTextStyles styles;
+  final VoidCallback onSelect;
+  final VoidCallback? onRemove;
+
+  const new({
+    required this.tileKey,
+    required this.suggestion,
+    required this.colors,
+    required this.styles,
+    required this.onSelect,
+    this.onRemove,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: tileKey,
+        onTap: onSelect,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            child: Row(
+              children: <Widget>[
+                Icon(
+                  suggestion.isRecent
+                      ? Icons.history_rounded
+                      : Icons.auto_awesome_rounded,
+                  size: 17,
+                  color: suggestion.isRecent
+                      ? colors.inkSecondary
+                      : colors.accent,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    suggestion.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: colors.inkPrimary),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: suggestion.isRecent
+                        ? colors.surfaceMuted
+                        : colors.badgeBg,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    suggestion.isRecent ? 'Recent' : suggestion.targetTab.label,
+                    style: styles.monoTag.copyWith(
+                      color: suggestion.isRecent
+                          ? colors.inkSecondary
+                          : colors.badgeText,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                if (onRemove != null)
+                  IconButton(
+                    tooltip: 'Remove recent search',
+                    onPressed: onRemove,
+                    icon: Icon(
+                      Icons.close_rounded,
+                      size: 16,
+                      color: colors.inkSecondary,
+                    ),
+                    style: IconButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                  )
+                else ...<Widget>[
+                  const SizedBox(width: 6),
+                  Icon(
+                    Icons.north_west_rounded,
+                    size: 15,
+                    color: colors.inkSecondary,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
