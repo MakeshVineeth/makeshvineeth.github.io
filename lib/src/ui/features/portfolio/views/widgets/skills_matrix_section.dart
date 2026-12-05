@@ -27,6 +27,15 @@ class SkillsMatrixSection extends StatelessWidget {
     final List<CertificationEntry> certifications = context.select(
       (PortfolioViewModel vm) => vm.visibleCertifications,
     );
+    final bool hasSearchQuery = context.select(
+      (PortfolioViewModel vm) => vm.hasSearchQuery,
+    );
+    final List<String> honors = context.select(
+      (PortfolioViewModel vm) => vm.snapshot.honors,
+    );
+    final List<String> spokenLanguages = context.select(
+      (PortfolioViewModel vm) => vm.snapshot.spokenLanguages,
+    );
     final double width = MediaQuery.sizeOf(context).width;
 
     return MaxWidthSection(
@@ -78,6 +87,16 @@ class SkillsMatrixSection extends StatelessWidget {
                 colors: colors,
                 monoStyles: monoStyles,
                 viewModel: viewModel,
+              ),
+            ],
+            if (!hasSearchQuery &&
+                (honors.isNotEmpty || spokenLanguages.isNotEmpty)) ...<Widget>[
+              const SizedBox(height: 16),
+              _HonorsAndLanguagesRow(
+                honors: honors,
+                spokenLanguages: spokenLanguages,
+                colors: colors,
+                monoStyles: monoStyles,
               ),
             ],
           ],
@@ -187,6 +206,67 @@ class _ResponsiveCertificationGrid extends StatelessWidget {
   }
 }
 
+class _HonorsAndLanguagesRow extends StatelessWidget {
+  final List<String> honors;
+  final List<String> spokenLanguages;
+  final PortfolioColors colors;
+  final PortfolioTextStyles monoStyles;
+
+  const new({
+    required this.honors,
+    required this.spokenLanguages,
+    required this.colors,
+    required this.monoStyles,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final List<SkillCategoryGroup> groups = <SkillCategoryGroup>[
+      if (honors.isNotEmpty)
+        SkillCategoryGroup(
+          id: 'honors-awards',
+          title: 'Honors & Awards',
+          subtitle: 'Academic and institutional recognitions',
+          skills: honors,
+        ),
+      if (spokenLanguages.isNotEmpty)
+        SkillCategoryGroup(
+          id: 'spoken-languages',
+          title: 'Languages',
+          subtitle: 'Working and native communication proficiencies',
+          skills: spokenLanguages,
+        ),
+    ];
+
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double maxWidth = constraints.maxWidth;
+        final int columns = maxWidth >= 640 && groups.length > 1 ? 2 : 1;
+        const double spacing = 16;
+        final double cardWidth =
+            (maxWidth - (spacing * (columns - 1))) / columns;
+
+        return Wrap(
+          spacing: spacing,
+          runSpacing: spacing,
+          children: groups
+              .map(
+                (SkillCategoryGroup group) => SizedBox(
+                  width: cardWidth,
+                  child: _SkillCategoryCard(
+                    group: group,
+                    colors: colors,
+                    monoStyles: monoStyles,
+                  ),
+                ),
+              )
+              .toList(growable: false),
+        );
+      },
+    );
+  }
+}
+
 class _SkillCategoryCard extends StatelessWidget {
   final SkillCategoryGroup group;
   final PortfolioColors colors;
@@ -209,6 +289,8 @@ class _SkillCategoryCard extends StatelessWidget {
       'app-security' => Icons.verified_user_rounded,
       'engineering-practices' => Icons.architecture_rounded,
       'frontend-mobile' => Icons.devices_rounded,
+      'honors-awards' => Icons.emoji_events_rounded,
+      'spoken-languages' => Icons.translate_rounded,
       _ => Icons.code_rounded,
     };
   }

@@ -23,16 +23,19 @@ void main() {
       expect(snapshot.engineerName, 'Vineeth Makesh');
       expect(snapshot.projects.length, 7);
       expect(snapshot.playStoreAppCount, 6);
-      expect(snapshot.workRoleCount, 4);
+      expect(snapshot.workRoleCount, 5);
       expect(snapshot.careerStartYear, 2017);
-      expect(snapshot.careerMilestones.length, 6);
+      expect(snapshot.careerMilestones.length, 7);
       expect(snapshot.orgAchievements.length, 8);
       expect(snapshot.skillCategories.length, 9);
       expect(snapshot.certifications.length, 4);
+      expect(snapshot.honors, contains('Academic Award'));
+      expect(snapshot.spokenLanguages.length, 3);
       expect(snapshot.socialLinks.length, 7);
       expect(File('assets/logos/makeshtech-logo.png').existsSync(), isTrue);
+      expect(File('assets/logos/tcs-ion.png').existsSync(), isTrue);
 
-      expect(snapshot.releaseMetadata.siteVersion, '9.4.0');
+      expect(snapshot.releaseMetadata.siteVersion, '9.5.0');
       expect(
         UrlSecurityPolicy.parseAllowedUri(
           snapshot.releaseMetadata.portfolioUrl,
@@ -78,12 +81,30 @@ void main() {
         isTrue,
       );
 
+      expect(
+        snapshot.careerMilestones.any(
+          (CareerMilestone m) =>
+              m.id == 'tcs-ion-summer-intern' &&
+              m.organization == 'TCS iON' &&
+              m.periodLabel == 'Jun 2022 – Aug 2022',
+        ),
+        isTrue,
+      );
+
       final List<String> allSkills = snapshot.skillCategories
           .expand((g) => g.skills)
           .toList();
       expect(
         allSkills,
-        containsAll(<String>['A2UI', 'AG-UI (AGUI)', 'OutSystems (O11)']),
+        containsAll(<String>[
+          'A2UI',
+          'AG-UI (AGUI)',
+          'OutSystems (O11)',
+          'Firebase (Firestore)',
+          'OWASP ZAP',
+          'Nessus',
+          'Spec-Driven Development',
+        ]),
       );
 
       expect(

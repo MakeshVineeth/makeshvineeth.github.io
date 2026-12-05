@@ -80,7 +80,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('8 Outcomes'), findsOneWidget);
         expect(find.text('4 Certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.4.0)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.5.0)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(
@@ -534,6 +534,17 @@ void main() {
         expect(spyGateway.launched.last.toString(), 'https://www.home.saxo/');
 
         await tester.scrollUntilVisible(
+          find.text('Summer Intern — Application Security'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Summer Intern — Application Security'),
+          findsOneWidget,
+        );
+
+        await tester.scrollUntilVisible(
           find.text('100 MB → 10 MB'),
           300,
           scrollable: find.byType(Scrollable).first,
@@ -554,6 +565,7 @@ void main() {
         expect(find.text('AI-Native Dev'), findsOneWidget);
         expect(find.text('A2UI'), findsOneWidget);
         expect(find.text('AG-UI (AGUI)'), findsOneWidget);
+        expect(find.text('Firebase (Firestore)'), findsOneWidget);
         expect(find.text('OutSystems (O11)'), findsOneWidget);
         expect(find.text('Calculator Lite'), findsNothing);
 
@@ -626,6 +638,15 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(CertificationPreviewDialog), findsNothing);
+
+        await tester.scrollUntilVisible(
+          find.text('Academic Award'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Academic Award'), findsOneWidget);
+        expect(find.text('English · Full Professional'), findsOneWidget);
 
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));

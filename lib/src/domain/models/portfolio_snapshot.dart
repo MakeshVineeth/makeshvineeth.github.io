@@ -47,6 +47,12 @@ class PortfolioSnapshot {
   /// Earned technical certifications paired with their issuers.
   final List<CertificationEntry> certifications;
 
+  /// Academic or professional honors and awards earned.
+  final List<String> honors;
+
+  /// Spoken languages paired with proficiency levels.
+  final List<String> spokenLanguages;
+
   /// Footer navigation and copyright entries.
   final List<SocialLink> socialLinks;
 
@@ -70,6 +76,8 @@ class PortfolioSnapshot {
     this.orgAchievements = const <OrgAchievement>[],
     this.skillCategories = const <SkillCategoryGroup>[],
     this.certifications = const <CertificationEntry>[],
+    this.honors = const <String>[],
+    this.spokenLanguages = const <String>[],
   });
 
   /// Earliest recorded academic or industry milestone start year.
