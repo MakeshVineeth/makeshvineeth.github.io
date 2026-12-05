@@ -1,23 +1,49 @@
 {
+  "id": "/",
   "name": "MakeshTech Hub",
   "short_name": "MakeshTech",
   "start_url": ".",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#F8FAFC",
-  "theme_color": "#2563EB",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#F7F8FC",
+  "theme_color": "#405FAC",
   "description": "MakeshTech Hub — Software Engineering Portfolio & Projects by Makesh Vineeth.",
   "orientation": "any",
   "prefer_related_applications": false,
+  "categories": [
+    "portfolio",
+    "developer",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "icons/Icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icons/Icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

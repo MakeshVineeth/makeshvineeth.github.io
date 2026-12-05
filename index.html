@@ -17,7 +17,16 @@
       name="description"
       content="MakeshTech Hub — Software Engineering Portfolio & Projects by Makesh Vineeth."
     />
-    <meta name="theme-color" content="#2563EB" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#405FAC"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#0D101B"
+    />
     <link rel="canonical" href="https://makeshvineeth.github.io/" />
 
     <!-- Open Graph / Social metadata -->
@@ -47,7 +56,7 @@
     <style type="text/css">
       body {
         margin: 0;
-        background-color: #ffffff;
+        background-color: #f7f8fc;
       }
 
       .loading {
@@ -62,9 +71,9 @@
       }
 
       .loader {
-        border: 6px solid #000000;
+        border: 5px solid #405fac;
         border-radius: 50%;
-        border-left: 6px solid #ffffff;
+        border-left: 5px solid #f7f8fc;
         width: 40px;
         height: 40px;
         animation: spin 1s linear infinite;
@@ -76,6 +85,17 @@
         }
         100% {
           transform: rotate(360deg);
+        }
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #0d101b;
+        }
+
+        .loader {
+          border-color: #9ab5ff;
+          border-left-color: #0d101b;
         }
       }
 
