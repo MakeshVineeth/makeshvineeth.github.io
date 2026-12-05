@@ -80,7 +80,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('9 outcomes'), findsOneWidget);
         expect(find.text('6 certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.8.1)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.8.2)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(
@@ -892,6 +892,81 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
       },
+    );
+
+    testWidgets(
+      'navigates to suggestion target tab and filters on desktop/web tap without unfocusing first',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(1280, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(
+          Builder(
+            builder: (BuildContext context) {
+              return MediaQuery(
+                data: MediaQuery.of(context).copyWith(disableAnimations: true),
+                child: PortfolioApp(
+                  linkGateway: _SpyExternalLinkGateway(),
+                  refreshGateway: _SpyPageRefreshGateway(),
+                  initialThemeMode: ThemeMode.light,
+                ),
+              );
+            },
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final Finder searchInput = find.byKey(
+          const ValueKey<String>('portfolio-search-input'),
+        );
+        await tester.tap(searchInput);
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('portfolio-search-dropdown')),
+          findsOneWidget,
+        );
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('search-suggestion-0')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const ValueKey<String>('portfolio-search-dropdown')),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey<String>('portfolio-search-clear')),
+          findsOneWidget,
+        );
+        expect(find.text('Hiring preferences at a glance'), findsOneWidget);
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('portfolio-search-clear')),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(searchInput);
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey<String>('portfolio-search-dropdown')),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.text('ContourGen: Survey Contour Map').first);
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const ValueKey<String>('portfolio-search-dropdown')),
+          findsNothing,
+        );
+        expect(find.text('ContourGen: Survey Contour Map'), findsOneWidget);
+        expect(find.text('Calculate RPW: Line Balancing'), findsNothing);
+      },
+      variant: const TargetPlatformVariant(<TargetPlatform>{
+        TargetPlatform.windows,
+      }),
     );
   });
 }

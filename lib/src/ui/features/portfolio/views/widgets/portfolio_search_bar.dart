@@ -15,8 +15,11 @@ class PortfolioSearchBar extends StatefulWidget {
   /// Callback invoked when the user jumps to matches inside another [PortfolioSectionTab].
   final ValueChanged<PortfolioSectionTab> onSelectTab;
 
+  /// Callback invoked to scroll past the hero section to matching projects.
+  final VoidCallback? onScrollToProjects;
+
   /// Creates a [PortfolioSearchBar].
-  const new({required this.onSelectTab, super.key});
+  const new({required this.onSelectTab, this.onScrollToProjects, super.key});
 
   @override
   State<PortfolioSearchBar> createState() => _PortfolioSearchBarState();
@@ -143,6 +146,14 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
     _closeDropdown();
     if (suggestion.targetTab != previousTab) {
       widget.onSelectTab(suggestion.targetTab);
+    }
+    if (suggestion.targetTab == PortfolioSectionTab.projects &&
+        widget.onScrollToProjects != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          widget.onScrollToProjects?.call();
+        }
+      });
     }
   }
 
@@ -277,10 +288,12 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
                                           ),
                                           controller: _controller,
                                           focusNode: _focusNode,
+                                          groupId: _tapRegionGroupId,
                                           textInputAction:
                                               TextInputAction.search,
                                           onChanged: vm.setSearchQuery,
                                           onSubmitted: _submitSearch,
+                                          onTapOutside: (_) => _closeDropdown(),
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyMedium

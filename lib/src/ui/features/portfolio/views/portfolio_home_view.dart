@@ -222,7 +222,10 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView>
                       onSharePortfolio: () => unawaited(_sharePortfolio()),
                     ),
                     SliverToBoxAdapter(
-                      child: PortfolioSearchBar(onSelectTab: _selectTab),
+                      child: PortfolioSearchBar(
+                        onSelectTab: _selectTab,
+                        onScrollToProjects: _scrollToProjects,
+                      ),
                     ),
                     SliverFadeTransition(
                       opacity: _tabFadeAnimation,
