@@ -78,9 +78,9 @@ void main() {
         expect(find.text('MakeshTech Hub'), findsOneWidget);
         expect(find.text('6 Apps'), findsOneWidget);
         expect(find.text('6 Open-Source'), findsOneWidget);
-        expect(find.text('8 Outcomes'), findsOneWidget);
+        expect(find.text('9 Outcomes'), findsOneWidget);
         expect(find.text('4 Certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.5.0)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.6.0)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(
@@ -543,6 +543,15 @@ void main() {
           find.text('Summer Intern — Application Security'),
           findsOneWidget,
         );
+        expect(find.text('Grade · 8.02'), findsOneWidget);
+
+        await tester.scrollUntilVisible(
+          find.text('Grade · 9.58'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Grade · 9.58'), findsOneWidget);
 
         await tester.scrollUntilVisible(
           find.text('100 MB → 10 MB'),
@@ -640,12 +649,19 @@ void main() {
         expect(find.byType(CertificationPreviewDialog), findsNothing);
 
         await tester.scrollUntilVisible(
-          find.text('Academic Award'),
+          find.text(
+            'Academic Award — Best Academic Performance (KL University Annual Fest)',
+          ),
           300,
           scrollable: find.byType(Scrollable).first,
         );
         await tester.pumpAndSettle();
-        expect(find.text('Academic Award'), findsOneWidget);
+        expect(
+          find.text(
+            'Academic Award — Best Academic Performance (KL University Annual Fest)',
+          ),
+          findsOneWidget,
+        );
         expect(find.text('English · Full Professional'), findsOneWidget);
 
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));

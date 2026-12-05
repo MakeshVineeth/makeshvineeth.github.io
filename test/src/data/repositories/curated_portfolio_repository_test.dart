@@ -26,16 +26,21 @@ void main() {
       expect(snapshot.workRoleCount, 5);
       expect(snapshot.careerStartYear, 2017);
       expect(snapshot.careerMilestones.length, 7);
-      expect(snapshot.orgAchievements.length, 8);
+      expect(snapshot.orgAchievements.length, 9);
       expect(snapshot.skillCategories.length, 9);
       expect(snapshot.certifications.length, 4);
-      expect(snapshot.honors, contains('Academic Award'));
+      expect(
+        snapshot.honors,
+        contains(
+          'Academic Award — Best Academic Performance (KL University Annual Fest)',
+        ),
+      );
       expect(snapshot.spokenLanguages.length, 3);
       expect(snapshot.socialLinks.length, 7);
       expect(File('assets/logos/makeshtech-logo.png').existsSync(), isTrue);
       expect(File('assets/logos/tcs-ion.png').existsSync(), isTrue);
 
-      expect(snapshot.releaseMetadata.siteVersion, '9.5.0');
+      expect(snapshot.releaseMetadata.siteVersion, '9.6.0');
       expect(
         UrlSecurityPolicy.parseAllowedUri(
           snapshot.releaseMetadata.portfolioUrl,
@@ -91,6 +96,25 @@ void main() {
         isTrue,
       );
 
+      expect(
+        snapshot.careerMilestones.any(
+          (CareerMilestone m) =>
+              m.id == 'amity-mca' && m.promotionBadge == 'Grade · 8.02',
+        ),
+        isTrue,
+      );
+      expect(
+        snapshot.careerMilestones.any(
+          (CareerMilestone m) =>
+              m.id == 'klu-bca' && m.promotionBadge == 'Grade · 9.58',
+        ),
+        isTrue,
+      );
+      expect(
+        snapshot.orgAchievements.any((a) => a.id == 'ach-renovate-bot'),
+        isTrue,
+      );
+
       final List<String> allSkills = snapshot.skillCategories
           .expand((g) => g.skills)
           .toList();
@@ -104,6 +128,12 @@ void main() {
           'OWASP ZAP',
           'Nessus',
           'Spec-Driven Development',
+          'OpenCode',
+          'LiteLLM',
+          'RAG',
+          'WPF',
+          'Kali Linux',
+          'VAPT',
         ]),
       );
 
