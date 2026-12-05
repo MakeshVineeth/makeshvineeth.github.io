@@ -67,6 +67,17 @@ abstract final class PortfolioTheme {
         ),
       ),
       dividerTheme: DividerThemeData(color: colors.border, thickness: 1),
+      scrollbarTheme: ScrollbarThemeData(
+        thumbVisibility: const WidgetStatePropertyAll<bool>(true),
+        thickness: const WidgetStatePropertyAll<double>(7.0),
+        radius: const Radius.circular(999),
+        crossAxisMargin: 2,
+        thumbColor: WidgetStatePropertyAll<Color>(
+          brightness == Brightness.dark
+              ? const Color(0xFF8E99BF)
+              : const Color(0xFF7B85A8),
+        ),
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: colors.accent,

@@ -2,6 +2,7 @@ import 'career_milestone.dart';
 import 'certification_entry.dart';
 import 'org_achievement.dart';
 import 'project_entry.dart';
+import 'release_metadata.dart';
 import 'skill_category_group.dart';
 import 'social_link.dart';
 
@@ -49,6 +50,9 @@ class PortfolioSnapshot {
   /// Footer navigation and copyright entries.
   final List<SocialLink> socialLinks;
 
+  /// Published website version, release date, and resume freshness metadata.
+  final ReleaseMetadata releaseMetadata;
+
   /// Creates an immutable [PortfolioSnapshot].
   const new({
     required this.appTitle,
@@ -59,6 +63,7 @@ class PortfolioSnapshot {
     required this.taglineMessages,
     required this.projects,
     required this.socialLinks,
+    required this.releaseMetadata,
     this.engineerName = '',
     this.careerSummary = '',
     this.careerMilestones = const <CareerMilestone>[],
@@ -66,4 +71,34 @@ class PortfolioSnapshot {
     this.skillCategories = const <SkillCategoryGroup>[],
     this.certifications = const <CertificationEntry>[],
   });
+
+  /// Earliest recorded academic or industry milestone start year.
+  int get careerStartYear {
+    if (careerMilestones.isEmpty) {
+      return 2026;
+    }
+    return careerMilestones
+        .map((CareerMilestone m) => m.startYear)
+        .reduce((int a, int b) => a < b ? a : b);
+  }
+
+  /// Latest milestone year or current year when an ongoing role exists.
+  int get careerEndYear {
+    if (careerMilestones.isEmpty) {
+      return 2026;
+    }
+    return careerMilestones
+        .map((CareerMilestone m) => m.endYear ?? m.startYear)
+        .reduce((int a, int b) => a > b ? a : b);
+  }
+
+  /// Dynamic count of industry roles excluding university degree entries.
+  int get workRoleCount => careerMilestones
+      .where((CareerMilestone m) => m.kind == CareerMilestoneKind.work)
+      .length;
+
+  /// Dynamic count of live Google Play applications in the showcase.
+  int get playStoreAppCount => projects
+      .where((ProjectEntry p) => p.platformLabel == 'Play Store')
+      .length;
 }

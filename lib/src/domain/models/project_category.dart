@@ -10,5 +10,5 @@ enum const ProjectCategory(final String label) {
   utilities('Utilities'),
 
   /// Publicly source-available Flutter applications on GitHub.
-  openSource('Open Source'),
+  openSource('Open-Source'),
 }

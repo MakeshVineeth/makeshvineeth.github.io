@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../../domain/models/portfolio_snapshot.dart';
+import '../../../../../domain/models/release_metadata.dart';
 import '../../../../../domain/models/social_link.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/widgets/max_width_section.dart';
@@ -16,12 +18,12 @@ class PortfolioFooterSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final PortfolioColors colors = PortfolioColors.of(context);
-    final String brandName = context.select(
-      (PortfolioViewModel vm) => vm.snapshot.brandName,
+    final PortfolioSnapshot snapshot = context.select(
+      (PortfolioViewModel vm) => vm.snapshot,
     );
-    final List<SocialLink> links = context.select(
-      (PortfolioViewModel vm) => vm.snapshot.socialLinks,
-    );
+    final String brandName = snapshot.brandName;
+    final ReleaseMetadata meta = snapshot.releaseMetadata;
+    final List<SocialLink> links = snapshot.socialLinks;
 
     final List<SocialLink> navigableLinks = links
         .where((SocialLink link) => link.isNavigable)
@@ -87,12 +89,24 @@ class PortfolioFooterSection extends StatelessWidget {
                   color: colors.footerMuted.withValues(alpha: 0.25),
                 ),
                 const SizedBox(height: 16),
-                for (final SocialLink notice in notices)
-                  Text(
-                    notice.label,
-                    style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(color: colors.footerMuted, fontSize: 13),
-                  ),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    for (final SocialLink notice in notices)
+                      Text(
+                        notice.label,
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: colors.footerMuted, fontSize: 13),
+                      ),
+                    Text(
+                      '· Site updated ${meta.siteUpdatedLabel} (v${meta.siteVersion}) · Resume ${meta.resumeUpdatedLabel}',
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: colors.footerMuted, fontSize: 13),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

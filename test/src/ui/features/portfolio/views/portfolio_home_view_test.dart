@@ -47,10 +47,57 @@ void main() {
 
         expect(find.text('MakeshTech Hub'), findsOneWidget);
         expect(find.text('6 Apps'), findsOneWidget);
-        expect(find.text('6 Open Source'), findsOneWidget);
+        expect(find.text('6 Open-Source'), findsOneWidget);
+        expect(find.text('8 Outcomes'), findsOneWidget);
+        expect(find.text('3 Certs'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.0.0)'), findsOneWidget);
+        expect(find.text('Resume updated Nov 27, 2026'), findsOneWidget);
         expect(find.text('OUR PROJECTS'), findsOneWidget);
+        expect(
+          tester
+              .getSize(
+                find.byKey(
+                  const ValueKey<String>('portfolio-search-container'),
+                ),
+              )
+              .width,
+          lessThanOrEqualTo(580),
+        );
+
+        final Finder rootScrollable = find.byType(Scrollable).first;
+        await tester.scrollUntilVisible(
+          find.text('Updated Nov 28, 2026'),
+          250,
+          scrollable: rootScrollable,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('ContourGen: Survey Contour Map'), findsOneWidget);
-        expect(find.text('Calculate RPW: Line Balancing'), findsOneWidget);
+        expect(find.text('SCCL Logging'), findsOneWidget);
+        expect(find.text('Updated Nov 28, 2026'), findsOneWidget);
+
+        // Verify Download Resume CTA launches direct Google Drive PDF download URL
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey<String>('hero-download-resume')),
+          -250,
+          scrollable: rootScrollable,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('hero-download-resume')),
+        );
+        await tester.pump();
+        expect(
+          spyGateway.launched.last.toString(),
+          'https://drive.google.com/uc?export=download&id=1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7',
+        );
+
+        // Switch project sort to Most Impactful (ContourGen leads Row 1) and back to Latest
+        await tester.tap(find.byKey(const ValueKey<String>('sort-impact')));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('sort-lastUpdated')),
+        );
+        await tester.pumpAndSettle();
 
         // Negative assertions: removed unmaintained side projects must not appear
         expect(find.text('CoWIN Track Availability'), findsNothing);
@@ -99,10 +146,12 @@ void main() {
           find.byKey(const ValueKey<String>('preview-screenshots-contourgen')),
           findsOneWidget,
         );
-        await tester.ensureVisible(
+        await tester.scrollUntilVisible(
           find.byKey(
             const ValueKey<String>('preview-screenshots-rpw-line-balancing'),
           ),
+          250,
+          scrollable: find.byType(Scrollable).first,
         );
         await tester.pumpAndSettle();
 
@@ -186,10 +235,12 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
 
-        await tester.ensureVisible(
+        await tester.scrollUntilVisible(
           find.byKey(
             const ValueKey<String>('preview-screenshots-rpw-line-balancing'),
           ),
+          250,
+          scrollable: find.byType(Scrollable).first,
         );
         await tester.pumpAndSettle();
         expect(tester.widget<Text>(rpwCardCounter).data, '2 / 2');
@@ -287,9 +338,21 @@ void main() {
         );
         await tester.enterText(searchField, 'contor');
         await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text('ContourGen: Survey Contour Map'),
+          250,
+          scrollable: rootScrollable,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('ContourGen: Survey Contour Map'), findsOneWidget);
         expect(find.text('Calculate RPW: Line Balancing'), findsNothing);
 
+        await tester.scrollUntilVisible(
+          searchField,
+          -250,
+          scrollable: rootScrollable,
+        );
+        await tester.pumpAndSettle();
         await tester.enterText(searchField, 'a2ui');
         await tester.pumpAndSettle();
         expect(
@@ -301,7 +364,13 @@ void main() {
           find.byKey(const ValueKey<String>('portfolio-search-clear')),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Calculate RPW: Line Balancing'), findsOneWidget);
+        await tester.scrollUntilVisible(
+          find.text('Calculator Lite'),
+          250,
+          scrollable: rootScrollable,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Calculator Lite'), findsOneWidget);
 
         // Switch to dedicated Experience tab: verifies split Sr. Associate & Associate cards
         await tester.tap(
@@ -315,6 +384,8 @@ void main() {
         );
         expect(find.text('Associate Software Developer'), findsOneWidget);
         expect(find.text('Promoted · Jul 2026'), findsOneWidget);
+        expect(find.text('2026'), findsOneWidget);
+        expect(find.text('2021 / 2023'), findsOneWidget);
         expect(find.text('Amity University'), findsOneWidget);
         expect(find.text('Calculator Lite'), findsNothing);
 
@@ -337,6 +408,11 @@ void main() {
         expect(find.text('100 MB → 10 MB'), findsOneWidget);
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+        // Tapping brand header navigates cleanly from Experience back to Projects home
+        await tester.tap(find.byKey(const ValueKey<String>('nav-brand-home')));
+        await tester.pumpAndSettle();
+        expect(find.text('MakeshTech Hub'), findsOneWidget);
 
         // Switch to dedicated Skills tab: verifies A2UI, AG-UI, OutSystems, certs & O11 link
         await tester.tap(find.byKey(const ValueKey<String>('nav-tab-skills')));

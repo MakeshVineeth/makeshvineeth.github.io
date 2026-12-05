@@ -48,6 +48,24 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
     }
   }
 
+  void _goHome() {
+    context.read<PortfolioViewModel>().resetToHome();
+    if (_scrollController.positions.length == 1 &&
+        _scrollController.offset > 0) {
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _scrollController.jumpTo(0);
+      } else {
+        unawaited(
+          _scrollController.animateTo(
+            0,
+            duration: const Duration(milliseconds: 360),
+            curve: Curves.easeOutCubic,
+          ),
+        );
+      }
+    }
+  }
+
   void _scrollToProjects() {
     final BuildContext? targetContext = _projectsHeaderKey.currentContext;
     if (targetContext == null) {
@@ -86,9 +104,11 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
         ),
         const ProjectsShowcaseSliver(),
       ],
-      PortfolioSectionTab.experience => const <Widget>[
-        SliverToBoxAdapter(child: CareerTimelineSection()),
-        SliverToBoxAdapter(child: OrgAchievementsSection()),
+      PortfolioSectionTab.experience => <Widget>[
+        SliverToBoxAdapter(
+          child: CareerTimelineSection(scrollController: _scrollController),
+        ),
+        const SliverToBoxAdapter(child: OrgAchievementsSection()),
       ],
       PortfolioSectionTab.skills => const <Widget>[
         SliverToBoxAdapter(child: SkillsMatrixSection()),
@@ -124,6 +144,7 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
                 scrollCacheExtent: const ScrollCacheExtent.pixels(720),
                 slivers: <Widget>[
                   PortfolioTopBar(
+                    onBrandTap: _goHome,
                     onSelectTab: _selectTab,
                     onContactPressed: _openContactDialog,
                   ),

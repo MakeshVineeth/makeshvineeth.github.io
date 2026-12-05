@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../../domain/models/project_category.dart';
 import '../../../../../domain/models/project_entry.dart';
+import '../../../../../domain/models/project_sort_mode.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/max_width_section.dart';
@@ -25,6 +26,9 @@ class ProjectsShowcaseHeader extends StatelessWidget {
     final ProjectCategory selectedCategory = context.select(
       (PortfolioViewModel vm) => vm.selectedCategory,
     );
+    final ProjectSortMode sortMode = context.select(
+      (PortfolioViewModel vm) => vm.sortMode,
+    );
 
     return MaxWidthSection(
       child: Padding(
@@ -42,9 +46,18 @@ class ProjectsShowcaseHeader extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 18),
-            _CategoryFilterBar(
-              selectedCategory: selectedCategory,
-              colors: colors,
+            Wrap(
+              spacing: 16,
+              runSpacing: 12,
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                _CategoryFilterBar(
+                  selectedCategory: selectedCategory,
+                  colors: colors,
+                ),
+                _SortOrderBar(sortMode: sortMode, colors: colors),
+              ],
             ),
           ],
         ),
@@ -114,7 +127,7 @@ class ProjectsShowcaseSliver extends StatelessWidget {
         final bool anyVisibleHasScreenshots = projects.any(
           (ProjectEntry p) => p.hasScreenshotsForBrightness(isDark: isDark),
         );
-        final double baseExtent = (332.0 * textScale).clamp(332.0, 560.0);
+        final double baseExtent = (358.0 * textScale).clamp(358.0, 590.0);
         final double cellExtent = anyVisibleHasScreenshots
             ? 172.0 + baseExtent
             : baseExtent;
@@ -223,6 +236,59 @@ class _CategoryFilterBar extends StatelessWidget {
             );
           })
           .toList(growable: false),
+    );
+  }
+}
+
+class _SortOrderBar extends StatelessWidget {
+  final ProjectSortMode sortMode;
+  final PortfolioColors colors;
+
+  const new({required this.sortMode, required this.colors});
+
+  @override
+  Widget build(BuildContext context) {
+    final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
+
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: <Widget>[
+        Text(
+          'Sort:',
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: colors.inkSecondary, fontSize: 13),
+        ),
+        for (final ProjectSortMode mode in ProjectSortMode.values)
+          ChoiceChip(
+            key: ValueKey<String>('sort-${mode.name}'),
+            selected: mode == sortMode,
+            materialTapTargetSize: MaterialTapTargetSize.padded,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            backgroundColor: colors.surface,
+            selectedColor: colors.badgeBg,
+            side: BorderSide(
+              color: mode == sortMode ? colors.accent : colors.border,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(999),
+            ),
+            label: Text(
+              mode.label,
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontSize: 13,
+                fontWeight: mode == sortMode
+                    ? FontWeight.w700
+                    : FontWeight.w600,
+                color: mode == sortMode
+                    ? colors.badgeText
+                    : colors.inkSecondary,
+              ),
+            ),
+            onSelected: (_) => viewModel.setSortMode(mode),
+          ),
+      ],
     );
   }
 }

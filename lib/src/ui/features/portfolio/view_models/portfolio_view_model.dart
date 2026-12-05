@@ -10,12 +10,14 @@ import '../../../../domain/models/portfolio_section_tab.dart';
 import '../../../../domain/models/portfolio_snapshot.dart';
 import '../../../../domain/models/project_category.dart';
 import '../../../../domain/models/project_entry.dart';
+import '../../../../domain/models/project_sort_mode.dart';
 import '../../../../domain/models/skill_category_group.dart';
 import '../../../../domain/repositories/portfolio_catalog_repository.dart';
 import '../../../../domain/services/external_link_gateway.dart';
 import '../../../../domain/services/fuzzy_search_engine.dart';
+import '../../../../domain/services/highlighted_text_parser.dart';
 
-/// ViewModel managing portfolio filtering, fuzzy search, theme, and links.
+/// ViewModel managing filtering, sorting, fuzzy search, theme, and links.
 class PortfolioViewModel extends ChangeNotifier {
   final PortfolioCatalogRepository _repository;
   final ExternalLinkGateway _linkGateway;
@@ -23,6 +25,7 @@ class PortfolioViewModel extends ChangeNotifier {
   PortfolioSnapshot _snapshot;
   PortfolioSectionTab _activeTab = PortfolioSectionTab.projects;
   ProjectCategory _selectedCategory = ProjectCategory.all;
+  ProjectSortMode _sortMode = ProjectSortMode.lastUpdated;
   String _searchQuery = '';
   ThemeMode _themeMode;
 
@@ -43,6 +46,9 @@ class PortfolioViewModel extends ChangeNotifier {
   /// Currently active project filter category.
   ProjectCategory get selectedCategory => _selectedCategory;
 
+  /// Active sort strategy applied to visible project cards.
+  ProjectSortMode get sortMode => _sortMode;
+
   /// Active fuzzy search text entered by the visitor.
   String get searchQuery => _searchQuery;
 
@@ -52,7 +58,7 @@ class PortfolioViewModel extends ChangeNotifier {
   /// Active theme mode (`system`, `light`, or `dark`).
   ThemeMode get themeMode => _themeMode;
 
-  /// Projects matching both [selectedCategory] and [searchQuery].
+  /// Projects matching [selectedCategory] ordered by [searchQuery] or [sortMode].
   List<ProjectEntry> get visibleProjects {
     final List<ProjectEntry> scoped = _selectedCategory == ProjectCategory.all
         ? _snapshot.projects
@@ -62,11 +68,31 @@ class PortfolioViewModel extends ChangeNotifier {
                     entry.matchesCategory(_selectedCategory),
               )
               .toList(growable: false);
-    return FuzzySearchEngine.filterAndRank<ProjectEntry>(
-      query: _searchQuery,
-      items: scoped,
-      fieldExtractor: _projectFields,
-    );
+    if (hasSearchQuery) {
+      return FuzzySearchEngine.filterAndRank<ProjectEntry>(
+        query: _searchQuery,
+        items: scoped,
+        fieldExtractor: _projectFields,
+      );
+    }
+    return _sortProjects(scoped);
+  }
+
+  List<ProjectEntry> _sortProjects(List<ProjectEntry> items) {
+    final List<ProjectEntry> sorted = List<ProjectEntry>.of(items);
+    sorted.sort((ProjectEntry a, ProjectEntry b) {
+      if (_sortMode == ProjectSortMode.lastUpdated) {
+        final int dateCmp = b.lastUpdatedSortKey.compareTo(
+          a.lastUpdatedSortKey,
+        );
+        return dateCmp != 0 ? dateCmp : a.impactRank.compareTo(b.impactRank);
+      }
+      final int impactCmp = a.impactRank.compareTo(b.impactRank);
+      return impactCmp != 0
+          ? impactCmp
+          : b.lastUpdatedSortKey.compareTo(a.lastUpdatedSortKey);
+    });
+    return sorted;
   }
 
   /// Career and academic milestones matching [searchQuery].
@@ -135,12 +161,34 @@ class PortfolioViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Resets active tab, filter, and search query back to portfolio home.
+  void resetToHome() {
+    if (_activeTab == PortfolioSectionTab.projects &&
+        _selectedCategory == ProjectCategory.all &&
+        _searchQuery.isEmpty) {
+      return;
+    }
+    _activeTab = PortfolioSectionTab.projects;
+    _selectedCategory = ProjectCategory.all;
+    _searchQuery = '';
+    notifyListeners();
+  }
+
   /// Updates the active project filter to [category] and notifies listeners.
   void selectCategory(ProjectCategory category) {
     if (_selectedCategory == category) {
       return;
     }
     _selectedCategory = category;
+    notifyListeners();
+  }
+
+  /// Updates the active project [sortMode] and notifies listeners.
+  void setSortMode(ProjectSortMode mode) {
+    if (_sortMode == mode) {
+      return;
+    }
+    _sortMode = mode;
     notifyListeners();
   }
 
@@ -207,6 +255,7 @@ class PortfolioViewModel extends ChangeNotifier {
     project.title,
     ...project.tags,
     project.platformLabel,
+    project.lastUpdatedLabel,
     project.summary,
   ];
 
@@ -216,7 +265,8 @@ class PortfolioViewModel extends ChangeNotifier {
     if (milestone.officialTitle != null) milestone.officialTitle!,
     milestone.periodLabel,
     milestone.summary,
-    ...milestone.highlights,
+    for (final String bullet in milestone.highlights)
+      HighlightedTextParser.stripMarkers(bullet),
   ];
 
   static List<String> _achievementFields(OrgAchievement achievement) =>
@@ -225,7 +275,7 @@ class PortfolioViewModel extends ChangeNotifier {
         achievement.metric,
         achievement.categoryTag,
         achievement.organization,
-        achievement.impact,
+        HighlightedTextParser.stripMarkers(achievement.impact),
       ];
 
   static List<String> _skillCategoryFields(SkillCategoryGroup group) =>

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../../domain/models/org_achievement.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
+import '../../../../core/widgets/highlighted_text.dart';
 import '../../../../core/widgets/max_width_section.dart';
 import '../../view_models/portfolio_view_model.dart';
 
@@ -144,8 +145,8 @@ class _AchievementCard extends StatelessWidget {
                     ?.copyWith(color: colors.inkPrimary),
               ),
               const SizedBox(height: 6),
-              Text(
-                achievement.impact,
+              HighlightedText(
+                text: achievement.impact,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],

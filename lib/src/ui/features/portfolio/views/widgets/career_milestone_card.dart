@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../../../../domain/models/career_milestone.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
+import '../../../../core/widgets/highlighted_text.dart';
 import '../../view_models/portfolio_view_model.dart';
 
 /// Minimalistic card displaying a single career role or academic degree.
@@ -60,6 +61,8 @@ class _CareerMilestoneCardState extends State<CareerMilestoneCard> {
     final PortfolioTextStyles styles = widget.styles;
     final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
     final bool isWork = milestone.kind == CareerMilestoneKind.work;
+    final bool isCompact = MediaQuery.sizeOf(context).width < 420;
+    final double cardPadding = isCompact ? 14.0 : 20.0;
     final Color trackAccent = isWork ? colors.accent : colors.accentSecondary;
 
     final int totalBullets = milestone.highlights.length;
@@ -86,7 +89,7 @@ class _CareerMilestoneCardState extends State<CareerMilestoneCard> {
                 Container(width: 4, color: trackAccent),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.all(20),
+                    padding: EdgeInsets.all(cardPadding),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
@@ -137,7 +140,16 @@ class _CareerMilestoneCardState extends State<CareerMilestoneCard> {
                                   Icons.open_in_new_rounded,
                                   size: 14,
                                 ),
-                                label: Text(milestone.organization),
+                                label: ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: isCompact ? 150 : 280,
+                                  ),
+                                  child: Text(
+                                    milestone.organization,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: colors.inkPrimary,
                                   backgroundColor: colors.surfaceMuted,
@@ -227,13 +239,16 @@ class _MilestoneHeaderRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isCompact = MediaQuery.sizeOf(context).width < 420;
+    final double logoSize = isCompact ? 40.0 : 48.0;
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Container(
-          width: 48,
-          height: 48,
-          padding: const EdgeInsets.all(6),
+          width: logoSize,
+          height: logoSize,
+          padding: EdgeInsets.all(isCompact ? 5 : 6),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
@@ -331,7 +346,10 @@ class _BulletLine extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+            child: HighlightedText(
+              text: text,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
           ),
         ],
       ),

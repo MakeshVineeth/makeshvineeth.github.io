@@ -12,17 +12,17 @@ All application source lives under `lib/src/`:
   - `security/url_security_policy.dart`: Pure-Dart URI allowlist (`parseAllowedUri`).
   - `diagnostics/app_diagnostics.dart`: `kDebugMode`-guarded logging (`logDebug`, `logWarning`).
 - `lib/src/domain/`:
-  - `models/`: Immutable domain entities (`ProjectCategory`, `ProjectEntry`, `SocialLink`, `PortfolioSnapshot`, `sealed LaunchOutcome`) using Dart 3.13+ primary/concise constructors.
+  - `models/`: Immutable domain entities (`ProjectCategory`, `ProjectEntry`, `ProjectSortMode`, `ReleaseMetadata`, `HighlightedSpan`, `CareerMilestone`, `OrgAchievement`, `SkillCategoryGroup`, `CertificationEntry`, `SocialLink`, `PortfolioSnapshot`, `sealed LaunchOutcome`) using Dart 3.13+ primary/concise constructors.
   - `repositories/`: `PortfolioCatalogRepository` interface.
-  - `services/`: `ExternalLinkGateway` interface.
+  - `services/`: `ExternalLinkGateway` interface, `FuzzySearchEngine`, and `HighlightedTextParser`.
   - **Isolation Rule**: `domain/` and `core/security/` MUST NEVER import `package:flutter/*`, `package:material_ui/*`, `dart:ui`, `dart:html`, `package:web/*`, or platform plugins (enforced by `test/architecture/layer_isolation_test.dart`).
 - `lib/src/data/`:
   - `repositories/curated_portfolio_repository.dart`: Curated static data source.
   - `services/url_launcher_gateway.dart`: `url_launcher` wrapper returning `LaunchOutcome`.
 - `lib/src/ui/`:
-  - `core/theme/`: `PortfolioColors` (`ThemeExtension`), `PortfolioTypography` (`google_fonts`: `Plus Jakarta Sans`, `Inter`, `JetBrains Mono`), `PortfolioTheme`.
-  - `core/widgets/`: `MaxWidthSection`, `EntranceFadeSlide`, `TypewriterTagline`, and `@Preview` definitions in `previews.dart`.
-  - `features/portfolio/view_models/portfolio_view_model.dart`: `ChangeNotifier` managing category filter, theme mode, and outbound links.
+  - `core/theme/`: `PortfolioColors` (`ThemeExtension`), `PortfolioTypography` (`google_fonts`: `Google Sans`), `PortfolioTheme`.
+  - `core/widgets/`: `MaxWidthSection`, `EntranceFadeSlide`, `TypewriterTagline`, `SmoothAssetImage`, `HighlightedText`, `SmoothWheelScrollWrapper`, `ScrollJumpControls`, and `@Preview` definitions in `previews.dart`.
+  - `features/portfolio/view_models/portfolio_view_model.dart`: `ChangeNotifier` managing category filtering, sorting, fuzzy search, theme mode, and outbound links.
   - `features/portfolio/views/`: `PortfolioHomeView` and modular section/card widgets.
 
 ## Code Quality, Naming & Documentation
@@ -53,6 +53,8 @@ All application source lives under `lib/src/`:
 - Project skills live in `.agents/skills/`:
   - `.agents/skills/conventional-commits/SKILL.md`
   - `.agents/skills/pii-scan/SKILL.md`
+  - `.agents/skills/update-release-status/SKILL.md`
+  - `.agents/skills/add-project/SKILL.md`
 
 ## Verification Commands
 

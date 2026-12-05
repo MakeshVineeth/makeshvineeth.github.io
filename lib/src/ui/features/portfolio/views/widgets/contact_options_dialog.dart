@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../domain/models/release_metadata.dart';
 import '../../../../../domain/models/social_link.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
@@ -84,6 +85,16 @@ class _ContactOptionsDialogState extends State<ContactOptionsDialog> {
         channels.add(channel);
       }
     }
+    final ReleaseMetadata meta = widget.viewModel.snapshot.releaseMetadata;
+    channels.add(
+      _ContactChannel(
+        id: 'resume',
+        title: 'Resume (PDF)',
+        subtitle: '${meta.resumeFileName} · Updated ${meta.resumeUpdatedLabel}',
+        url: meta.resumeDownloadUrl,
+        icon: Icons.download_rounded,
+      ),
+    );
     return channels;
   }
 

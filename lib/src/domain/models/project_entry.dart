@@ -36,6 +36,15 @@ class ProjectEntry {
   /// Whether this project is highlighted as featured.
   final bool isFeatured;
 
+  /// Human-readable release or commit date shown on the card footer.
+  final String lastUpdatedLabel;
+
+  /// Numeric `YYYYMMDD` sort key paired with [lastUpdatedLabel].
+  final int lastUpdatedSortKey;
+
+  /// Ascending priority rank used when sorting by impact (`1` is highest).
+  final int impactRank;
+
   /// Real light-theme screenshots ordered for the gallery and card cover.
   final List<ProjectScreenshot> lightScreenshots;
 
@@ -52,6 +61,9 @@ class ProjectEntry {
     required this.categories,
     required this.tags,
     required this.platformLabel,
+    required this.lastUpdatedLabel,
+    required this.lastUpdatedSortKey,
+    required this.impactRank,
     this.secondaryUrl,
     this.secondaryLabel,
     this.isFeatured = false,

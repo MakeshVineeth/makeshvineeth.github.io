@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../domain/models/career_milestone.dart';
 import '../../../../../domain/models/portfolio_snapshot.dart';
+import '../../../../../domain/models/release_metadata.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/max_width_section.dart';
@@ -11,8 +14,11 @@ import 'split_career_timeline.dart';
 
 /// Section presenting Vineeth Makesh's career and education timeline.
 class CareerTimelineSection extends StatelessWidget {
+  /// Scroll controller driving the timeline progression indicator.
+  final ScrollController? scrollController;
+
   /// Creates a [CareerTimelineSection].
-  const new({super.key});
+  const new({this.scrollController, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +48,7 @@ class CareerTimelineSection extends StatelessWidget {
             ),
             const SizedBox(height: 28),
             Text(
-              'CAREER & EDUCATION · 2017 – PRESENT',
+              'CAREER & EDUCATION · ${snapshot.careerStartYear} – PRESENT',
               style: styles.monoKicker,
             ),
             const SizedBox(height: 8),
@@ -59,6 +65,7 @@ class CareerTimelineSection extends StatelessWidget {
             else
               SplitCareerTimeline(
                 milestones: milestones,
+                scrollController: scrollController,
                 expandHighlightsByDefault: hasSearchQuery,
                 colors: colors,
                 styles: styles,
@@ -84,6 +91,9 @@ class _ExperienceHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double width = MediaQuery.sizeOf(context).width;
+    final ReleaseMetadata meta = snapshot.releaseMetadata;
+    final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
+
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surface,
@@ -113,7 +123,7 @@ class _ExperienceHeader extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'SOFTWARE ENGINEERING TIMELINE · 2017 – 2026',
+                'SOFTWARE ENGINEERING TIMELINE · ${snapshot.careerStartYear} – ${snapshot.careerEndYear}',
                 style: styles.monoEyebrow,
               ),
             ),
@@ -135,6 +145,46 @@ class _ExperienceHeader extends StatelessWidget {
                 snapshot.careerSummary,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
+            ),
+            const SizedBox(height: 20),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                Semantics(
+                  hint: 'Downloads latest PDF resume from Google Drive',
+                  child: FilledButton.icon(
+                    key: const ValueKey<String>('experience-download-resume'),
+                    onPressed: () => unawaited(
+                      viewModel.openExternalLink(meta.resumeDownloadUrl),
+                    ),
+                    icon: const Icon(Icons.download_rounded, size: 18),
+                    label: const Text('Download Resume'),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                  ),
+                ),
+                Semantics(
+                  hint: 'Opens PDF resume in Google Drive viewer',
+                  child: OutlinedButton.icon(
+                    key: const ValueKey<String>('experience-view-resume'),
+                    onPressed: () => unawaited(
+                      viewModel.openExternalLink(meta.resumeViewUrl),
+                    ),
+                    icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                    label: const Text('View PDF'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                  ),
+                ),
+                Text(
+                  'Resume updated ${meta.resumeUpdatedLabel} · ${snapshot.workRoleCount} Roles',
+                  style: styles.monoTag.copyWith(color: colors.inkSecondary),
+                ),
+              ],
             ),
           ],
         ),

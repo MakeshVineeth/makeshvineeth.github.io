@@ -575,49 +575,82 @@ class _CardFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Expanded(
-          child: ExcludeSemantics(
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: project.tags
-                  .take(maxTags)
-                  .map(
-                    (String tag) =>
-                        _TagChip(tag: tag, colors: colors, tagStyle: tagStyle),
-                  )
-                  .toList(growable: false),
-            ),
-          ),
-        ),
-        if (project.hasSecondaryLink && onSecondaryTap != null) ...<Widget>[
-          const SizedBox(width: 8),
-          Semantics(
-            hint: 'Opens ${project.secondaryLabel} link',
-            child: OutlinedButton(
-              key: ValueKey<String>('secondary-link-${project.id}'),
-              onPressed: onSecondaryTap,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: colors.accent,
-                side: BorderSide(color: colors.accent.withValues(alpha: 0.35)),
-                minimumSize: const Size(48, 40),
-                tapTargetSize: MaterialTapTargetSize.padded,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: <Widget>[
+            Expanded(
+              child: ExcludeSemantics(
+                child: Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: project.tags
+                      .take(maxTags)
+                      .map(
+                        (String tag) => _TagChip(
+                          tag: tag,
+                          colors: colors,
+                          tagStyle: tagStyle,
+                        ),
+                      )
+                      .toList(growable: false),
                 ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                textStyle: tagStyle.copyWith(fontWeight: FontWeight.w600),
               ),
-              child: Text(project.secondaryLabel!),
             ),
-          ),
-        ],
+            if (project.hasSecondaryLink && onSecondaryTap != null) ...<Widget>[
+              const SizedBox(width: 8),
+              Semantics(
+                hint: 'Opens ${project.secondaryLabel} link',
+                child: OutlinedButton(
+                  key: ValueKey<String>('secondary-link-${project.id}'),
+                  onPressed: onSecondaryTap,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: colors.accent,
+                    side: BorderSide(
+                      color: colors.accent.withValues(alpha: 0.35),
+                    ),
+                    minimumSize: const Size(48, 40),
+                    tapTargetSize: MaterialTapTargetSize.padded,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    textStyle: tagStyle.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                  child: Text(project.secondaryLabel!),
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            ExcludeSemantics(
+              child: Icon(
+                Icons.schedule_rounded,
+                size: 12,
+                color: colors.inkSecondary,
+              ),
+            ),
+            const SizedBox(width: 5),
+            Flexible(
+              child: Text(
+                'Updated ${project.lastUpdatedLabel}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: tagStyle.copyWith(color: colors.inkSecondary),
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }

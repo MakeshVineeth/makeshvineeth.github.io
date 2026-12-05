@@ -4,6 +4,7 @@ import 'package:makesh_gitpage/src/domain/models/launch_outcome.dart';
 import 'package:makesh_gitpage/src/domain/models/portfolio_section_tab.dart';
 import 'package:makesh_gitpage/src/domain/models/project_category.dart';
 import 'package:makesh_gitpage/src/domain/models/project_entry.dart';
+import 'package:makesh_gitpage/src/domain/models/project_sort_mode.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/view_models/portfolio_view_model.dart';
 import 'package:material_ui/material_ui.dart';
@@ -132,6 +133,28 @@ void main() {
       expect(viewModel.hasSearchQuery, isFalse);
       expect(viewModel.visibleProjects.length, 7);
     });
+
+    test(
+      'sorts projects by latest update and impact, and resets home state',
+      () {
+        expect(viewModel.sortMode, ProjectSortMode.lastUpdated);
+        expect(viewModel.visibleProjects.first.id, 'sccl-logging');
+        expect(viewModel.visibleProjects.last.id, 'fluent-pad');
+
+        viewModel.setSortMode(ProjectSortMode.impact);
+        expect(viewModel.sortMode, ProjectSortMode.impact);
+        expect(viewModel.visibleProjects.first.id, 'contourgen');
+
+        viewModel.selectTab(PortfolioSectionTab.skills);
+        viewModel.selectCategory(ProjectCategory.utilities);
+        viewModel.setSearchQuery('flutter');
+        viewModel.resetToHome();
+
+        expect(viewModel.activeTab, PortfolioSectionTab.projects);
+        expect(viewModel.selectedCategory, ProjectCategory.all);
+        expect(viewModel.searchQuery, isEmpty);
+      },
+    );
 
     test('reloadPortfolio notifies listeners', () {
       int count = 0;

@@ -22,12 +22,31 @@ void main() {
       expect(snapshot.brandName, 'MakeshTech');
       expect(snapshot.engineerName, 'Vineeth Makesh');
       expect(snapshot.projects.length, 7);
+      expect(snapshot.playStoreAppCount, 6);
+      expect(snapshot.workRoleCount, 4);
+      expect(snapshot.careerStartYear, 2017);
       expect(snapshot.careerMilestones.length, 6);
       expect(snapshot.orgAchievements.length, 8);
       expect(snapshot.skillCategories.length, 9);
       expect(snapshot.certifications.length, 3);
       expect(snapshot.socialLinks.length, 7);
       expect(File('assets/logos/makeshtech-logo.png').existsSync(), isTrue);
+
+      expect(snapshot.releaseMetadata.siteVersion, '9.0.0');
+      expect(snapshot.releaseMetadata.siteUpdatedLabel, isNotEmpty);
+      expect(snapshot.releaseMetadata.resumeUpdatedLabel, isNotEmpty);
+      expect(
+        UrlSecurityPolicy.parseAllowedUri(
+          snapshot.releaseMetadata.resumeViewUrl,
+        ),
+        isNotNull,
+      );
+      expect(
+        UrlSecurityPolicy.parseAllowedUri(
+          snapshot.releaseMetadata.resumeDownloadUrl,
+        ),
+        isNotNull,
+      );
 
       expect(
         snapshot.careerMilestones.any(
@@ -89,6 +108,13 @@ void main() {
       expect(snapshot.socialLinks.last.isNavigable, isFalse);
 
       for (final ProjectEntry project in snapshot.projects) {
+        expect(project.lastUpdatedLabel, isNotEmpty, reason: project.id);
+        expect(
+          project.lastUpdatedSortKey,
+          greaterThan(20200101),
+          reason: project.id,
+        );
+        expect(project.impactRank, greaterThan(0), reason: project.id);
         expect(project.allScreenshots, isNotEmpty, reason: project.id);
         expect(
           project.hasScreenshotsForBrightness(isDark: true),

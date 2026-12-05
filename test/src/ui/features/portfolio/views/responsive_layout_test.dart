@@ -72,6 +72,16 @@ void main() {
             await tester.tap(find.byKey(ValueKey<String>(expKey)));
             await tester.pumpAndSettle();
             expect(find.text('Vineeth Makesh'), findsOneWidget);
+            if (size.width < 820) {
+              expect(
+                find.byKey(
+                  const ValueKey<String>(
+                    'mobile-timeline-node-saxo-senior-associate',
+                  ),
+                ),
+                findsOneWidget,
+              );
+            }
 
             final String skillsKey = size.width >= 680
                 ? 'nav-tab-skills'

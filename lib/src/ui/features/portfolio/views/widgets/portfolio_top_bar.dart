@@ -8,6 +8,9 @@ import '../../view_models/portfolio_view_model.dart';
 
 /// Sticky top navigation bar with brand identity, section tabs, and theme menu.
 class PortfolioTopBar extends StatelessWidget {
+  /// Callback triggered when the user taps the brand logo or name to return home.
+  final VoidCallback onBrandTap;
+
   /// Callback triggered when the user selects a primary section [tab].
   final ValueChanged<PortfolioSectionTab> onSelectTab;
 
@@ -16,6 +19,7 @@ class PortfolioTopBar extends StatelessWidget {
 
   /// Creates a [PortfolioTopBar].
   const new({
+    required this.onBrandTap,
     required this.onSelectTab,
     required this.onContactPressed,
     super.key,
@@ -49,7 +53,14 @@ class PortfolioTopBar extends StatelessWidget {
         child: Row(
           children: <Widget>[
             Expanded(
-              child: _BrandBadge(brandName: brandName, colors: colors),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: _BrandBadge(
+                  brandName: brandName,
+                  colors: colors,
+                  onTap: onBrandTap,
+                ),
+              ),
             ),
             if (showInlineTabs) ...<Widget>[
               _TopTabBar(
@@ -243,43 +254,66 @@ class _ThemeModeMenuButton extends StatelessWidget {
 class _BrandBadge extends StatelessWidget {
   final String brandName;
   final PortfolioColors colors;
+  final VoidCallback onTap;
 
-  const new({required this.brandName, required this.colors});
+  const new({
+    required this.brandName,
+    required this.colors,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        ExcludeSemantics(
-          child: Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(9),
-              border: Border.all(color: colors.border),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(
-                'assets/logos/makeshtech-logo.png',
-                fit: BoxFit.cover,
+    return Semantics(
+      button: true,
+      label: 'Go to $brandName Hub home',
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          key: const ValueKey<String>('nav-brand-home'),
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  ExcludeSemantics(
+                    child: Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(9),
+                        border: Border.all(color: colors.border),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.asset(
+                          'assets/logos/makeshtech-logo.png',
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Text(
+                      brandName,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colors.inkPrimary,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
         ),
-        const SizedBox(width: 10),
-        Flexible(
-          child: Text(
-            brandName,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: colors.inkPrimary,
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../../domain/models/portfolio_snapshot.dart';
 import '../../../../../domain/models/project_category.dart';
-import '../../../../../domain/models/project_entry.dart';
+import '../../../../../domain/models/release_metadata.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/entrance_fade_slide.dart';
@@ -28,9 +28,8 @@ class PortfolioHeroSection extends StatelessWidget {
     final PortfolioSnapshot snapshot = context.select(
       (PortfolioViewModel vm) => vm.snapshot,
     );
-    final int playStoreCount = snapshot.projects
-        .where((ProjectEntry entry) => entry.platformLabel == 'Play Store')
-        .length;
+    final ReleaseMetadata meta = snapshot.releaseMetadata;
+    final int playStoreCount = snapshot.playStoreAppCount;
     final int openSourceCount = context.select(
       (PortfolioViewModel vm) =>
           vm.countProjectsInCategory(ProjectCategory.openSource),
@@ -122,6 +121,19 @@ class PortfolioHeroSection extends StatelessWidget {
                           label: const Text('Explore Projects'),
                         ),
                         Semantics(
+                          hint: 'Downloads latest PDF resume',
+                          child: OutlinedButton.icon(
+                            key: const ValueKey<String>('hero-download-resume'),
+                            onPressed: () => unawaited(
+                              context
+                                  .read<PortfolioViewModel>()
+                                  .openExternalLink(meta.resumeDownloadUrl),
+                            ),
+                            icon: const Icon(Icons.download_rounded, size: 18),
+                            label: const Text('Download Resume'),
+                          ),
+                        ),
+                        Semantics(
                           hint: 'Opens Google Play developer catalog',
                           child: OutlinedButton.icon(
                             onPressed: () => unawaited(
@@ -137,7 +149,39 @@ class PortfolioHeroSection extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 16),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: <Widget>[
+                        Icon(
+                          Icons.verified_outlined,
+                          size: 15,
+                          color: colors.accent,
+                        ),
+                        Text(
+                          'Site updated ${meta.siteUpdatedLabel} (v${meta.siteVersion})',
+                          style: monoStyles.monoTag.copyWith(
+                            color: colors.inkSecondary,
+                          ),
+                        ),
+                        Text(
+                          '·',
+                          style: monoStyles.monoTag.copyWith(
+                            color: colors.inkSecondary,
+                          ),
+                        ),
+                        Text(
+                          'Resume updated ${meta.resumeUpdatedLabel}',
+                          style: monoStyles.monoTag.copyWith(
+                            color: colors.accent,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 22),
                     Divider(height: 1, color: colors.border),
                     const SizedBox(height: 20),
                     Wrap(
@@ -150,13 +194,18 @@ class PortfolioHeroSection extends StatelessWidget {
                           valueStyle: monoStyles.monoMetric,
                         ),
                         _HeroMetric(
-                          value: '$openSourceCount Open Source',
+                          value: '$openSourceCount Open-Source',
                           label: 'Public on GitHub',
                           valueStyle: monoStyles.monoMetric,
                         ),
                         _HeroMetric(
-                          value: 'Flutter & .NET',
-                          label: 'Android, Web & Desktop',
+                          value: '${snapshot.orgAchievements.length} Outcomes',
+                          label: 'Enterprise FinTech Impact',
+                          valueStyle: monoStyles.monoMetric,
+                        ),
+                        _HeroMetric(
+                          value: '${snapshot.certifications.length} Certs',
+                          label: 'Verified Credentials',
                           valueStyle: monoStyles.monoMetric,
                         ),
                       ],

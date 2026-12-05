@@ -76,6 +76,9 @@ Widget previewFeaturedProjectCard() {
               'https://makeshvineeth.github.io/ranked_positional_weight_method',
           secondaryLabel: 'Web App',
           isFeatured: true,
+          lastUpdatedLabel: 'Nov 24, 2026',
+          lastUpdatedSortKey: 20261124,
+          impactRank: 5,
           lightScreenshots: <ProjectScreenshot>[
             ProjectScreenshot(
               assetPath: 'assets/screenshots/rpw-light-01.webp',
