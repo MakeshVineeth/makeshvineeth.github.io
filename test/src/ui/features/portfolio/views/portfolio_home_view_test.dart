@@ -24,7 +24,7 @@ void main() {
     testWidgets(
       'renders hero, 7 flagship projects, category filters, secondary links, and a11y guidelines',
       (WidgetTester tester) async {
-        tester.view.physicalSize = const Size(1280, 900);
+        tester.view.physicalSize = const Size(1280, 1000);
         tester.view.devicePixelRatio = 1.0;
         addTearDown(tester.view.reset);
 
@@ -32,7 +32,7 @@ void main() {
         await tester.pumpWidget(
           MediaQuery(
             data: const MediaQueryData(
-              size: Size(1280, 900),
+              size: Size(1280, 1000),
               disableAnimations: true,
             ),
             child: PortfolioApp(linkGateway: spyGateway),
@@ -86,13 +86,88 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('ContourGen: Survey Contour Map'), findsOneWidget);
 
-        // Toggle dark theme
-        expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
-        await tester.tap(find.byIcon(Icons.dark_mode_rounded));
+        // Default System theme follows test light brightness:
+        // RPW shows real light screenshots, while dark-only ContourGen omits a preview.
+        expect(find.byIcon(Icons.brightness_auto_rounded), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey<String>('preview-screenshots-contourgen')),
+          findsNothing,
+        );
+        await tester.ensureVisible(
+          find.byKey(
+            const ValueKey<String>('preview-screenshots-rpw-line-balancing'),
+          ),
+        );
         await tester.pumpAndSettle();
-        expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
+        await tester.tap(
+          find.byKey(
+            const ValueKey<String>('preview-screenshots-rpw-line-balancing'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            'Two-pane tablet view for inputs and balanced workstations',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('1 / 3'), findsOneWidget);
 
-        // Tap primary Play Store card link
+        await tester.tap(
+          find.byKey(const ValueKey<String>('gallery-next-button')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('2 / 3'), findsOneWidget);
+        expect(
+          find.text('Offline help guide and RPW engineering definitions'),
+          findsOneWidget,
+        );
+
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('gallery-close-button')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('2 / 3'), findsNothing);
+
+        // Switch via 3-state menu to Dark theme: dark ContourGen screenshots appear
+        await tester.tap(
+          find.byKey(const ValueKey<String>('theme-mode-button')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey<String>('theme-mode-dark')));
+        await tester.pumpAndSettle();
+        expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey<String>('preview-screenshots-contourgen')),
+          findsOneWidget,
+        );
+
+        await tester.ensureVisible(
+          find.byKey(const ValueKey<String>('preview-screenshots-contourgen')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('preview-screenshots-contourgen')),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            'Interactive TIN & contour canvas with borehole elevations',
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('1 / 3'), findsOneWidget);
+        await tester.tap(
+          find.byKey(const ValueKey<String>('gallery-close-button')),
+        );
+        await tester.pumpAndSettle();
+
+        // Tap primary Play Store card link (Dark mode keeps footer aligned with 2026)
         final Finder contourCard = find.byKey(
           const ValueKey<String>('project-card-contourgen'),
         );
@@ -115,12 +190,10 @@ void main() {
           'https://github.com/MakeshVineeth/survey-contour-generator',
         );
 
-        // Scroll to footer and tap Contact Us (copyright notice stays passive)
-        await tester.scrollUntilVisible(
-          find.text('Contact Us'),
-          400,
-          scrollable: scrollable,
-        );
+        // Scroll cleanly to the footer bottom and tap Contact Us (copyright stays passive)
+        await tester.drag(scrollable, const Offset(0, -1400));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Contact Us'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Contact Us'));
         await tester.pump();
@@ -129,18 +202,14 @@ void main() {
           'mailto:makeshvineeth9@gmail.com',
         );
 
-        await tester.scrollUntilVisible(
-          find.text('© 2025 MakeshTech Inc.'),
-          200,
-          scrollable: scrollable,
-        );
+        await tester.ensureVisible(find.text('© 2026 MakeshTech Inc.'));
         await tester.pumpAndSettle();
         final int launchedBeforeCopyright = spyGateway.launched.length;
-        await tester.tap(find.text('© 2025 MakeshTech Inc.'));
+        await tester.tap(find.text('© 2026 MakeshTech Inc.'));
         await tester.pump();
         expect(spyGateway.launched.length, launchedBeforeCopyright);
 
-        // WCAG accessibility guidelines
+        // WCAG accessibility guidelines across visible showcase cards & footer
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));

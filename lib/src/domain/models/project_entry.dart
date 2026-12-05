@@ -1,4 +1,5 @@
 import 'project_category.dart';
+import 'project_screenshot.dart';
 
 /// Immutable domain entity describing a curated engineering project.
 class ProjectEntry {
@@ -35,6 +36,12 @@ class ProjectEntry {
   /// Whether this project is highlighted as featured.
   final bool isFeatured;
 
+  /// Real light-theme screenshots ordered for the gallery and card cover.
+  final List<ProjectScreenshot> lightScreenshots;
+
+  /// Real dark-theme screenshots ordered for the gallery and card cover.
+  final List<ProjectScreenshot> darkScreenshots;
+
   /// Creates an immutable [ProjectEntry].
   const new({
     required this.id,
@@ -48,6 +55,8 @@ class ProjectEntry {
     this.secondaryUrl,
     this.secondaryLabel,
     this.isFeatured = false,
+    this.lightScreenshots = const <ProjectScreenshot>[],
+    this.darkScreenshots = const <ProjectScreenshot>[],
   });
 
   /// Whether this project belongs to [category].
@@ -57,4 +66,18 @@ class ProjectEntry {
 
   /// Whether a valid secondary link target and label are present.
   bool get hasSecondaryLink => secondaryUrl != null && secondaryLabel != null;
+
+  /// Real screenshots matching the active [isDark] brightness.
+  List<ProjectScreenshot> screenshotsForBrightness({required bool isDark}) =>
+      isDark ? darkScreenshots : lightScreenshots;
+
+  /// Whether real screenshots exist for the active [isDark] brightness.
+  bool hasScreenshotsForBrightness({required bool isDark}) =>
+      screenshotsForBrightness(isDark: isDark).isNotEmpty;
+
+  /// Combined list of all bundled light and dark screenshots.
+  List<ProjectScreenshot> get allScreenshots => <ProjectScreenshot>[
+    ...lightScreenshots,
+    ...darkScreenshots,
+  ];
 }

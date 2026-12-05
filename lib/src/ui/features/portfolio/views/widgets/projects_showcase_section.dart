@@ -11,6 +11,7 @@ import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/max_width_section.dart';
 import '../../view_models/portfolio_view_model.dart';
 import 'portfolio_project_card.dart';
+import 'project_screenshot_gallery_dialog.dart';
 
 /// Header and category filter chips positioned above [ProjectsShowcaseSliver].
 class ProjectsShowcaseHeader extends StatelessWidget {
@@ -105,7 +106,14 @@ class ProjectsShowcaseSliver extends StatelessWidget {
           );
         }
 
-        final double cellExtent = (324.0 * textScale).clamp(324.0, 560.0);
+        final bool isDark = Theme.of(context).brightness == Brightness.dark;
+        final bool anyVisibleHasScreenshots = projects.any(
+          (ProjectEntry p) => p.hasScreenshotsForBrightness(isDark: isDark),
+        );
+        final double baseExtent = (332.0 * textScale).clamp(332.0, 560.0);
+        final double cellExtent = anyVisibleHasScreenshots
+            ? 172.0 + baseExtent
+            : baseExtent;
 
         return SliverPadding(
           padding: EdgeInsets.fromLTRB(sidePadding, 0, sidePadding, 56),
@@ -119,7 +127,12 @@ class ProjectsShowcaseSliver extends StatelessWidget {
               mainAxisExtent: cellExtent,
             ),
             itemBuilder: (BuildContext context, int index) {
-              return _buildCard(context, projects[index], boundedHeight: true);
+              return _buildCard(
+                context,
+                projects[index],
+                boundedHeight: true,
+                isDark: isDark,
+              );
             },
           ),
         );
@@ -131,8 +144,15 @@ class ProjectsShowcaseSliver extends StatelessWidget {
     BuildContext context,
     ProjectEntry project, {
     required bool boundedHeight,
+    bool? isDark,
   }) {
     final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
+    final bool effectiveDark =
+        isDark ?? (Theme.of(context).brightness == Brightness.dark);
+    final bool hasScreenshots = project.hasScreenshotsForBrightness(
+      isDark: effectiveDark,
+    );
+
     return PortfolioProjectCard(
       key: ValueKey<String>('project-card-${project.id}'),
       project: project,
@@ -140,6 +160,16 @@ class ProjectsShowcaseSliver extends StatelessWidget {
       onTap: () => unawaited(viewModel.openExternalLink(project.url)),
       onSecondaryTap: project.hasSecondaryLink
           ? () => unawaited(viewModel.openExternalLink(project.secondaryUrl!))
+          : null,
+      onPreviewTap: hasScreenshots
+          ? () => unawaited(
+              ProjectScreenshotGalleryDialog.show(
+                context,
+                project: project,
+                onOpenProject: () =>
+                    unawaited(viewModel.openExternalLink(project.url)),
+              ),
+            )
           : null,
     );
   }

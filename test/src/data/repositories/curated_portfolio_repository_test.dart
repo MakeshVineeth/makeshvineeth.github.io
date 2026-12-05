@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:makesh_gitpage/src/data/repositories/curated_portfolio_repository.dart';
 import 'package:makesh_gitpage/src/domain/models/portfolio_snapshot.dart';
 import 'package:makesh_gitpage/src/domain/models/project_category.dart';
 import 'package:makesh_gitpage/src/domain/models/project_entry.dart';
+import 'package:makesh_gitpage/src/domain/models/project_screenshot.dart';
 
 void main() {
   group('CuratedPortfolioRepository', () {
@@ -40,8 +43,39 @@ void main() {
             .length,
         6,
       );
-      expect(snapshot.socialLinks.last.label, '© 2025 MakeshTech Inc.');
+      expect(snapshot.socialLinks.last.label, '© 2026 MakeshTech Inc.');
       expect(snapshot.socialLinks.last.isNavigable, isFalse);
+
+      for (final ProjectEntry project in snapshot.projects) {
+        expect(project.allScreenshots, isNotEmpty, reason: project.id);
+        expect(
+          project.hasScreenshotsForBrightness(isDark: true),
+          isTrue,
+          reason: '${project.id} dark screenshots',
+        );
+        if (project.id == 'contourgen' || project.id == 'fluent-pad') {
+          expect(
+            project.lightScreenshots,
+            isEmpty,
+            reason: '${project.id} has no light screenshots',
+          );
+        } else {
+          expect(
+            project.lightScreenshots,
+            isNotEmpty,
+            reason: '${project.id} light screenshots',
+          );
+        }
+
+        for (final ProjectScreenshot shot in project.allScreenshots) {
+          expect(shot.caption, isNotEmpty, reason: shot.assetPath);
+          expect(
+            File(shot.assetPath).existsSync(),
+            isTrue,
+            reason: 'Missing screenshot asset ${shot.assetPath}',
+          );
+        }
+      }
     });
   });
 }

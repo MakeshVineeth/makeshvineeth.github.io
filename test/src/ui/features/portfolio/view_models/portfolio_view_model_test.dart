@@ -57,12 +57,21 @@ void main() {
       expect(viewModel.visibleProjects.length, 4);
     });
 
-    test('toggles theme mode between light and dark', () {
-      expect(viewModel.themeMode, ThemeMode.light);
-      viewModel.toggleThemeMode(Brightness.light);
+    test('defaults to system theme mode and switches across system, light, and dark', () {
+      expect(viewModel.themeMode, ThemeMode.system);
+      viewModel.setThemeMode(ThemeMode.dark);
       expect(viewModel.themeMode, ThemeMode.dark);
-      viewModel.toggleThemeMode(Brightness.dark);
+      viewModel.setThemeMode(ThemeMode.light);
       expect(viewModel.themeMode, ThemeMode.light);
+      viewModel.setThemeMode(ThemeMode.system);
+      expect(viewModel.themeMode, ThemeMode.system);
+
+      viewModel.cycleThemeMode();
+      expect(viewModel.themeMode, ThemeMode.light);
+      viewModel.cycleThemeMode();
+      expect(viewModel.themeMode, ThemeMode.dark);
+      viewModel.cycleThemeMode();
+      expect(viewModel.themeMode, ThemeMode.system);
     });
 
     test(

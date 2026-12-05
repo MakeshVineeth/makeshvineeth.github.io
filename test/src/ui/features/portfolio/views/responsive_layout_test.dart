@@ -59,12 +59,12 @@ void main() {
             expect(find.text('OUR PROJECTS'), findsOneWidget);
 
             await tester.scrollUntilVisible(
-              find.text('© 2025 MakeshTech Inc.'),
+              find.text('© 2026 MakeshTech Inc.'),
               400,
               scrollable: scrollable,
             );
             await tester.pumpAndSettle();
-            expect(find.text('© 2025 MakeshTech Inc.'), findsOneWidget);
+            expect(find.text('© 2026 MakeshTech Inc.'), findsOneWidget);
             expect(tester.takeException(), isNull);
           },
         );

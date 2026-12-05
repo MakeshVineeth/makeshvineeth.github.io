@@ -24,7 +24,7 @@ class PortfolioApp extends StatelessWidget {
   const new({
     this.repository = const CuratedPortfolioRepository(),
     this.linkGateway = const UrlLauncherGateway(),
-    this.initialThemeMode = ThemeMode.light,
+    this.initialThemeMode = ThemeMode.system,
     super.key,
   });
 

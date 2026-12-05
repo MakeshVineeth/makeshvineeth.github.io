@@ -1,0 +1,420 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../../domain/models/project_entry.dart';
+import '../../../../../domain/models/project_screenshot.dart';
+import '../../../../core/theme/portfolio_palette.dart';
+import '../../../../core/theme/portfolio_typography.dart';
+
+/// Interactive modal gallery displaying screenshots for a [ProjectEntry].
+class ProjectScreenshotGalleryDialog extends StatefulWidget {
+  /// Project whose bundled screenshots are displayed in the gallery.
+  final ProjectEntry project;
+
+  /// Callback invoked when the visitor chooses to open the live project link.
+  final VoidCallback onOpenProject;
+
+  /// Creates a [ProjectScreenshotGalleryDialog].
+  const new({required this.project, required this.onOpenProject, super.key});
+
+  /// Opens the screenshot lightbox dialog for [project].
+  static Future<void> show(
+    BuildContext context, {
+    required ProjectEntry project,
+    required VoidCallback onOpenProject,
+  }) {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return ProjectScreenshotGalleryDialog(
+          project: project,
+          onOpenProject: onOpenProject,
+        );
+      },
+    );
+  }
+
+  @override
+  State<ProjectScreenshotGalleryDialog> createState() =>
+      _ProjectScreenshotGalleryDialogState();
+}
+
+class _ProjectScreenshotGalleryDialogState
+    extends State<ProjectScreenshotGalleryDialog> {
+  final PageController _pageController = PageController();
+  int _currentIndex = 0;
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _stepPage(int delta) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final int count = widget.project
+        .screenshotsForBrightness(isDark: isDark)
+        .length;
+    if (count <= 1) {
+      return;
+    }
+    final int targetIndex = (_currentIndex + delta).clamp(0, count - 1);
+    if (targetIndex == _currentIndex) {
+      return;
+    }
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pageController.jumpToPage(targetIndex);
+      return;
+    }
+    unawaited(
+      _pageController.animateToPage(
+        targetIndex,
+        duration: const Duration(milliseconds: 240),
+        curve: Curves.easeOutCubic,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final PortfolioColors colors = PortfolioColors.of(context);
+    final PortfolioTextStyles monoStyles = PortfolioTextStyles.of(context);
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final List<ProjectScreenshot> screenshots = widget.project
+        .screenshotsForBrightness(isDark: isDark);
+    if (screenshots.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    final int safeIndex = _currentIndex.clamp(0, screenshots.length - 1);
+    final ProjectScreenshot currentShot = screenshots[safeIndex];
+    final bool hasMultiple = screenshots.length > 1;
+
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
+            _stepPage(-1),
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
+            _stepPage(1),
+        const SingleActivator(LogicalKeyboardKey.escape): () =>
+            Navigator.of(context).pop(),
+      },
+      child: Focus(
+        autofocus: true,
+        child: Dialog(
+          backgroundColor: colors.surface,
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 20,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: BorderSide(color: colors.border),
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 920, maxHeight: 740),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  _GalleryHeader(
+                    title: widget.project.title,
+                    currentIndex: safeIndex,
+                    totalCount: screenshots.length,
+                    colors: colors,
+                    counterStyle: monoStyles.monoPlatform,
+                    onClose: () => Navigator.of(context).pop(),
+                  ),
+                  const SizedBox(height: 14),
+                  Expanded(
+                    child: _GalleryViewport(
+                      pageController: _pageController,
+                      projectTitle: widget.project.title,
+                      screenshots: screenshots,
+                      currentIndex: safeIndex,
+                      hasMultiple: hasMultiple,
+                      colors: colors,
+                      onPageChanged: (int index) =>
+                          setState(() => _currentIndex = index),
+                      onPrevious: () => _stepPage(-1),
+                      onNext: () => _stepPage(1),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  _GalleryFooter(
+                    caption: currentShot.caption,
+                    currentIndex: safeIndex,
+                    totalCount: screenshots.length,
+                    platformLabel: widget.project.platformLabel,
+                    colors: colors,
+                    onOpenProject: widget.onOpenProject,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GalleryHeader extends StatelessWidget {
+  final String title;
+  final int currentIndex;
+  final int totalCount;
+  final PortfolioColors colors;
+  final TextStyle counterStyle;
+  final VoidCallback onClose;
+
+  const new({
+    required this.title,
+    required this.currentIndex,
+    required this.totalCount,
+    required this.colors,
+    required this.counterStyle,
+    required this.onClose,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(color: colors.inkPrimary),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: colors.surfaceMuted,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: colors.border),
+          ),
+          child: Text(
+            '${currentIndex + 1} / $totalCount',
+            style: counterStyle.copyWith(color: colors.inkPrimary),
+          ),
+        ),
+        const SizedBox(width: 6),
+        IconButton(
+          key: const ValueKey<String>('gallery-close-button'),
+          tooltip: 'Close screenshots',
+          onPressed: onClose,
+          icon: Icon(Icons.close_rounded, color: colors.inkPrimary),
+          style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
+        ),
+      ],
+    );
+  }
+}
+
+class _GalleryViewport extends StatelessWidget {
+  final PageController pageController;
+  final String projectTitle;
+  final List<ProjectScreenshot> screenshots;
+  final int currentIndex;
+  final bool hasMultiple;
+  final PortfolioColors colors;
+  final ValueChanged<int> onPageChanged;
+  final VoidCallback onPrevious;
+  final VoidCallback onNext;
+
+  const new({
+    required this.pageController,
+    required this.projectTitle,
+    required this.screenshots,
+    required this.currentIndex,
+    required this.hasMultiple,
+    required this.colors,
+    required this.onPageChanged,
+    required this.onPrevious,
+    required this.onNext,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.surfaceMuted,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(13),
+        child: Stack(
+          alignment: Alignment.center,
+          children: <Widget>[
+            PageView.builder(
+              controller: pageController,
+              itemCount: screenshots.length,
+              onPageChanged: onPageChanged,
+              itemBuilder: (BuildContext context, int index) {
+                final ProjectScreenshot shot = screenshots[index];
+                return Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Image.asset(
+                    shot.assetPath,
+                    fit: BoxFit.contain,
+                    gaplessPlayback: true,
+                    semanticLabel: '$projectTitle: ${shot.caption}',
+                  ),
+                );
+              },
+            ),
+            if (hasMultiple) ...<Widget>[
+              Positioned(
+                left: 10,
+                child: _GalleryNavButton(
+                  buttonKey: const ValueKey<String>('gallery-prev-button'),
+                  icon: Icons.chevron_left_rounded,
+                  tooltip: 'Previous screenshot',
+                  enabled: currentIndex > 0,
+                  colors: colors,
+                  onPressed: currentIndex > 0 ? onPrevious : null,
+                ),
+              ),
+              Positioned(
+                right: 10,
+                child: _GalleryNavButton(
+                  buttonKey: const ValueKey<String>('gallery-next-button'),
+                  icon: Icons.chevron_right_rounded,
+                  tooltip: 'Next screenshot',
+                  enabled: currentIndex < screenshots.length - 1,
+                  colors: colors,
+                  onPressed: currentIndex < screenshots.length - 1
+                      ? onNext
+                      : null,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _GalleryNavButton extends StatelessWidget {
+  final Key buttonKey;
+  final IconData icon;
+  final String tooltip;
+  final bool enabled;
+  final PortfolioColors colors;
+  final VoidCallback? onPressed;
+
+  const new({
+    required this.buttonKey,
+    required this.icon,
+    required this.tooltip,
+    required this.enabled,
+    required this.colors,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      key: buttonKey,
+      tooltip: tooltip,
+      onPressed: onPressed,
+      icon: Icon(
+        icon,
+        color: enabled
+            ? colors.inkPrimary
+            : colors.inkSecondary.withValues(alpha: 0.45),
+      ),
+      style: IconButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        backgroundColor: colors.surface.withValues(alpha: 0.92),
+        disabledBackgroundColor: colors.surface.withValues(alpha: 0.55),
+        side: BorderSide(color: colors.border),
+      ),
+    );
+  }
+}
+
+class _GalleryFooter extends StatelessWidget {
+  final String caption;
+  final int currentIndex;
+  final int totalCount;
+  final String platformLabel;
+  final PortfolioColors colors;
+  final VoidCallback onOpenProject;
+
+  const new({
+    required this.caption,
+    required this.currentIndex,
+    required this.totalCount,
+    required this.platformLabel,
+    required this.colors,
+    required this.onOpenProject,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 12,
+      runSpacing: 12,
+      children: <Widget>[
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: Text(
+            caption,
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: colors.inkSecondary),
+          ),
+        ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            if (totalCount > 1) ...<Widget>[
+              ExcludeSemantics(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: List<Widget>.generate(totalCount, (int index) {
+                    final bool active = index == currentIndex;
+                    return Container(
+                      width: active ? 18 : 7,
+                      height: 7,
+                      margin: const EdgeInsets.only(right: 6),
+                      decoration: BoxDecoration(
+                        color: active ? colors.accent : colors.borderHover,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                    );
+                  }),
+                ),
+              ),
+              const SizedBox(width: 10),
+            ],
+            FilledButton.icon(
+              onPressed: onOpenProject,
+              icon: const Icon(Icons.open_in_new_rounded, size: 17),
+              label: Text('Open on $platformLabel'),
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.accent,
+                foregroundColor: colors.surface,
+                minimumSize: const Size(48, 48),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

@@ -28,7 +28,9 @@ class PortfolioTopBar extends StatelessWidget {
     final String brandName = context.select(
       (PortfolioViewModel vm) => vm.snapshot.brandName,
     );
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final ThemeMode themeMode = context.select(
+      (PortfolioViewModel vm) => vm.themeMode,
+    );
     final bool showNavLinks = MediaQuery.sizeOf(context).width >= 480;
 
     return SliverAppBar(
@@ -70,28 +72,99 @@ class PortfolioTopBar extends StatelessWidget {
               ),
               const SizedBox(width: 8),
             ],
-            IconButton(
-              tooltip: isDark
-                  ? 'Switch to light theme'
-                  : 'Switch to dark theme',
-              onPressed: () => context
-                  .read<PortfolioViewModel>()
-                  .toggleThemeMode(Theme.of(context).brightness),
-              style: IconButton.styleFrom(
-                backgroundColor: colors.surfaceMuted,
-                foregroundColor: colors.inkPrimary,
-                minimumSize: const Size(48, 48),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  side: BorderSide(color: colors.border),
+            _ThemeModeMenuButton(themeMode: themeMode, colors: colors),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ThemeModeMenuButton extends StatelessWidget {
+  final ThemeMode themeMode;
+  final PortfolioColors colors;
+
+  const new({required this.themeMode, required this.colors});
+
+  static String _labelForMode(ThemeMode mode) {
+    return switch (mode) {
+      ThemeMode.system => 'System',
+      ThemeMode.light => 'Light',
+      ThemeMode.dark => 'Dark',
+    };
+  }
+
+  static IconData _iconForMode(ThemeMode mode) {
+    return switch (mode) {
+      ThemeMode.system => Icons.brightness_auto_rounded,
+      ThemeMode.light => Icons.light_mode_rounded,
+      ThemeMode.dark => Icons.dark_mode_rounded,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton<ThemeMode>(
+      key: const ValueKey<String>('theme-mode-button'),
+      tooltip: 'Theme: ${_labelForMode(themeMode)}',
+      initialValue: themeMode,
+      color: colors.surface,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: colors.border),
+      ),
+      onSelected: (ThemeMode mode) =>
+          context.read<PortfolioViewModel>().setThemeMode(mode),
+      itemBuilder: (BuildContext context) {
+        return ThemeMode.values
+            .map(
+              (ThemeMode mode) => PopupMenuItem<ThemeMode>(
+                key: ValueKey<String>('theme-mode-${mode.name}'),
+                value: mode,
+                height: 48,
+                child: Row(
+                  children: <Widget>[
+                    Icon(
+                      _iconForMode(mode),
+                      size: 18,
+                      color: mode == themeMode
+                          ? colors.accent
+                          : colors.inkSecondary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        _labelForMode(mode),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: colors.inkPrimary,
+                          fontWeight: mode == themeMode
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    if (mode == themeMode)
+                      Icon(Icons.check_rounded, size: 17, color: colors.accent),
+                  ],
                 ),
               ),
-              icon: Icon(
-                isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                size: 20,
-              ),
-            ),
-          ],
+            )
+            .toList(growable: false);
+      },
+      child: Container(
+        width: 48,
+        height: 48,
+        decoration: BoxDecoration(
+          color: colors.surfaceMuted,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: colors.border),
+        ),
+        alignment: Alignment.center,
+        child: Icon(
+          _iconForMode(themeMode),
+          size: 20,
+          color: colors.inkPrimary,
         ),
       ),
     );

@@ -22,7 +22,7 @@ class PortfolioViewModel extends ChangeNotifier {
   PortfolioViewModel({
     required this._repository,
     required this._linkGateway,
-    ThemeMode initialThemeMode = ThemeMode.light,
+    ThemeMode initialThemeMode = ThemeMode.system,
   }) : _themeMode = initialThemeMode,
        _snapshot = _repository.loadPortfolio();
 
@@ -32,7 +32,7 @@ class PortfolioViewModel extends ChangeNotifier {
   /// Currently active project filter category.
   ProjectCategory get selectedCategory => _selectedCategory;
 
-  /// Active theme mode (`light` or `dark`).
+  /// Active theme mode (`system`, `light`, or `dark`).
   ThemeMode get themeMode => _themeMode;
 
   /// Projects matching [selectedCategory].
@@ -64,11 +64,22 @@ class PortfolioViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Toggles between light and dark themes based on [effectiveBrightness].
-  void toggleThemeMode(Brightness effectiveBrightness) {
-    _themeMode = effectiveBrightness == Brightness.dark
-        ? ThemeMode.light
-        : ThemeMode.dark;
+  /// Updates the active [ThemeMode] to [mode] and notifies listeners.
+  void setThemeMode(ThemeMode mode) {
+    if (_themeMode == mode) {
+      return;
+    }
+    _themeMode = mode;
+    notifyListeners();
+  }
+
+  /// Cycles through system, light, and dark theme modes in order.
+  void cycleThemeMode() {
+    _themeMode = switch (_themeMode) {
+      ThemeMode.system => ThemeMode.light,
+      ThemeMode.light => ThemeMode.dark,
+      ThemeMode.dark => ThemeMode.system,
+    };
     notifyListeners();
   }
 

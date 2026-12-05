@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/project_category.dart';
 import '../../../domain/models/project_entry.dart';
+import '../../../domain/models/project_screenshot.dart';
 import '../../features/portfolio/views/widgets/portfolio_project_card.dart';
 import '../theme/portfolio_theme.dart';
 
@@ -60,24 +61,39 @@ Widget previewFeaturedProjectCard() {
       padding: EdgeInsets.all(16),
       child: PortfolioProjectCard(
         project: ProjectEntry(
-          id: 'preview-contourgen',
-          title: 'ContourGen: Survey Contour Map',
-          summary: 'Survey contour map generator building TIN and Delaunay surfaces from Excel data with DXF export.',
-          url: 'https://play.google.com/store/apps/details?id=com.makeshtech.survey_contour_generator',
+          id: 'preview-rpw',
+          title: 'Calculate RPW: Line Balancing',
+          summary: 'Offline assembly line balancing calculator using the Helgeson-Birnie Ranked Positional Weight (RPW) method.',
+          url: 'https://play.google.com/store/apps/details?id=com.makeshtech.rpw',
           primaryCategory: ProjectCategory.engineering,
           categories: <ProjectCategory>{
             ProjectCategory.engineering,
             ProjectCategory.openSource,
           },
-          tags: <String>['Flutter', 'TIN/Delaunay'],
+          tags: <String>['Flutter', 'RPW Method'],
           platformLabel: 'Play Store',
           secondaryUrl:
-              'https://github.com/MakeshVineeth/survey-contour-generator',
-          secondaryLabel: 'GitHub',
+              'https://makeshvineeth.github.io/ranked_positional_weight_method',
+          secondaryLabel: 'Web App',
           isFeatured: true,
+          lightScreenshots: <ProjectScreenshot>[
+            ProjectScreenshot(
+              assetPath: 'assets/screenshots/rpw-light-01.webp',
+              caption:
+                  'Two-pane tablet view for inputs and balanced workstations',
+            ),
+          ],
+          darkScreenshots: <ProjectScreenshot>[
+            ProjectScreenshot(
+              assetPath: 'assets/screenshots/rpw-dark-01.webp',
+              caption:
+                  'High-contrast dark tablet mode with one-tap report export',
+            ),
+          ],
         ),
         onTap: _noOpTap,
         onSecondaryTap: _noOpTap,
+        onPreviewTap: _noOpTap,
       ),
     ),
   );
