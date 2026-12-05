@@ -162,10 +162,11 @@ class ProjectsShowcaseSliver extends StatelessWidget {
           ? () => unawaited(viewModel.openExternalLink(project.secondaryUrl!))
           : null,
       onPreviewTap: hasScreenshots
-          ? () => unawaited(
+          ? (int initialIndex) => unawaited(
               ProjectScreenshotGalleryDialog.show(
                 context,
                 project: project,
+                initialIndex: initialIndex,
                 onOpenProject: () =>
                     unawaited(viewModel.openExternalLink(project.url)),
               ),

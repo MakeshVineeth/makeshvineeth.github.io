@@ -3,14 +3,19 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../domain/models/portfolio_section_tab.dart';
 import '../../../../domain/models/social_link.dart';
+import '../../../core/theme/portfolio_palette.dart';
 import '../view_models/portfolio_view_model.dart';
+import 'widgets/career_timeline_section.dart';
+import 'widgets/org_achievements_section.dart';
 import 'widgets/portfolio_footer_section.dart';
 import 'widgets/portfolio_hero_section.dart';
 import 'widgets/portfolio_top_bar.dart';
 import 'widgets/projects_showcase_section.dart';
+import 'widgets/skills_matrix_section.dart';
 
-/// Primary scrollable landing page uniting top bar, hero, projects, and footer.
+/// Primary scrollable portfolio view switching cleanly across top-level tabs.
 class PortfolioHomeView extends StatefulWidget {
   /// Creates a [PortfolioHomeView].
   const new({super.key});
@@ -27,6 +32,16 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
   void dispose() {
     _scrollController.dispose();
     super.dispose();
+  }
+
+  void _selectTab(PortfolioSectionTab tab) {
+    final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
+    if (viewModel.activeTab != tab) {
+      viewModel.selectTab(tab);
+    }
+    if (_scrollController.hasClients && _scrollController.offset > 0) {
+      _scrollController.jumpTo(0);
+    }
   }
 
   void _scrollToProjects() {
@@ -55,9 +70,44 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
     }
   }
 
+  List<Widget> _buildTabSlivers(PortfolioSectionTab activeTab) {
+    return switch (activeTab) {
+      PortfolioSectionTab.projects => <Widget>[
+        SliverToBoxAdapter(
+          child: PortfolioHeroSection(onExploreProjects: _scrollToProjects),
+        ),
+        SliverToBoxAdapter(
+          key: _projectsHeaderKey,
+          child: const ProjectsShowcaseHeader(),
+        ),
+        const ProjectsShowcaseSliver(),
+      ],
+      PortfolioSectionTab.experience => const <Widget>[
+        SliverToBoxAdapter(child: CareerTimelineSection()),
+        SliverToBoxAdapter(child: OrgAchievementsSection()),
+      ],
+      PortfolioSectionTab.skills => const <Widget>[
+        SliverToBoxAdapter(child: SkillsMatrixSection()),
+      ],
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
+    final PortfolioSectionTab activeTab = context.select(
+      (PortfolioViewModel vm) => vm.activeTab,
+    );
+    final bool useBottomNav = MediaQuery.sizeOf(context).width < 680;
+    final PortfolioColors colors = PortfolioColors.of(context);
+
     return Scaffold(
+      bottomNavigationBar: useBottomNav
+          ? _BottomSectionNavBar(
+              activeTab: activeTab,
+              colors: colors,
+              onSelectTab: _selectTab,
+            )
+          : null,
       body: Scrollbar(
         controller: _scrollController,
         thumbVisibility: true,
@@ -65,20 +115,65 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
           controller: _scrollController,
           slivers: <Widget>[
             PortfolioTopBar(
-              onScrollToProjects: _scrollToProjects,
+              onSelectTab: _selectTab,
               onContactPressed: _openContactLink,
             ),
-            SliverToBoxAdapter(
-              child: PortfolioHeroSection(onExploreProjects: _scrollToProjects),
-            ),
-            SliverToBoxAdapter(
-              key: _projectsHeaderKey,
-              child: const ProjectsShowcaseHeader(),
-            ),
-            const ProjectsShowcaseSliver(),
+            ..._buildTabSlivers(activeTab),
             const SliverToBoxAdapter(child: PortfolioFooterSection()),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _BottomSectionNavBar extends StatelessWidget {
+  final PortfolioSectionTab activeTab;
+  final PortfolioColors colors;
+  final ValueChanged<PortfolioSectionTab> onSelectTab;
+
+  const new({
+    required this.activeTab,
+    required this.colors,
+    required this.onSelectTab,
+  });
+
+  IconData _iconForTab(PortfolioSectionTab tab, {required bool selected}) {
+    return switch (tab) {
+      PortfolioSectionTab.projects =>
+        selected ? Icons.apps_rounded : Icons.apps_outlined,
+      PortfolioSectionTab.experience =>
+        selected ? Icons.timeline_rounded : Icons.timeline_outlined,
+      PortfolioSectionTab.skills =>
+        selected ? Icons.layers_rounded : Icons.layers_outlined,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: colors.border)),
+      ),
+      child: NavigationBar(
+        selectedIndex: PortfolioSectionTab.values.indexOf(activeTab),
+        backgroundColor: colors.surface,
+        indicatorColor: colors.badgeBg,
+        onDestinationSelected: (int index) =>
+            onSelectTab(PortfolioSectionTab.values[index]),
+        destinations: PortfolioSectionTab.values
+            .map(
+              (PortfolioSectionTab tab) => NavigationDestination(
+                key: ValueKey<String>('bottom-tab-${tab.name}'),
+                icon: Icon(_iconForTab(tab, selected: false)),
+                selectedIcon: Icon(
+                  _iconForTab(tab, selected: true),
+                  color: colors.badgeText,
+                ),
+                label: tab.label,
+              ),
+            )
+            .toList(growable: false),
       ),
     );
   }

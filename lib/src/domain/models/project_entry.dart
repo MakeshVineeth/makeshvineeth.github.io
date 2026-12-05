@@ -67,9 +67,16 @@ class ProjectEntry {
   /// Whether a valid secondary link target and label are present.
   bool get hasSecondaryLink => secondaryUrl != null && secondaryLabel != null;
 
-  /// Real screenshots matching the active [isDark] brightness.
-  List<ProjectScreenshot> screenshotsForBrightness({required bool isDark}) =>
-      isDark ? darkScreenshots : lightScreenshots;
+  /// Real screenshots matching the active [isDark] brightness, with fallback for single-theme apps.
+  List<ProjectScreenshot> screenshotsForBrightness({required bool isDark}) {
+    final List<ProjectScreenshot> preferred = isDark
+        ? darkScreenshots
+        : lightScreenshots;
+    if (preferred.isNotEmpty) {
+      return preferred;
+    }
+    return isDark ? lightScreenshots : darkScreenshots;
+  }
 
   /// Whether real screenshots exist for the active [isDark] brightness.
   bool hasScreenshotsForBrightness({required bool isDark}) =>

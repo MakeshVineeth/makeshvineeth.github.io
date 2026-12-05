@@ -1,22 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../../domain/models/portfolio_section_tab.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import '../../../../core/widgets/max_width_section.dart';
 import '../../view_models/portfolio_view_model.dart';
 
-/// Sticky top navigation bar with brand identity, section jump, and theme toggle.
+/// Sticky top navigation bar with brand identity, section tabs, and theme menu.
 class PortfolioTopBar extends StatelessWidget {
-  /// Callback triggered when the user selects the Projects navigation action.
-  final VoidCallback onScrollToProjects;
+  /// Callback triggered when the user selects a primary section [tab].
+  final ValueChanged<PortfolioSectionTab> onSelectTab;
 
   /// Callback triggered when the user selects the Contact navigation action.
   final VoidCallback onContactPressed;
 
   /// Creates a [PortfolioTopBar].
   const new({
-    required this.onScrollToProjects,
+    required this.onSelectTab,
     required this.onContactPressed,
     super.key,
   });
@@ -28,10 +29,15 @@ class PortfolioTopBar extends StatelessWidget {
     final String brandName = context.select(
       (PortfolioViewModel vm) => vm.snapshot.brandName,
     );
+    final PortfolioSectionTab activeTab = context.select(
+      (PortfolioViewModel vm) => vm.activeTab,
+    );
     final ThemeMode themeMode = context.select(
       (PortfolioViewModel vm) => vm.themeMode,
     );
-    final bool showNavLinks = MediaQuery.sizeOf(context).width >= 480;
+    final double width = MediaQuery.sizeOf(context).width;
+    final bool showInlineTabs = width >= 680;
+    final bool showContactLink = width >= 420;
 
     return SliverAppBar(
       pinned: true,
@@ -51,31 +57,99 @@ class PortfolioTopBar extends StatelessWidget {
                 monoMonogram: monoStyles.monoMonogram,
               ),
             ),
-            if (showNavLinks) ...<Widget>[
-              TextButton(
-                onPressed: onScrollToProjects,
-                child: Text(
-                  'Projects',
-                  style: TextStyle(color: colors.inkSecondary),
-                ),
+            if (showInlineTabs) ...<Widget>[
+              _TopTabBar(
+                activeTab: activeTab,
+                colors: colors,
+                onSelectTab: onSelectTab,
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: 6),
+            ],
+            if (showContactLink) ...<Widget>[
               Semantics(
                 hint: 'Opens email client',
                 child: TextButton(
                   onPressed: onContactPressed,
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                  ),
                   child: Text(
                     'Contact',
                     style: TextStyle(color: colors.inkSecondary),
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
             ],
             _ThemeModeMenuButton(themeMode: themeMode, colors: colors),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _TopTabBar extends StatelessWidget {
+  final PortfolioSectionTab activeTab;
+  final PortfolioColors colors;
+  final ValueChanged<PortfolioSectionTab> onSelectTab;
+
+  const new({
+    required this.activeTab,
+    required this.colors,
+    required this.onSelectTab,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: PortfolioSectionTab.values
+          .map((PortfolioSectionTab tab) {
+            final bool isSelected = tab == activeTab;
+            return Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: Semantics(
+                button: true,
+                selected: isSelected,
+                child: TextButton(
+                  key: ValueKey<String>('nav-tab-${tab.name}'),
+                  onPressed: () => onSelectTab(tab),
+                  style: TextButton.styleFrom(
+                    backgroundColor: isSelected
+                        ? colors.badgeBg
+                        : Colors.transparent,
+                    foregroundColor: isSelected
+                        ? colors.badgeText
+                        : colors.inkSecondary,
+                    minimumSize: const Size(48, 48),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      side: BorderSide(
+                        color: isSelected
+                            ? colors.accent.withValues(alpha: 0.35)
+                            : Colors.transparent,
+                      ),
+                    ),
+                  ),
+                  child: Text(
+                    tab.label,
+                    style: TextStyle(
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      color: isSelected
+                          ? colors.badgeText
+                          : colors.inkSecondary,
+                    ),
+                  ),
+                ),
+              ),
+            );
+          })
+          .toList(growable: false),
     );
   }
 }

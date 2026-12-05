@@ -7,29 +7,41 @@ import '../../../../../domain/models/project_entry.dart';
 import '../../../../../domain/models/project_screenshot.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
+import '../../../../core/widgets/carousel_scroll_behavior.dart';
+import '../../../../core/widgets/smooth_asset_image.dart';
 
 /// Interactive modal gallery displaying screenshots for a [ProjectEntry].
 class ProjectScreenshotGalleryDialog extends StatefulWidget {
   /// Project whose bundled screenshots are displayed in the gallery.
   final ProjectEntry project;
 
+  /// Zero-based index of the screenshot shown when the gallery opens.
+  final int initialIndex;
+
   /// Callback invoked when the visitor chooses to open the live project link.
   final VoidCallback onOpenProject;
 
   /// Creates a [ProjectScreenshotGalleryDialog].
-  const new({required this.project, required this.onOpenProject, super.key});
+  const new({
+    required this.project,
+    required this.onOpenProject,
+    this.initialIndex = 0,
+    super.key,
+  });
 
   /// Opens the screenshot lightbox dialog for [project].
   static Future<void> show(
     BuildContext context, {
     required ProjectEntry project,
     required VoidCallback onOpenProject,
+    int initialIndex = 0,
   }) {
     return showDialog<void>(
       context: context,
       builder: (BuildContext dialogContext) {
         return ProjectScreenshotGalleryDialog(
           project: project,
+          initialIndex: initialIndex,
           onOpenProject: onOpenProject,
         );
       },
@@ -43,12 +55,40 @@ class ProjectScreenshotGalleryDialog extends StatefulWidget {
 
 class _ProjectScreenshotGalleryDialogState
     extends State<ProjectScreenshotGalleryDialog> {
-  final PageController _pageController = PageController();
+  late final PageController _pageController;
+  bool _isInitialized = false;
   int _currentIndex = 0;
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final int count = widget.project
+        .screenshotsForBrightness(isDark: isDark)
+        .length;
+    final int clamped = count == 0
+        ? 0
+        : (_isInitialized ? _currentIndex : widget.initialIndex).clamp(
+            0,
+            count - 1,
+          );
+    if (!_isInitialized) {
+      _currentIndex = clamped;
+      _pageController = PageController(initialPage: clamped);
+      _isInitialized = true;
+    } else if (clamped != _currentIndex) {
+      _currentIndex = clamped;
+      if (_pageController.hasClients) {
+        _pageController.jumpToPage(clamped);
+      }
+    }
+  }
+
+  @override
   void dispose() {
-    _pageController.dispose();
+    if (_isInitialized) {
+      _pageController.dispose();
+    }
     super.dispose();
   }
 
@@ -201,6 +241,7 @@ class _GalleryHeader extends StatelessWidget {
           ),
           child: Text(
             '${currentIndex + 1} / $totalCount',
+            key: const ValueKey<String>('gallery-counter'),
             style: counterStyle.copyWith(color: colors.inkPrimary),
           ),
         ),
@@ -253,22 +294,25 @@ class _GalleryViewport extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: <Widget>[
-            PageView.builder(
-              controller: pageController,
-              itemCount: screenshots.length,
-              onPageChanged: onPageChanged,
-              itemBuilder: (BuildContext context, int index) {
-                final ProjectScreenshot shot = screenshots[index];
-                return Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Image.asset(
-                    shot.assetPath,
-                    fit: BoxFit.contain,
-                    gaplessPlayback: true,
-                    semanticLabel: '$projectTitle: ${shot.caption}',
-                  ),
-                );
-              },
+            ScrollConfiguration(
+              behavior: const CarouselScrollBehavior(),
+              child: PageView.builder(
+                controller: pageController,
+                itemCount: screenshots.length,
+                onPageChanged: onPageChanged,
+                itemBuilder: (BuildContext context, int index) {
+                  final ProjectScreenshot shot = screenshots[index];
+                  return Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: SmoothAssetImage(
+                      assetPath: shot.assetPath,
+                      fit: BoxFit.contain,
+                      semanticLabel: '$projectTitle: ${shot.caption}',
+                      placeholderColor: colors.surfaceMuted,
+                    ),
+                  );
+                },
+              ),
             ),
             if (hasMultiple) ...<Widget>[
               Positioned(

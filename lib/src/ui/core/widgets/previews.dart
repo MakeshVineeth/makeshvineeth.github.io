@@ -82,6 +82,10 @@ Widget previewFeaturedProjectCard() {
               caption:
                   'Two-pane tablet view for inputs and balanced workstations',
             ),
+            ProjectScreenshot(
+              assetPath: 'assets/screenshots/rpw-light-02.webp',
+              caption: 'Offline help guide and RPW engineering definitions',
+            ),
           ],
           darkScreenshots: <ProjectScreenshot>[
             ProjectScreenshot(
@@ -89,14 +93,20 @@ Widget previewFeaturedProjectCard() {
               caption:
                   'High-contrast dark tablet mode with one-tap report export',
             ),
+            ProjectScreenshot(
+              assetPath: 'assets/screenshots/rpw-dark-02.webp',
+              caption: 'RPW documentation dialog rendered in dark theme',
+            ),
           ],
         ),
         onTap: _noOpTap,
         onSecondaryTap: _noOpTap,
-        onPreviewTap: _noOpTap,
+        onPreviewTap: _noOpPreviewTap,
       ),
     ),
   );
 }
 
 void _noOpTap() {}
+
+void _noOpPreviewTap(int _) {}

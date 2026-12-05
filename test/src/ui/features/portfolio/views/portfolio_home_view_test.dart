@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:makesh_gitpage/src/app.dart';
 import 'package:makesh_gitpage/src/domain/models/launch_outcome.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
+import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/project_screenshot_gallery_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _SpyExternalLinkGateway implements ExternalLinkGateway {
@@ -87,11 +88,12 @@ void main() {
         expect(find.text('ContourGen: Survey Contour Map'), findsOneWidget);
 
         // Default System theme follows test light brightness:
-        // RPW shows real light screenshots, while dark-only ContourGen omits a preview.
+        // All 7 apps show real screenshots (ContourGen & FluentPad fall back
+        // to their dark captures while dual-theme apps such as RPW show Light).
         expect(find.byIcon(Icons.brightness_auto_rounded), findsOneWidget);
         expect(
           find.byKey(const ValueKey<String>('preview-screenshots-contourgen')),
-          findsNothing,
+          findsOneWidget,
         );
         await tester.ensureVisible(
           find.byKey(
@@ -99,27 +101,64 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+
+        final Finder rpwCardCounter = find.byKey(
+          const ValueKey<String>('card-counter-rpw-line-balancing'),
+        );
+        expect(tester.widget<Text>(rpwCardCounter).data, '1 / 3');
+
+        // Scroll/step directly inside the project card via chevron button
+        await tester.tap(
+          find.byKey(const ValueKey<String>('card-next-rpw-line-balancing')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.widget<Text>(rpwCardCounter).data, '2 / 3');
+        expect(
+          find.byKey(const ValueKey<String>('card-prev-rpw-line-balancing')),
+          findsOneWidget,
+        );
+
+        // Scroll directly inside the project card via horizontal drag
+        await tester.drag(
+          find.byKey(
+            const ValueKey<String>('card-screenshot-pager-rpw-line-balancing'),
+          ),
+          const Offset(-260, 0),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.widget<Text>(rpwCardCounter).data, '3 / 3');
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('card-prev-rpw-line-balancing')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.widget<Text>(rpwCardCounter).data, '2 / 3');
+
+        // Opening pop-up lightbox from slide 2 lands directly on slide 2 / 3
         await tester.tap(
           find.byKey(
             const ValueKey<String>('preview-screenshots-rpw-line-balancing'),
           ),
         );
         await tester.pumpAndSettle();
+        final Finder galleryCounter = find.byKey(
+          const ValueKey<String>('gallery-counter'),
+        );
+        expect(tester.widget<Text>(galleryCounter).data, '2 / 3');
+        expect(
+          find.text('Offline help guide and RPW engineering definitions'),
+          findsOneWidget,
+        );
+
+        await tester.tap(
+          find.byKey(const ValueKey<String>('gallery-prev-button')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.widget<Text>(galleryCounter).data, '1 / 3');
         expect(
           find.text(
             'Two-pane tablet view for inputs and balanced workstations',
           ),
-          findsOneWidget,
-        );
-        expect(find.text('1 / 3'), findsOneWidget);
-
-        await tester.tap(
-          find.byKey(const ValueKey<String>('gallery-next-button')),
-        );
-        await tester.pumpAndSettle();
-        expect(find.text('2 / 3'), findsOneWidget);
-        expect(
-          find.text('Offline help guide and RPW engineering definitions'),
           findsOneWidget,
         );
 
@@ -132,9 +171,9 @@ void main() {
           find.byKey(const ValueKey<String>('gallery-close-button')),
         );
         await tester.pumpAndSettle();
-        expect(find.text('2 / 3'), findsNothing);
+        expect(find.byType(ProjectScreenshotGalleryDialog), findsNothing);
 
-        // Switch via 3-state menu to Dark theme: dark ContourGen screenshots appear
+        // Switch via 3-state menu to Dark theme: RPW switches to Dark screenshots (2 screens)
         await tester.tap(
           find.byKey(const ValueKey<String>('theme-mode-button')),
         );
@@ -142,32 +181,38 @@ void main() {
         await tester.tap(find.byKey(const ValueKey<String>('theme-mode-dark')));
         await tester.pumpAndSettle();
         expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
-        expect(
-          find.byKey(const ValueKey<String>('preview-screenshots-contourgen')),
-          findsOneWidget,
-        );
 
         await tester.ensureVisible(
-          find.byKey(const ValueKey<String>('preview-screenshots-contourgen')),
+          find.byKey(
+            const ValueKey<String>('preview-screenshots-rpw-line-balancing'),
+          ),
         );
         await tester.pumpAndSettle();
+        expect(tester.widget<Text>(rpwCardCounter).data, '2 / 2');
         await tester.tap(
-          find.byKey(const ValueKey<String>('preview-screenshots-contourgen')),
+          find.byKey(
+            const ValueKey<String>('preview-screenshots-rpw-line-balancing'),
+          ),
         );
         await tester.pumpAndSettle();
+        expect(tester.widget<Text>(galleryCounter).data, '2 / 2');
+        await tester.tap(
+          find.byKey(const ValueKey<String>('gallery-prev-button')),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.widget<Text>(galleryCounter).data, '1 / 2');
         expect(
           find.text(
-            'Interactive TIN & contour canvas with borehole elevations',
+            'High-contrast dark tablet mode with one-tap report export',
           ),
           findsOneWidget,
         );
-        expect(find.text('1 / 3'), findsOneWidget);
         await tester.tap(
           find.byKey(const ValueKey<String>('gallery-close-button')),
         );
         await tester.pumpAndSettle();
 
-        // Tap primary Play Store card link (Dark mode keeps footer aligned with 2026)
+        // Tap primary Play Store card link
         final Finder contourCard = find.byKey(
           const ValueKey<String>('project-card-contourgen'),
         );
@@ -190,8 +235,62 @@ void main() {
           'https://github.com/MakeshVineeth/survey-contour-generator',
         );
 
+        // Switch to dedicated Experience tab: verifies timeline, org links & achievements, no projects
+        await tester.tap(
+          find.byKey(const ValueKey<String>('nav-tab-experience')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Vineeth Makesh'), findsOneWidget);
+        expect(find.text('Promoted · Jul 2026'), findsOneWidget);
+        expect(find.text('Amity University'), findsOneWidget);
+        expect(find.text('Calculator Lite'), findsNothing);
+
+        await tester.ensureVisible(
+          find.byKey(const ValueKey<String>('org-link-saxo-senior-associate')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey<String>('org-link-saxo-senior-associate')),
+        );
+        await tester.pump();
+        expect(spyGateway.launched.last.toString(), 'https://www.home.saxo/');
+
+        await tester.scrollUntilVisible(
+          find.text('100 MB → 10 MB'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('100 MB → 10 MB'), findsOneWidget);
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+        // Switch to dedicated Skills tab: verifies categorized skills & certifications
+        await tester.tap(find.byKey(const ValueKey<String>('nav-tab-skills')));
+        await tester.pumpAndSettle();
+        expect(find.text('AI-Native Dev'), findsOneWidget);
+        expect(find.text('Backend & Messaging'), findsOneWidget);
+        expect(find.text('GitOps & Policy'), findsOneWidget);
+        expect(find.text('Calculator Lite'), findsNothing);
+        await tester.scrollUntilVisible(
+          find.text('Cisco Cyber Security Essentials'),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Cisco Cyber Security Essentials'), findsOneWidget);
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+        // Return to Projects tab and verify footer links + bottom WCAG checks
+        await tester.tap(
+          find.byKey(const ValueKey<String>('nav-tab-projects')),
+        );
+        await tester.pumpAndSettle();
+
         // Scroll cleanly to the footer bottom and tap Contact Us (copyright stays passive)
-        await tester.drag(scrollable, const Offset(0, -1400));
+        final Finder projectScroll = find.byType(Scrollable).first;
+        await tester.drag(projectScroll, const Offset(0, -2000));
         await tester.pumpAndSettle();
         await tester.ensureVisible(find.text('Contact Us'));
         await tester.pumpAndSettle();

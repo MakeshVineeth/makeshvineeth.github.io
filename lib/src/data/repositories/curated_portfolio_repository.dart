@@ -1,7 +1,11 @@
+import '../../domain/models/career_milestone.dart';
+import '../../domain/models/certification_entry.dart';
+import '../../domain/models/org_achievement.dart';
 import '../../domain/models/portfolio_snapshot.dart';
 import '../../domain/models/project_category.dart';
 import '../../domain/models/project_entry.dart';
 import '../../domain/models/project_screenshot.dart';
+import '../../domain/models/skill_category_group.dart';
 import '../../domain/models/social_link.dart';
 import '../../domain/repositories/portfolio_catalog_repository.dart';
 
@@ -18,6 +22,8 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
       eyebrowLabel: 'SOFTWARE ENGINEERING PORTFOLIO',
       headline: 'MakeshTech Hub',
       subtitle: 'Production Google Play releases, engineering calculators, and open-source Flutter & Windows apps built with clean architecture.',
+      engineerName: 'Vineeth Makesh',
+      careerSummary: 'Software engineer with nearly 4 years at Saxo Bank building and shipping fintech systems end-to-end, from regulatory platforms built from scratch to real-time Kafka pipelines running on Kubernetes. Daily workflow spans .NET, SQL, Flutter, Claude Code, MCP servers, Veracode hardening, and Helm delivery to production.',
       taglineMessages: <String>[
         'Welcome to MakeshTech Hub.',
         'Explore our production Google Play & open-source Flutter apps.',
@@ -274,6 +280,289 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
                   'Fluent Design UWP Notepad interface in dark Acrylic mode',
             ),
           ],
+        ),
+      ],
+      careerMilestones: <CareerMilestone>[
+        CareerMilestone(
+          id: 'saxo-senior-associate',
+          yearMarker: '2026',
+          eraShortLabel: 'Sr. Associate',
+          periodLabel: 'Jul 2025 – Present',
+          organization: 'Saxo Bank',
+          organizationSubtitle:
+              'Danish Licensed Fintech Bank · Gurugram, India',
+          organizationUrl: 'https://www.home.saxo/',
+          logoAssetPath: 'assets/logos/saxo-bank.png',
+          roleTitle: 'Software Engineer',
+          officialTitle:
+              'Associate → Senior Associate Software Developer (Jul 2026)',
+          promotionBadge: 'Promoted · Jul 2026',
+          summary: 'Leading regulatory platform modernization across .NET 10 Kafka workers, Kubernetes CronJobs, SQL Query Store tuning, and AI-native delivery tooling.',
+          highlights: <String>[
+            'Rebuilt BDRC (queried by the Dutch Ministry of Justice): replaced SSIS pipelines, Windows servers, and Apache Tomcat with Kafka-fed staging tables, a nightly Kubernetes CronJob, and self-authored Helm charts.',
+            'Dedicated external hostname and SSO-gated dashboard with SailPoint access governance; passed DNV penetration testing with zero findings.',
+            'Built .NET 10 Kafka worker across 7 real-time topics using Protobuf SlimRecord deserialization (cutting batch memory 100 MB → 10 MB) and O(1) in-memory dimension joins.',
+            'Introduced the team’s first pre-production test environments with FluxCD Kustomizations and PowerShell service installers.',
+            'Cut CRS reporting monolith build time from 1h 45m to under 30 min (15 min best case) by eliminating test-discovery stalls on Azure DevOps agents.',
+            'Sped up Common Dashboard UI across 14+ regulatory authorities from 30+ s timeouts to sub-second via SQL Query Store indexing, query caching, and parallel microservice calls.',
+            'Built an AI Studio converting multi-format specs, scanning for PII, publishing to Confluence, and creating Azure DevOps stories; maintained Veracode, Sysdig, and SonarQube compliance with RenovateBot.',
+          ],
+          kind: CareerMilestoneKind.work,
+        ),
+        CareerMilestone(
+          id: 'saxo-junior-developer',
+          yearMarker: '2023',
+          eraShortLabel: 'Junior Dev',
+          periodLabel: 'Jul 2023 – Jul 2025',
+          organization: 'Saxo Bank',
+          organizationSubtitle:
+              'Danish Licensed Fintech Bank · Gurugram, India',
+          organizationUrl: 'https://www.home.saxo/',
+          logoAssetPath: 'assets/logos/saxo-bank.png',
+          roleTitle: 'Software Engineer',
+          officialTitle: 'Junior Developer',
+          promotionBadge: 'Converted to Full-Time · Jul 2023',
+          summary: 'Architected the SFTR regulatory reporting platform from scratch and delivered compliance releases across five global jurisdictions.',
+          highlights: <String>[
+            'Architected SFTR platform (.NET Core microservice on AKS with Helm, authenticated OpenAPI gateway to gRPC backend, and 4-screen OutSystems UI with full audit trail).',
+            'Shipped regulatory features across EMIR EU Refit, JFSA go-live backloading (~1,000 positions), HKMA data-quality filters, ASIC UI migration, and MiFID fixes.',
+            'Migrated gRPC TLS certificates to the OS certificate store with DNS-based failover, adopted Central Package Management across 10+ projects, and upgraded .NET 6 → .NET 8.',
+            'Achieved zero Veracode findings across compliance reporting for DORA readiness and rolled out section-level RBAC and hardened OAuth token flows.',
+          ],
+          kind: CareerMilestoneKind.work,
+        ),
+        CareerMilestone(
+          id: 'saxo-intern',
+          yearMarker: '2023',
+          eraShortLabel: 'Intern',
+          periodLabel: 'Jan 2023 – Jun 2023',
+          organization: 'Saxo Bank',
+          organizationSubtitle:
+              'Danish Licensed Fintech Bank · Gurugram, India',
+          organizationUrl: 'https://www.home.saxo/',
+          logoAssetPath: 'assets/logos/saxo-bank.png',
+          roleTitle: 'Software Engineering Intern',
+          officialTitle: 'Student Intern',
+          summary: 'Pioneered OutSystems low-code adoption for the regulatory reporting department, replacing legacy React and WinForms tooling.',
+          highlights: <String>[
+            'Built 20+ reusable OutSystems reactive UI and logic blocks that remain the foundational base for subsequent department applications.',
+          ],
+          kind: CareerMilestoneKind.work,
+        ),
+        CareerMilestone(
+          id: 'amity-mca',
+          yearMarker: '2021',
+          eraShortLabel: 'MCA (IT)',
+          periodLabel: '2021 – 2023',
+          organization: 'Amity University',
+          organizationSubtitle: 'Noida, Uttar Pradesh, India',
+          organizationUrl: 'https://www.amity.edu/',
+          logoAssetPath: 'assets/logos/amity-university.png',
+          roleTitle:
+              'Master of Computer Applications in Information Technology',
+          summary: 'Postgraduate engineering degree focused on enterprise software architecture, distributed systems, and secure database design.',
+          highlights: <String>[
+            'Completed postgraduate coursework alongside industry internship and initial open-source Flutter releases.',
+          ],
+          kind: CareerMilestoneKind.education,
+        ),
+        CareerMilestone(
+          id: 'klu-bca',
+          yearMarker: '2017',
+          eraShortLabel: 'BCA Cloud',
+          periodLabel: '2017 – 2020',
+          organization: 'Koneru Lakshmaiah Education Foundation',
+          organizationSubtitle: 'KL University · Vijayawada, India',
+          organizationUrl: 'https://www.kluniversity.in/',
+          logoAssetPath: 'assets/logos/kl-university.png',
+          roleTitle: 'Bachelor of Computer Applications in Cloud Technology & Information Security',
+          summary: 'Undergraduate specialization in cloud infrastructure, application security principles, and foundational software engineering.',
+          highlights: <String>[
+            'Built early foundations in cloud computing, networking security, and object-oriented software development.',
+          ],
+          kind: CareerMilestoneKind.education,
+        ),
+      ],
+      orgAchievements: <OrgAchievement>[
+        OrgAchievement(
+          id: 'ach-kafka-memory',
+          metric: '100 MB → 10 MB',
+          title: '10x Kafka Batch Memory Reduction',
+          organization: 'Saxo Bank',
+          categoryTag: '.NET 10 & Protobuf',
+          impact: 'Built slim Protobuf deserializers (5 of 50+ fields per event across 7 real-time topics) with O(1) in-memory dimension joins.',
+        ),
+        OrgAchievement(
+          id: 'ach-crs-build',
+          metric: '1h 45m → < 30m',
+          title: 'CRS Monolith CI Build Acceleration',
+          organization: 'Saxo Bank',
+          categoryTag: 'Azure DevOps CI',
+          impact: 'Eliminated 10–15 min Azure DevOps test-discovery stalls via tuned .runsettings (15 min best case) while decomposing 72+ projects.',
+        ),
+        OrgAchievement(
+          id: 'ach-dashboard-perf',
+          metric: '30s+ → Sub-second',
+          title: 'Common Dashboard Grid Optimization',
+          organization: 'Saxo Bank',
+          categoryTag: 'SQL Query Store',
+          impact: 'Eliminated timeouts across 14+ regulatory authorities via Query Store profiling, clustered indexing, caching, and parallel API calls.',
+        ),
+        OrgAchievement(
+          id: 'ach-security-dora',
+          metric: 'Zero Findings',
+          title: 'DNV Pen-Test & DORA SAST Compliance',
+          organization: 'Saxo Bank',
+          categoryTag: 'Security & SailPoint',
+          impact: 'Passed external DNV penetration testing on the Dutch Ministry API behind SSO/SailPoint and cleared all Veracode DORA findings.',
+        ),
+        OrgAchievement(
+          id: 'ach-jurisdictions',
+          metric: '5 Jurisdictions',
+          title: 'Global Regulatory Feature Delivery',
+          organization: 'Saxo Bank',
+          categoryTag: 'FinTech Compliance',
+          impact: 'Delivered EMIR EU Refit, JFSA go-live backloading (~1,000 positions), HKMA data-quality filters, ASIC migration, and MiFID fixes.',
+        ),
+        OrgAchievement(
+          id: 'ach-ai-studio',
+          metric: 'AI Studio',
+          title: 'Agentic Spec-to-ADO Delivery Pipeline',
+          organization: 'Saxo Bank',
+          categoryTag: 'AI-Native Dev',
+          impact: 'Built an internal AI studio converting documents of any format, scanning for PII, publishing to Confluence, and creating ADO stories.',
+        ),
+        OrgAchievement(
+          id: 'ach-sftr-platform',
+          metric: '0 → 1 Platform',
+          title: 'SFTR Self-Service Platform on AKS',
+          organization: 'Saxo Bank',
+          categoryTag: 'Kubernetes & gRPC',
+          impact: 'Architected .NET Core AKS microservices, OpenAPI-to-gRPC gateway, and OutSystems audit-trail workflows replacing manual JSON edits.',
+        ),
+        OrgAchievement(
+          id: 'ach-outsystems-blocks',
+          metric: '20+ Blocks',
+          title: 'OutSystems Low-Code Foundation',
+          organization: 'Saxo Bank',
+          categoryTag: 'Platform Adoption',
+          impact: 'Pioneered department low-code adoption replacing WinForms/React; reusable UI & logic blocks power all subsequent apps.',
+        ),
+      ],
+      skillCategories: <SkillCategoryGroup>[
+        SkillCategoryGroup(
+          id: 'ai-native-dev',
+          title: 'AI-Native Dev',
+          subtitle: 'Agentic workflows, evaluations, and MCP integrations',
+          skills: <String>[
+            'Claude Code',
+            'GitHub Copilot',
+            'Agent Skills & Evals',
+            'MCP (Azure DevOps)',
+            'MCP (Confluence)',
+            'MCP (SonarQube)',
+          ],
+        ),
+        SkillCategoryGroup(
+          id: 'backend-messaging',
+          title: 'Backend & Messaging',
+          subtitle: 'Distributed services, streaming workers, and automation',
+          skills: <String>[
+            'C#',
+            '.NET (6 / 8 / 10)',
+            'gRPC',
+            'Apache Kafka',
+            'PowerShell',
+          ],
+        ),
+        SkillCategoryGroup(
+          id: 'apis-data',
+          title: 'APIs & Data',
+          subtitle: 'Contracts, relational tuning, and cloud storage',
+          skills: <String>['OpenAPI', 'SQL Server', 'Azure Blob Storage'],
+        ),
+        SkillCategoryGroup(
+          id: 'devops-platform',
+          title: 'DevOps & Platform',
+          subtitle: 'Container orchestration, packaging, and CI/CD pipelines',
+          skills: <String>[
+            'Docker',
+            'Kubernetes (AKS)',
+            'k9s',
+            'Helm Charts',
+            'Azure DevOps CI/CD',
+            'Git',
+            'Linux (WSL)',
+          ],
+        ),
+        SkillCategoryGroup(
+          id: 'gitops-policy',
+          title: 'GitOps & Policy',
+          subtitle:
+              'Declarative cluster state, policy enforcement, and secrets',
+          skills: <String>[
+            'FluxCD (Kustomize)',
+            'Cilium (Hubble)',
+            'Kyverno',
+            'Sealed Secrets',
+            'Azure Key Vault',
+          ],
+        ),
+        SkillCategoryGroup(
+          id: 'observability',
+          title: 'Observability',
+          subtitle: 'Structured telemetry, tracing, and log aggregation',
+          skills: <String>[
+            'Grafana',
+            'Elasticsearch',
+            'Kibana',
+            'OpenTelemetry',
+            'Serilog',
+          ],
+        ),
+        SkillCategoryGroup(
+          id: 'app-security',
+          title: 'Application Security',
+          subtitle: 'SAST scanning, CVE patching, identity, and pen-test prep',
+          skills: <String>[
+            'Veracode (SAST)',
+            'Sysdig',
+            'CVE Remediation',
+            'OWASP Top 10',
+            'BurpSuite',
+            'Entra ID (App Registrations)',
+          ],
+        ),
+        SkillCategoryGroup(
+          id: 'engineering-practices',
+          title: 'Engineering Practices',
+          subtitle:
+              'Modular design, documentation, and internal developer portals',
+          skills: <String>[
+            'SOLID',
+            'Design Patterns',
+            'Secure Coding',
+            'ADRs',
+            'C4 Model',
+            'Backstage (Catalog & TechDocs)',
+          ],
+        ),
+        SkillCategoryGroup(
+          id: 'frontend-mobile',
+          title: 'Frontend & Mobile',
+          subtitle:
+              'Cross-platform apps, responsive web, and enterprise low-code',
+          skills: <String>['Flutter', 'HTML5', 'CSS3', 'OutSystems (O11)'],
+        ),
+      ],
+      certifications: <CertificationEntry>[
+        CertificationEntry(
+          title: 'Cisco Cyber Security Essentials',
+          issuer: 'Cisco Networking Academy',
+        ),
+        CertificationEntry(
+          title: 'OutSystems Associate Reactive Developer (O11)',
+          issuer: 'OutSystems',
         ),
       ],
       socialLinks: <SocialLink>[

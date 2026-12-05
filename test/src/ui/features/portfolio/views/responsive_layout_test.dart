@@ -65,6 +65,21 @@ void main() {
             );
             await tester.pumpAndSettle();
             expect(find.text('© 2026 MakeshTech Inc.'), findsOneWidget);
+
+            final String expKey = size.width >= 680
+                ? 'nav-tab-experience'
+                : 'bottom-tab-experience';
+            await tester.tap(find.byKey(ValueKey<String>(expKey)));
+            await tester.pumpAndSettle();
+            expect(find.text('Vineeth Makesh'), findsOneWidget);
+
+            final String skillsKey = size.width >= 680
+                ? 'nav-tab-skills'
+                : 'bottom-tab-skills';
+            await tester.tap(find.byKey(ValueKey<String>(skillsKey)));
+            await tester.pumpAndSettle();
+            expect(find.text('AI-Native Dev'), findsOneWidget);
+
             expect(tester.takeException(), isNull);
           },
         );

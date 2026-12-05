@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/diagnostics/app_diagnostics.dart';
 import '../../../../core/security/url_security_policy.dart';
 import '../../../../domain/models/launch_outcome.dart';
+import '../../../../domain/models/portfolio_section_tab.dart';
 import '../../../../domain/models/portfolio_snapshot.dart';
 import '../../../../domain/models/project_category.dart';
 import '../../../../domain/models/project_entry.dart';
@@ -15,6 +16,7 @@ class PortfolioViewModel extends ChangeNotifier {
   final ExternalLinkGateway _linkGateway;
 
   PortfolioSnapshot _snapshot;
+  PortfolioSectionTab _activeTab = PortfolioSectionTab.projects;
   ProjectCategory _selectedCategory = ProjectCategory.all;
   ThemeMode _themeMode;
 
@@ -28,6 +30,9 @@ class PortfolioViewModel extends ChangeNotifier {
 
   /// Current immutable portfolio snapshot.
   PortfolioSnapshot get snapshot => _snapshot;
+
+  /// Active primary portfolio section tab.
+  PortfolioSectionTab get activeTab => _activeTab;
 
   /// Currently active project filter category.
   ProjectCategory get selectedCategory => _selectedCategory;
@@ -53,6 +58,15 @@ class PortfolioViewModel extends ChangeNotifier {
     return _snapshot.projects
         .where((ProjectEntry entry) => entry.matchesCategory(category))
         .length;
+  }
+
+  /// Switches the active primary section tab to [tab] and notifies listeners.
+  void selectTab(PortfolioSectionTab tab) {
+    if (_activeTab == tab) {
+      return;
+    }
+    _activeTab = tab;
+    notifyListeners();
   }
 
   /// Updates the active project filter to [category] and notifies listeners.

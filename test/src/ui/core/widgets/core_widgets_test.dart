@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:makesh_gitpage/src/ui/core/widgets/entrance_fade_slide.dart';
+import 'package:makesh_gitpage/src/ui/core/widgets/smooth_asset_image.dart';
 import 'package:makesh_gitpage/src/ui/core/widgets/typewriter_tagline.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -55,6 +56,30 @@ void main() {
           ),
         );
         expect(find.text('First Tagline'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'SmoothAssetImage loads cleanly without progress spinners or bars',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          const MaterialApp(
+            home: Scaffold(
+              body: SizedBox(
+                width: 320,
+                height: 200,
+                child: SmoothAssetImage(
+                  assetPath: 'assets/screenshots/contourgen-dark-01.webp',
+                ),
+              ),
+            ),
+          ),
+        );
+
+        expect(find.byType(CircularProgressIndicator), findsNothing);
+        expect(find.byType(LinearProgressIndicator), findsNothing);
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.byType(Image), findsOneWidget);
       },
     );
   });

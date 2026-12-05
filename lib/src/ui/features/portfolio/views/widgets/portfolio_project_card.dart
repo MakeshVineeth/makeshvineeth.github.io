@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../domain/models/project_category.dart';
@@ -5,6 +7,8 @@ import '../../../../../domain/models/project_entry.dart';
 import '../../../../../domain/models/project_screenshot.dart';
 import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
+import '../../../../core/widgets/carousel_scroll_behavior.dart';
+import '../../../../core/widgets/smooth_asset_image.dart';
 
 /// Interactive showcase card displaying a single [ProjectEntry].
 class PortfolioProjectCard extends StatefulWidget {
@@ -17,8 +21,8 @@ class PortfolioProjectCard extends StatefulWidget {
   /// Optional callback invoked when the visitor activates the secondary link.
   final VoidCallback? onSecondaryTap;
 
-  /// Optional callback invoked when the visitor taps the screenshot preview.
-  final VoidCallback? onPreviewTap;
+  /// Optional callback receiving the active slide index when the preview is tapped.
+  final ValueChanged<int>? onPreviewTap;
 
   /// Whether card height is bounded by a fixed-extent grid cell.
   final bool boundedHeight;
@@ -95,7 +99,7 @@ class _PortfolioProjectCardState extends State<PortfolioProjectCard> {
                     boundedHeight: widget.boundedHeight,
                     colors: colors,
                     badgeStyle: monoStyles.monoTag,
-                    onTap: widget.onPreviewTap,
+                    onPreviewTap: widget.onPreviewTap,
                   ),
                   Divider(height: 1, thickness: 1, color: colors.border),
                 ],
@@ -205,13 +209,13 @@ class _PortfolioProjectCardState extends State<PortfolioProjectCard> {
   }
 }
 
-class _CardScreenshotPreview extends StatelessWidget {
+class _CardScreenshotPreview extends StatefulWidget {
   final ProjectEntry project;
   final List<ProjectScreenshot> screenshots;
   final bool boundedHeight;
   final PortfolioColors colors;
   final TextStyle badgeStyle;
-  final VoidCallback? onTap;
+  final ValueChanged<int>? onPreviewTap;
 
   const new({
     required this.project,
@@ -219,83 +223,286 @@ class _CardScreenshotPreview extends StatelessWidget {
     required this.boundedHeight,
     required this.colors,
     required this.badgeStyle,
-    required this.onTap,
+    required this.onPreviewTap,
+  });
+
+  @override
+  State<_CardScreenshotPreview> createState() => _CardScreenshotPreviewState();
+}
+
+class _CardScreenshotPreviewState extends State<_CardScreenshotPreview> {
+  final PageController _pageController = PageController();
+  int _currentIndex = 0;
+
+  @override
+  void didUpdateWidget(_CardScreenshotPreview oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.project.id != widget.project.id) {
+      _currentIndex = 0;
+      if (_pageController.hasClients) {
+        _pageController.jumpToPage(0);
+      }
+      return;
+    }
+    if (widget.screenshots.isEmpty) {
+      _currentIndex = 0;
+      return;
+    }
+    final int clamped = _currentIndex.clamp(0, widget.screenshots.length - 1);
+    if (clamped != _currentIndex) {
+      _currentIndex = clamped;
+      if (_pageController.hasClients) {
+        _pageController.jumpToPage(clamped);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _stepPage(int delta) {
+    final int count = widget.screenshots.length;
+    if (count <= 1) {
+      return;
+    }
+    final int targetIndex = (_currentIndex + delta).clamp(0, count - 1);
+    if (targetIndex == _currentIndex) {
+      return;
+    }
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pageController.jumpToPage(targetIndex);
+      return;
+    }
+    unawaited(
+      _pageController.animateToPage(
+        targetIndex,
+        duration: const Duration(milliseconds: 240),
+        curve: Curves.easeOutCubic,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final int count = widget.screenshots.length;
+    final int safeIndex = _currentIndex.clamp(0, count - 1);
+    final bool hasMultiple = count > 1;
+    final String countLabel = count == 1
+        ? '1 screen'
+        : '${safeIndex + 1} / $count';
+
+    final Widget pager = ScrollConfiguration(
+      behavior: const CarouselScrollBehavior(),
+      child: PageView.builder(
+        key: ValueKey<String>('card-screenshot-pager-${widget.project.id}'),
+        controller: _pageController,
+        itemCount: count,
+        onPageChanged: (int index) => setState(() => _currentIndex = index),
+        itemBuilder: (BuildContext context, int index) {
+          return SmoothAssetImage(
+            assetPath: widget.screenshots[index].assetPath,
+            cacheWidth: 640,
+            excludeFromSemantics: true,
+            placeholderColor: widget.colors.surfaceMuted,
+          );
+        },
+      ),
+    );
+
+    final Widget mediaStack = ClipRRect(
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(17)),
+      child: Stack(
+        alignment: Alignment.center,
+        children: <Widget>[
+          Positioned.fill(
+            child: Semantics(
+              button: widget.onPreviewTap != null,
+              label:
+                  'Open ${widget.project.title} screenshots '
+                  '(${safeIndex + 1} of $count)',
+              child: GestureDetector(
+                key: ValueKey<String>(
+                  'preview-screenshots-${widget.project.id}',
+                ),
+                behavior: HitTestBehavior.opaque,
+                onTap: widget.onPreviewTap == null
+                    ? null
+                    : () => widget.onPreviewTap!(safeIndex),
+                child: pager,
+              ),
+            ),
+          ),
+          if (hasMultiple && safeIndex > 0)
+            Positioned(
+              left: 6,
+              child: _CardCarouselButton(
+                buttonKey: ValueKey<String>('card-prev-${widget.project.id}'),
+                icon: Icons.chevron_left_rounded,
+                tooltip: 'Previous ${widget.project.title} screenshot',
+                colors: widget.colors,
+                onPressed: () => _stepPage(-1),
+              ),
+            ),
+          if (hasMultiple && safeIndex < count - 1)
+            Positioned(
+              right: 6,
+              child: _CardCarouselButton(
+                buttonKey: ValueKey<String>('card-next-${widget.project.id}'),
+                icon: Icons.chevron_right_rounded,
+                tooltip: 'Next ${widget.project.title} screenshot',
+                colors: widget.colors,
+                onPressed: () => _stepPage(1),
+              ),
+            ),
+          if (hasMultiple)
+            Positioned(
+              left: 10,
+              bottom: 10,
+              child: IgnorePointer(
+                child: ExcludeSemantics(
+                  child: _CardCarouselDots(
+                    count: count,
+                    currentIndex: safeIndex,
+                    colors: widget.colors,
+                  ),
+                ),
+              ),
+            ),
+          Positioned(
+            right: 10,
+            bottom: 10,
+            child: IgnorePointer(
+              child: _CardPreviewBadge(
+                counterKey: ValueKey<String>(
+                  'card-counter-${widget.project.id}',
+                ),
+                label: countLabel,
+                colors: widget.colors,
+                badgeStyle: widget.badgeStyle,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (widget.boundedHeight) {
+      return SizedBox(height: 172, width: double.infinity, child: mediaStack);
+    }
+    return AspectRatio(aspectRatio: 16 / 10, child: mediaStack);
+  }
+}
+
+class _CardCarouselButton extends StatelessWidget {
+  final Key buttonKey;
+  final IconData icon;
+  final String tooltip;
+  final PortfolioColors colors;
+  final VoidCallback onPressed;
+
+  const new({
+    required this.buttonKey,
+    required this.icon,
+    required this.tooltip,
+    required this.colors,
+    required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
-    final int count = screenshots.length;
-    final String assetPath = screenshots.first.assetPath;
-    final String countLabel = count == 1 ? '1 screen' : '$count screens';
-    final Widget image = ColoredBox(
-      color: colors.surfaceMuted,
-      child: Image.asset(
-        assetPath,
-        fit: BoxFit.cover,
-        cacheWidth: 640,
-        gaplessPlayback: true,
-        excludeFromSemantics: true,
+    return IconButton(
+      key: buttonKey,
+      tooltip: tooltip,
+      onPressed: onPressed,
+      icon: Icon(icon, color: colors.inkPrimary),
+      style: IconButton.styleFrom(
+        iconSize: 22,
+        minimumSize: const Size(48, 48),
+        backgroundColor: colors.surface.withValues(alpha: 0.92),
+        side: BorderSide(color: colors.border),
       ),
     );
+  }
+}
 
-    final Widget framedMedia = boundedHeight
-        ? SizedBox(height: 172, width: double.infinity, child: image)
-        : AspectRatio(aspectRatio: 16 / 10, child: image);
+class _CardCarouselDots extends StatelessWidget {
+  final int count;
+  final int currentIndex;
+  final PortfolioColors colors;
 
-    return Semantics(
-      button: onTap != null,
-      label: 'Preview ${project.title} screenshots ($count)',
-      child: ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(17)),
-        child: Stack(
-          children: <Widget>[
-            framedMedia,
-            Positioned.fill(
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  key: ValueKey<String>('preview-screenshots-${project.id}'),
-                  onTap: onTap,
-                ),
-              ),
+  const new({
+    required this.count,
+    required this.currentIndex,
+    required this.colors,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      decoration: BoxDecoration(
+        color: colors.surface.withValues(alpha: 0.90),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: colors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: List<Widget>.generate(count, (int index) {
+          final bool active = index == currentIndex;
+          return Container(
+            width: active ? 14 : 6,
+            height: 6,
+            margin: EdgeInsets.only(right: index == count - 1 ? 0 : 4),
+            decoration: BoxDecoration(
+              color: active ? colors.accent : colors.borderHover,
+              borderRadius: BorderRadius.circular(999),
             ),
-            Positioned(
-              right: 10,
-              bottom: 10,
-              child: IgnorePointer(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.surface.withValues(alpha: 0.94),
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: colors.border),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Icon(
-                        Icons.photo_library_outlined,
-                        size: 13,
-                        color: colors.inkPrimary,
-                      ),
-                      const SizedBox(width: 5),
-                      Text(
-                        countLabel,
-                        style: badgeStyle.copyWith(
-                          color: colors.inkPrimary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+          );
+        }),
+      ),
+    );
+  }
+}
+
+class _CardPreviewBadge extends StatelessWidget {
+  final Key counterKey;
+  final String label;
+  final PortfolioColors colors;
+  final TextStyle badgeStyle;
+
+  const new({
+    required this.counterKey,
+    required this.label,
+    required this.colors,
+    required this.badgeStyle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: colors.surface.withValues(alpha: 0.95),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: colors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Icon(Icons.open_in_full_rounded, size: 12, color: colors.inkPrimary),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            key: counterKey,
+            style: badgeStyle.copyWith(
+              color: colors.inkPrimary,
+              fontWeight: FontWeight.w600,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

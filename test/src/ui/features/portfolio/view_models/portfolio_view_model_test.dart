@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:makesh_gitpage/src/data/repositories/curated_portfolio_repository.dart';
 import 'package:makesh_gitpage/src/domain/models/launch_outcome.dart';
+import 'package:makesh_gitpage/src/domain/models/portfolio_section_tab.dart';
 import 'package:makesh_gitpage/src/domain/models/project_category.dart';
 import 'package:makesh_gitpage/src/domain/models/project_entry.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
@@ -55,6 +56,16 @@ void main() {
 
       viewModel.selectCategory(ProjectCategory.utilities);
       expect(viewModel.visibleProjects.length, 4);
+    });
+
+    test('switches across Projects, Experience, and Skills tabs', () {
+      expect(viewModel.activeTab, PortfolioSectionTab.projects);
+      viewModel.selectTab(PortfolioSectionTab.experience);
+      expect(viewModel.activeTab, PortfolioSectionTab.experience);
+      viewModel.selectTab(PortfolioSectionTab.skills);
+      expect(viewModel.activeTab, PortfolioSectionTab.skills);
+      viewModel.selectTab(PortfolioSectionTab.projects);
+      expect(viewModel.activeTab, PortfolioSectionTab.projects);
     });
 
     test('defaults to system theme mode and switches across system, light, and dark', () {

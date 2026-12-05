@@ -23,6 +23,11 @@ Official Flutter Web engineering portfolio and project hub for **MakeshTech** ([
 ### Desktop / Windows
 - **FluentPad** — Lightweight modern Notepad application built with C# and Universal Windows Platform (UWP).
 
+## Career, Achievements & Skills
+
+- **Experience Tab**: Animated progression timeline from 2017 to 2026 covering Saxo Bank promotions (`Student Intern` → `Junior Developer` → `Associate / Senior Associate Software Developer`), Amity University, and KL University with official organization links, logos, and quantified org-specific achievements.
+- **Skills Tab**: Categorized technical stack spanning 9 engineering domains (`AI-Native Dev`, `Backend & Messaging`, `APIs & Data`, `DevOps & Platform`, `GitOps & Policy`, `Observability`, `Application Security`, `Engineering Practices`, `Frontend & Mobile`) plus certifications.
+
 ---
 
 ## Architecture & Design

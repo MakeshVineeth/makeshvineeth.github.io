@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:makesh_gitpage/src/core/security/url_security_policy.dart';
 import 'package:makesh_gitpage/src/data/repositories/curated_portfolio_repository.dart';
+import 'package:makesh_gitpage/src/domain/models/career_milestone.dart';
 import 'package:makesh_gitpage/src/domain/models/portfolio_snapshot.dart';
 import 'package:makesh_gitpage/src/domain/models/project_category.dart';
 import 'package:makesh_gitpage/src/domain/models/project_entry.dart';
@@ -9,14 +11,19 @@ import 'package:makesh_gitpage/src/domain/models/project_screenshot.dart';
 
 void main() {
   group('CuratedPortfolioRepository', () {
-    test('returns all 7 flagship projects and expected categories', () {
+    test('returns all 7 flagship projects, screenshots, career timeline, and skills', () {
       const CuratedPortfolioRepository repository =
           CuratedPortfolioRepository();
       final PortfolioSnapshot snapshot = repository.loadPortfolio();
 
       expect(snapshot.appTitle, 'MakeshTech Hub');
       expect(snapshot.brandName, 'MakeshTech');
+      expect(snapshot.engineerName, 'Vineeth Makesh');
       expect(snapshot.projects.length, 7);
+      expect(snapshot.careerMilestones.length, 5);
+      expect(snapshot.orgAchievements.length, 8);
+      expect(snapshot.skillCategories.length, 9);
+      expect(snapshot.certifications.length, 2);
       expect(snapshot.socialLinks.length, 5);
       expect(
         snapshot.projects
@@ -53,17 +60,22 @@ void main() {
           isTrue,
           reason: '${project.id} dark screenshots',
         );
+        expect(
+          project.hasScreenshotsForBrightness(isDark: false),
+          isTrue,
+          reason: '${project.id} light/fallback screenshots',
+        );
         if (project.id == 'contourgen' || project.id == 'fluent-pad') {
           expect(
-            project.lightScreenshots,
-            isEmpty,
-            reason: '${project.id} has no light screenshots',
+            project.screenshotsForBrightness(isDark: false),
+            equals(project.darkScreenshots),
+            reason: '${project.id} falls back to real screenshots',
           );
         } else {
           expect(
-            project.lightScreenshots,
-            isNotEmpty,
-            reason: '${project.id} light screenshots',
+            project.screenshotsForBrightness(isDark: false),
+            isNot(equals(project.screenshotsForBrightness(isDark: true))),
+            reason: '${project.id} switches light vs dark screenshots',
           );
         }
 
@@ -75,6 +87,19 @@ void main() {
             reason: 'Missing screenshot asset ${shot.assetPath}',
           );
         }
+      }
+
+      for (final CareerMilestone milestone in snapshot.careerMilestones) {
+        expect(
+          File(milestone.logoAssetPath).existsSync(),
+          isTrue,
+          reason: 'Missing logo asset ${milestone.logoAssetPath}',
+        );
+        expect(
+          UrlSecurityPolicy.parseAllowedUri(milestone.organizationUrl),
+          isNotNull,
+          reason: 'Invalid org URL ${milestone.organizationUrl}',
+        );
       }
     });
   });
