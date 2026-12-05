@@ -80,7 +80,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('9 outcomes'), findsOneWidget);
         expect(find.text('6 certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.8.4)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.8.5)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(

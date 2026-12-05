@@ -10,7 +10,7 @@
     "standalone",
     "minimal-ui"
   ],
-  "background_color": "#F7F8FC",
+  "background_color": "#0D101B",
   "theme_color": "#405FAC",
   "description": "MakeshTech Hub — Software Engineering Portfolio & Projects by Makesh Vineeth.",
   "orientation": "any",

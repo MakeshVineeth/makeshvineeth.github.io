@@ -1,11 +1,13 @@
-const CACHE_NAME = 'makeshtech-hub-v9-8-4';
+const CACHE_NAME = 'makeshtech-hub-v9-8-5';
 const NAVIGATE_TIMEOUT_MS = 1800;
 const APP_SHELL_URLS = [
   './',
   './index.html',
   './manifest.json',
+  './theme_boot.js',
   './flutter_bootstrap.js',
   './pwa_register.js',
+  './icons/Icon-192.png',
 ];
 
 self.addEventListener('install', (event) => {
