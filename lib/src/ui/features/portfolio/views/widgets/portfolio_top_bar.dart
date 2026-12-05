@@ -109,6 +109,10 @@ class _TopTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Duration duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 200);
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: PortfolioSectionTab.values
@@ -119,36 +123,48 @@ class _TopTabBar extends StatelessWidget {
               child: Semantics(
                 button: true,
                 selected: isSelected,
-                child: TextButton(
-                  key: ValueKey<String>('nav-tab-${tab.name}'),
-                  onPressed: () => onSelectTab(tab),
-                  style: TextButton.styleFrom(
-                    backgroundColor: isSelected
-                        ? colors.badgeBg
-                        : Colors.transparent,
-                    foregroundColor: isSelected
-                        ? colors.badgeText
-                        : colors.inkSecondary,
-                    minimumSize: const Size(48, 48),
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      side: BorderSide(
-                        color: isSelected
-                            ? colors.accent.withValues(alpha: 0.35)
-                            : Colors.transparent,
+                child: Material(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(10),
+                  child: InkWell(
+                    key: ValueKey<String>('nav-tab-${tab.name}'),
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () => onSelectTab(tab),
+                    child: AnimatedContainer(
+                      duration: duration,
+                      curve: Curves.easeOutCubic,
+                      constraints: const BoxConstraints(
+                        minWidth: 48,
+                        minHeight: 48,
                       ),
-                    ),
-                  ),
-                  child: Text(
-                    tab.label,
-                    style: TextStyle(
-                      fontWeight: isSelected
-                          ? FontWeight.w700
-                          : FontWeight.w500,
-                      color: isSelected
-                          ? colors.badgeText
-                          : colors.inkSecondary,
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      decoration: BoxDecoration(
+                        color: isSelected ? colors.badgeBg : Colors.transparent,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: isSelected
+                              ? colors.accent.withValues(alpha: 0.35)
+                              : Colors.transparent,
+                        ),
+                      ),
+                      child: Center(
+                        child: AnimatedDefaultTextStyle(
+                          duration: duration,
+                          curve: Curves.easeOutCubic,
+                          style:
+                              (Theme.of(context).textTheme.labelLarge ??
+                                      const TextStyle(fontSize: 14))
+                                  .copyWith(
+                                    fontWeight: isSelected
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                    color: isSelected
+                                        ? colors.badgeText
+                                        : colors.inkSecondary,
+                                  ),
+                          child: Text(tab.label),
+                        ),
+                      ),
                     ),
                   ),
                 ),

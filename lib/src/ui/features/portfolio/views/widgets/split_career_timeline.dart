@@ -7,7 +7,7 @@ import '../../../../core/theme/portfolio_palette.dart';
 import '../../../../core/theme/portfolio_typography.dart';
 import 'career_milestone_card.dart';
 
-/// Responsive career & education timeline with scroll-driven progression line.
+/// Responsive career & education timeline with active year pill tracking.
 class SplitCareerTimeline extends StatefulWidget {
   /// Ordered career and academic milestones to plot chronologically.
   final List<CareerMilestone> milestones;
@@ -41,6 +41,10 @@ class SplitCareerTimeline extends StatefulWidget {
 class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
   final GlobalKey _trackKey = GlobalKey();
   final ValueNotifier<double> _scrollProgress = ValueNotifier<double>(0.0);
+  final ValueNotifier<int> _activeIndex = ValueNotifier<int>(0);
+  final List<GlobalKey> _nodeKeys = <GlobalKey>[];
+  int _activeNodeCount = 0;
+  bool _postFrameSyncScheduled = false;
 
   @override
   void initState() {
@@ -54,6 +58,7 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
     super.didChangeDependencies();
     if (MediaQuery.disableAnimationsOf(context)) {
       _scrollProgress.value = 1.0;
+      _activeIndex.value = 0;
     } else {
       _scheduleProgressSync();
     }
@@ -73,14 +78,32 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
   void dispose() {
     widget.scrollController?.removeListener(_handleScroll);
     _scrollProgress.dispose();
+    _activeIndex.dispose();
     super.dispose();
   }
 
-  void _scheduleProgressSync() {
-    WidgetsBinding.instance.addPostFrameCallback((_) => _updateProgress());
+  void _syncNodeKeys(int count) {
+    _activeNodeCount = count;
+    while (_nodeKeys.length < count) {
+      _nodeKeys.add(GlobalKey());
+    }
   }
 
-  void _handleScroll() => _updateProgress();
+  void _scheduleProgressSync() {
+    if (_postFrameSyncScheduled) {
+      return;
+    }
+    _postFrameSyncScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _postFrameSyncScheduled = false;
+      _updateProgress();
+    });
+  }
+
+  void _handleScroll() {
+    _updateProgress();
+    _scheduleProgressSync();
+  }
 
   void _updateProgress() {
     if (!mounted) {
@@ -88,6 +111,7 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
     }
     if (MediaQuery.disableAnimationsOf(context)) {
       _scrollProgress.value = 1.0;
+      _activeIndex.value = 0;
       return;
     }
     final RenderObject? renderObject = _trackKey.currentContext
@@ -99,14 +123,53 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
     }
 
     final double topDy = renderObject.localToGlobal(Offset.zero).dy;
-    final double viewportHeight = MediaQuery.sizeOf(context).height;
-    final double focalY = viewportHeight * 0.52;
-    final double rawProgress =
-        (focalY - topDy) / math.max(1.0, renderObject.size.height - 64.0);
-    final double next = rawProgress.clamp(0.0, 1.0);
-    if ((next - _scrollProgress.value).abs() > 0.002) {
-      _scrollProgress.value = next;
+    final double trackHeight = renderObject.size.height;
+    final double focalY = MediaQuery.sizeOf(context).height * 0.52;
+    final double nextProgress =
+        ((focalY - topDy) / math.max(1.0, trackHeight - 64.0)).clamp(0.0, 1.0);
+    if ((nextProgress - _scrollProgress.value).abs() > 0.002) {
+      _scrollProgress.value = nextProgress;
     }
+
+    final int nextActive = _resolveActiveIndex(
+      trackBox: renderObject,
+      trackHeight: trackHeight,
+      progress: nextProgress,
+    );
+    if (_activeIndex.value != nextActive) {
+      _activeIndex.value = nextActive;
+    }
+  }
+
+  int _resolveActiveIndex({
+    required RenderBox trackBox,
+    required double trackHeight,
+    required double progress,
+  }) {
+    if (_activeNodeCount <= 1) {
+      return 0;
+    }
+    const double startY = 26.0;
+    final double endY = math.max(startY + 1.0, trackHeight - 24.0);
+    final double activeY = startY + ((endY - startY) * progress);
+
+    int active = 0;
+    for (int i = 0; i < _activeNodeCount; i++) {
+      final RenderObject? nodeObj = _nodeKeys[i].currentContext
+          ?.findRenderObject();
+      if (nodeObj is RenderBox && nodeObj.hasSize) {
+        final double centerY = nodeObj
+            .localToGlobal(
+              Offset(0, nodeObj.size.height / 2),
+              ancestor: trackBox,
+            )
+            .dy;
+        if (activeY >= centerY - 72.0) {
+          active = i;
+        }
+      }
+    }
+    return active;
   }
 
   List<_TimelineBand> _buildBands() {
@@ -157,6 +220,7 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
     final bool disableAnimations = MediaQuery.disableAnimationsOf(context);
 
     if (isCompact) {
+      _syncNodeKeys(widget.milestones.length);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -171,9 +235,10 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
                 for (int i = 0; i < widget.milestones.length; i++)
                   _CompactTimelineRow(
                     milestone: widget.milestones[i],
-                    threshold: _thresholdFor(i, widget.milestones.length),
+                    index: i,
+                    nodeKey: _nodeKeys[i],
                     isLast: i == widget.milestones.length - 1,
-                    scrollProgress: _scrollProgress,
+                    activeIndex: _activeIndex,
                     expandHighlightsByDefault: widget.expandHighlightsByDefault,
                     colors: widget.colors,
                     styles: widget.styles,
@@ -186,6 +251,7 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
     }
 
     final List<_TimelineBand> bands = _buildBands();
+    _syncNodeKeys(bands.length);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -200,9 +266,10 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
               for (int i = 0; i < bands.length; i++)
                 _DualTrackBandRow(
                   band: bands[i],
-                  threshold: _thresholdFor(i, bands.length),
+                  index: i,
+                  nodeKey: _nodeKeys[i],
                   isLast: i == bands.length - 1,
-                  scrollProgress: _scrollProgress,
+                  activeIndex: _activeIndex,
                   expandHighlightsByDefault: widget.expandHighlightsByDefault,
                   colors: widget.colors,
                   styles: widget.styles,
@@ -212,13 +279,6 @@ class _SplitCareerTimelineState extends State<SplitCareerTimeline> {
         ),
       ],
     );
-  }
-
-  double _thresholdFor(int index, int count) {
-    if (count <= 1) {
-      return 0.0;
-    }
-    return index / (count - 1);
   }
 
   Widget _buildTrackedStack({
@@ -491,18 +551,20 @@ class _LegendChip extends StatelessWidget {
 
 class _DualTrackBandRow extends StatelessWidget {
   final _TimelineBand band;
-  final double threshold;
+  final int index;
+  final GlobalKey nodeKey;
   final bool isLast;
-  final ValueNotifier<double> scrollProgress;
+  final ValueNotifier<int> activeIndex;
   final bool expandHighlightsByDefault;
   final PortfolioColors colors;
   final PortfolioTextStyles styles;
 
   const new({
     required this.band,
-    required this.threshold,
+    required this.index,
+    required this.nodeKey,
     required this.isLast,
-    required this.scrollProgress,
+    required this.activeIndex,
     required this.expandHighlightsByDefault,
     required this.colors,
     required this.styles,
@@ -540,10 +602,11 @@ class _DualTrackBandRow extends StatelessWidget {
               padding: const EdgeInsets.only(top: 18),
               child: Center(
                 child: _YearBadgeNode(
+                  key: nodeKey,
                   label: band.yearLabel,
-                  threshold: threshold,
+                  index: index,
                   accent: trackAccent,
-                  scrollProgress: scrollProgress,
+                  activeIndex: activeIndex,
                   colors: colors,
                   styles: styles,
                   compact: false,
@@ -572,18 +635,20 @@ class _DualTrackBandRow extends StatelessWidget {
 
 class _CompactTimelineRow extends StatelessWidget {
   final CareerMilestone milestone;
-  final double threshold;
+  final int index;
+  final GlobalKey nodeKey;
   final bool isLast;
-  final ValueNotifier<double> scrollProgress;
+  final ValueNotifier<int> activeIndex;
   final bool expandHighlightsByDefault;
   final PortfolioColors colors;
   final PortfolioTextStyles styles;
 
   const new({
     required this.milestone,
-    required this.threshold,
+    required this.index,
+    required this.nodeKey,
     required this.isLast,
-    required this.scrollProgress,
+    required this.activeIndex,
     required this.expandHighlightsByDefault,
     required this.colors,
     required this.styles,
@@ -607,10 +672,11 @@ class _CompactTimelineRow extends StatelessWidget {
               padding: const EdgeInsets.only(top: 16),
               child: Center(
                 child: _YearBadgeNode(
+                  key: nodeKey,
                   label: milestone.yearMarker,
-                  threshold: threshold,
+                  index: index,
                   accent: accent,
-                  scrollProgress: scrollProgress,
+                  activeIndex: activeIndex,
                   colors: colors,
                   styles: styles,
                   compact: true,
@@ -635,64 +701,75 @@ class _CompactTimelineRow extends StatelessWidget {
 
 class _YearBadgeNode extends StatelessWidget {
   final String label;
-  final double threshold;
+  final int index;
   final Color accent;
-  final ValueNotifier<double> scrollProgress;
+  final ValueNotifier<int> activeIndex;
   final PortfolioColors colors;
   final PortfolioTextStyles styles;
   final bool compact;
 
   const new({
     required this.label,
-    required this.threshold,
+    required this.index,
     required this.accent,
-    required this.scrollProgress,
+    required this.activeIndex,
     required this.colors,
     required this.styles,
     required this.compact,
+    super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     final bool disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final Duration duration = disableAnimations
+        ? Duration.zero
+        : const Duration(milliseconds: 260);
 
-    return ValueListenableBuilder<double>(
-      valueListenable: scrollProgress,
-      builder: (BuildContext context, double progress, Widget? _) {
-        final bool isReached =
-            disableAnimations || progress >= threshold - 0.04;
-        return AnimatedContainer(
-          duration: disableAnimations
-              ? Duration.zero
-              : const Duration(milliseconds: 220),
+    return ValueListenableBuilder<int>(
+      valueListenable: activeIndex,
+      builder: (BuildContext context, int currentActive, Widget? _) {
+        final bool isActive = currentActive == index;
+        final TextStyle textStyle = styles.monoTag.copyWith(
+          color: isActive ? colors.surface : colors.inkPrimary,
+          fontWeight: FontWeight.w700,
+          fontSize: 11,
+        );
+
+        return AnimatedScale(
+          scale: isActive && !disableAnimations ? 1.08 : 1.0,
+          duration: duration,
           curve: Curves.easeOutCubic,
-          padding: EdgeInsets.symmetric(
-            horizontal: compact ? 7 : 10,
-            vertical: 5,
-          ),
-          decoration: BoxDecoration(
-            color: isReached ? colors.badgeBg : colors.surface,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(
-              color: isReached ? accent : colors.border,
-              width: isReached ? 1.8 : 1.2,
+          child: AnimatedContainer(
+            key: ValueKey<String>('timeline-year-pill-$index'),
+            duration: duration,
+            curve: Curves.easeOutCubic,
+            padding: EdgeInsets.symmetric(
+              horizontal: compact ? 7 : 10,
+              vertical: 5,
             ),
-            boxShadow: isReached && !disableAnimations
-                ? <BoxShadow>[
-                    BoxShadow(
-                      color: accent.withValues(alpha: 0.22),
-                      blurRadius: 10,
-                    ),
-                  ]
-                : const <BoxShadow>[],
-          ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: styles.monoTag.copyWith(
-              color: isReached ? colors.badgeText : colors.inkPrimary,
-              fontWeight: FontWeight.w700,
-              fontSize: 11,
+            decoration: BoxDecoration(
+              color: isActive ? accent : colors.surface,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(
+                color: isActive ? accent : colors.border,
+                width: isActive ? 1.8 : 1.2,
+              ),
+              boxShadow: isActive && !disableAnimations
+                  ? <BoxShadow>[
+                      BoxShadow(
+                        color: accent.withValues(alpha: 0.30),
+                        blurRadius: 12,
+                        offset: const Offset(0, 3),
+                      ),
+                    ]
+                  : const <BoxShadow>[],
+            ),
+            child: AnimatedDefaultTextStyle(
+              duration: duration,
+              curve: Curves.easeOutCubic,
+              style: textStyle,
+              child: Text(label, textAlign: TextAlign.center),
             ),
           ),
         );

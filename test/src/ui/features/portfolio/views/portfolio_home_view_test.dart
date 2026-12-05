@@ -4,6 +4,7 @@ import 'package:makesh_gitpage/src/app.dart';
 import 'package:makesh_gitpage/src/domain/models/launch_outcome.dart';
 import 'package:makesh_gitpage/src/domain/services/external_link_gateway.dart';
 import 'package:makesh_gitpage/src/domain/services/page_refresh_gateway.dart';
+import 'package:makesh_gitpage/src/ui/core/theme/portfolio_palette.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/certification_card.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/contact_options_dialog.dart';
 import 'package:makesh_gitpage/src/ui/features/portfolio/views/widgets/portfolio_top_bar.dart';
@@ -65,7 +66,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('8 Outcomes'), findsOneWidget);
         expect(find.text('3 Certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.1.0)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.2.0)'), findsOneWidget);
         expect(find.text('Resume updated Nov 27, 2026'), findsOneWidget);
         expect(find.text('OUR PROJECTS'), findsOneWidget);
         expect(
@@ -614,6 +615,73 @@ void main() {
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
+      },
+    );
+
+    testWidgets(
+      'animates active year pill with reset on scroll and fades smoothly between tabs',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(1280, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(
+          MediaQuery(
+            data: const MediaQueryData(size: Size(1280, 900)),
+            child: PortfolioApp(
+              linkGateway: _SpyExternalLinkGateway(),
+              refreshGateway: _SpyPageRefreshGateway(),
+              initialThemeMode: ThemeMode.light,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+
+        // Switch from Projects to Experience with smooth fade transition
+        await tester.tap(
+          find.byKey(const ValueKey<String>('nav-tab-experience')),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 160));
+        await tester.pump(const Duration(milliseconds: 260));
+        expect(find.text('Vineeth Makesh'), findsOneWidget);
+
+        Color? pillFill(String keyName) {
+          final AnimatedContainer widget = tester.widget<AnimatedContainer>(
+            find.byKey(ValueKey<String>(keyName)),
+          );
+          return (widget.decoration as BoxDecoration?)?.color;
+        }
+
+        // First year pill ('2026') is active blue while '2025' is inactive white
+        expect(pillFill('timeline-year-pill-0'), PortfolioColors.light.accent);
+        expect(pillFill('timeline-year-pill-1'), PortfolioColors.light.surface);
+
+        // Scroll past first role so active indicator advances to '2025' and resets '2026'
+        final Finder scrollable = find.byType(Scrollable).first;
+        final ScrollPosition position = tester
+            .state<ScrollableState>(scrollable)
+            .position;
+        final Finder pill1Finder = find.byKey(
+          const ValueKey<String>('timeline-year-pill-1'),
+        );
+        final double pill1Dy = tester.getCenter(pill1Finder).dy;
+        position.jumpTo(
+          (position.pixels + (pill1Dy - 450)).clamp(
+            0.0,
+            position.maxScrollExtent,
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        expect(pillFill('timeline-year-pill-0'), PortfolioColors.light.surface);
+        expect(pillFill('timeline-year-pill-1'), PortfolioColors.light.accent);
+        expect(pillFill('timeline-year-pill-2'), PortfolioColors.light.surface);
+
+        // Dispose widget tree cleanly before periodic timers finish
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump();
       },
     );
   });

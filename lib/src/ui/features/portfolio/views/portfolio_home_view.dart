@@ -27,43 +27,83 @@ class PortfolioHomeView extends StatefulWidget {
   State<PortfolioHomeView> createState() => _PortfolioHomeViewState();
 }
 
-class _PortfolioHomeViewState extends State<PortfolioHomeView> {
+class _PortfolioHomeViewState extends State<PortfolioHomeView>
+    with SingleTickerProviderStateMixin {
   final ScrollController _scrollController = ScrollController();
   final GlobalKey _projectsHeaderKey = GlobalKey();
+  late final AnimationController _tabFadeController = AnimationController(
+    vsync: this,
+    value: 1.0,
+    duration: const Duration(milliseconds: 220),
+    reverseDuration: const Duration(milliseconds: 110),
+  );
+  late final CurvedAnimation _tabFadeAnimation = CurvedAnimation(
+    parent: _tabFadeController,
+    curve: Curves.easeOutCubic,
+    reverseCurve: Curves.easeInCubic,
+  );
+  int _tabTransitionToken = 0;
 
   @override
   void dispose() {
+    _tabFadeAnimation.dispose();
+    _tabFadeController.dispose();
     _scrollController.dispose();
     super.dispose();
   }
 
   void _selectTab(PortfolioSectionTab tab) {
     final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
-    if (viewModel.activeTab != tab) {
-      viewModel.selectTab(tab);
+    if (viewModel.activeTab == tab) {
+      _scrollToTop(animated: true);
+      return;
     }
-    if (_scrollController.positions.length == 1 &&
-        _scrollController.offset > 0) {
-      _scrollController.jumpTo(0);
-    }
+    unawaited(_transitionToTab(() => viewModel.selectTab(tab)));
   }
 
   void _goHome() {
-    context.read<PortfolioViewModel>().resetToHome();
-    if (_scrollController.positions.length == 1 &&
-        _scrollController.offset > 0) {
-      if (MediaQuery.disableAnimationsOf(context)) {
-        _scrollController.jumpTo(0);
-      } else {
-        unawaited(
-          _scrollController.animateTo(
-            0,
-            duration: const Duration(milliseconds: 360),
-            curve: Curves.easeOutCubic,
-          ),
-        );
-      }
+    final PortfolioViewModel viewModel = context.read<PortfolioViewModel>();
+    if (viewModel.activeTab != PortfolioSectionTab.projects) {
+      unawaited(_transitionToTab(viewModel.resetToHome));
+      return;
     }
+    viewModel.resetToHome();
+    _scrollToTop(animated: true);
+  }
+
+  Future<void> _transitionToTab(VoidCallback applyTabChange) async {
+    final int token = ++_tabTransitionToken;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _tabFadeController.value = 1.0;
+      applyTabChange();
+      _scrollToTop(animated: false);
+      return;
+    }
+    await _tabFadeController.reverse();
+    if (!mounted || token != _tabTransitionToken) {
+      return;
+    }
+    applyTabChange();
+    _scrollToTop(animated: false);
+    await _tabFadeController.forward();
+  }
+
+  void _scrollToTop({required bool animated}) {
+    if (_scrollController.positions.length != 1 ||
+        _scrollController.offset <= 0) {
+      return;
+    }
+    if (!animated || MediaQuery.disableAnimationsOf(context)) {
+      _scrollController.jumpTo(0);
+      return;
+    }
+    unawaited(
+      _scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 360),
+        curve: Curves.easeOutCubic,
+      ),
+    );
   }
 
   void _scrollToProjects() {
@@ -171,7 +211,12 @@ class _PortfolioHomeViewState extends State<PortfolioHomeView> {
                     SliverToBoxAdapter(
                       child: PortfolioSearchBar(onSelectTab: _selectTab),
                     ),
-                    ..._buildTabSlivers(activeTab),
+                    SliverFadeTransition(
+                      opacity: _tabFadeAnimation,
+                      sliver: SliverMainAxisGroup(
+                        slivers: _buildTabSlivers(activeTab),
+                      ),
+                    ),
                     const SliverToBoxAdapter(child: PortfolioFooterSection()),
                   ],
                 ),
