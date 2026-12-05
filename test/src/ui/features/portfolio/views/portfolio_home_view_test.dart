@@ -80,7 +80,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('9 outcomes'), findsOneWidget);
         expect(find.text('6 certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.8.2)'), findsOneWidget);
+        expect(find.text('Site updated Dec 5, 2026 (v9.8.3)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(
@@ -952,6 +952,16 @@ void main() {
         expect(
           find.byKey(const ValueKey<String>('portfolio-search-dropdown')),
           findsOneWidget,
+        );
+        expect(
+          tester
+              .getSize(find.byKey(const ValueKey<String>('search-recent-0')))
+              .height,
+          tester
+              .getSize(
+                find.byKey(const ValueKey<String>('search-suggestion-0')),
+              )
+              .height,
         );
 
         await tester.tap(find.text('ContourGen: Survey Contour Map').first);

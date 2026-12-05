@@ -219,15 +219,13 @@ class _PortfolioSearchBarState extends State<PortfolioSearchBar> {
                                       constraints: const BoxConstraints(
                                         maxHeight: 360,
                                       ),
-                                      child: SingleChildScrollView(
-                                        child: _SearchSuggestionDropdown(
-                                          suggestions: suggestions,
-                                          colors: colors,
-                                          styles: styles,
-                                          onSelect: _selectSuggestion,
-                                          onRemoveRecent: vm.removeRecentSearch,
-                                          onClose: _closeDropdown,
-                                        ),
+                                      child: _SearchSuggestionDropdown(
+                                        suggestions: suggestions,
+                                        colors: colors,
+                                        styles: styles,
+                                        onSelect: _selectSuggestion,
+                                        onRemoveRecent: vm.removeRecentSearch,
+                                        onClose: _closeDropdown,
                                       ),
                                     ),
                                   ),
@@ -511,7 +509,7 @@ class _SearchSuggestionDropdown extends StatelessWidget {
         .toList(growable: false);
 
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.only(top: 6),
       child: DecoratedBox(
         key: const ValueKey<String>('portfolio-search-dropdown'),
         decoration: BoxDecoration(
@@ -528,46 +526,58 @@ class _SearchSuggestionDropdown extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(13),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              if (recent.isNotEmpty) ...<Widget>[
-                _DropdownGroupHeader(
-                  label: 'Recent searches',
-                  colors: colors,
-                  styles: styles,
-                  onClose: suggested.isEmpty ? onClose : null,
-                ),
-                for (int i = 0; i < recent.length; i++)
-                  _SuggestionTile(
-                    tileKey: ValueKey<String>('search-recent-$i'),
-                    suggestion: recent[i],
-                    colors: colors,
-                    styles: styles,
-                    onSelect: () => onSelect(recent[i]),
-                    onRemove: () => onRemoveRecent(recent[i].query),
-                  ),
-              ],
-              if (suggested.isNotEmpty) ...<Widget>[
-                if (recent.isNotEmpty)
-                  Divider(height: 1, thickness: 1, color: colors.border),
-                _DropdownGroupHeader(
-                  label: 'Suggested for recruiters',
-                  colors: colors,
-                  styles: styles,
-                  onClose: onClose,
-                ),
-                for (int i = 0; i < suggested.length; i++)
-                  _SuggestionTile(
-                    tileKey: ValueKey<String>('search-suggestion-$i'),
-                    suggestion: suggested[i],
-                    colors: colors,
-                    styles: styles,
-                    onSelect: () => onSelect(suggested[i]),
-                  ),
-              ],
-            ],
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  if (recent.isNotEmpty) ...<Widget>[
+                    _DropdownGroupHeader(
+                      label: 'Recent searches',
+                      colors: colors,
+                      styles: styles,
+                      onClose: onClose,
+                    ),
+                    for (int i = 0; i < recent.length; i++)
+                      _SuggestionTile(
+                        tileKey: ValueKey<String>('search-recent-$i'),
+                        suggestion: recent[i],
+                        colors: colors,
+                        styles: styles,
+                        onSelect: () => onSelect(recent[i]),
+                        onRemove: () => onRemoveRecent(recent[i].query),
+                      ),
+                  ],
+                  if (suggested.isNotEmpty) ...<Widget>[
+                    if (recent.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Divider(
+                          height: 1,
+                          thickness: 1,
+                          color: colors.border,
+                        ),
+                      ),
+                    _DropdownGroupHeader(
+                      label: 'Suggested for recruiters',
+                      colors: colors,
+                      styles: styles,
+                      onClose: recent.isEmpty ? onClose : null,
+                    ),
+                    for (int i = 0; i < suggested.length; i++)
+                      _SuggestionTile(
+                        tileKey: ValueKey<String>('search-suggestion-$i'),
+                        suggestion: suggested[i],
+                        colors: colors,
+                        styles: styles,
+                        onSelect: () => onSelect(suggested[i]),
+                      ),
+                  ],
+                ],
+              ),
+            ),
           ),
         ),
       ),
@@ -590,32 +600,40 @@ class _DropdownGroupHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 10, 6, 4),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Text(
-              label,
-              style: styles.monoTag.copyWith(
-                color: colors.inkSecondary,
-                fontWeight: FontWeight.w600,
+    return SizedBox(
+      height: 36,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                label,
+                style: styles.monoTag.copyWith(
+                  color: colors.inkSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
-          ),
-          if (onClose != null)
-            IconButton(
-              key: const ValueKey<String>('search-dropdown-close'),
-              tooltip: 'Close suggestions',
-              onPressed: onClose,
-              icon: Icon(
-                Icons.keyboard_arrow_up_rounded,
-                size: 20,
-                color: colors.inkSecondary,
+            if (onClose != null)
+              IconButton(
+                key: const ValueKey<String>('search-dropdown-close'),
+                tooltip: 'Close suggestions',
+                onPressed: onClose,
+                icon: Icon(
+                  Icons.keyboard_arrow_up_rounded,
+                  size: 20,
+                  color: colors.inkSecondary,
+                ),
+                style: IconButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  minimumSize: const Size(32, 32),
+                  fixedSize: const Size(32, 32),
+                ),
               ),
-              style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -646,9 +664,9 @@ class _SuggestionTile extends StatelessWidget {
         key: tileKey,
         onTap: onSelect,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
+          constraints: const BoxConstraints(minHeight: 44),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             child: Row(
               children: <Widget>[
                 Icon(
@@ -692,6 +710,7 @@ class _SuggestionTile extends StatelessWidget {
                     ),
                   ),
                 ),
+                const SizedBox(width: 6),
                 if (onRemove != null)
                   IconButton(
                     tooltip: 'Remove recent search',
@@ -702,17 +721,24 @@ class _SuggestionTile extends StatelessWidget {
                       color: colors.inkSecondary,
                     ),
                     style: IconButton.styleFrom(
-                      minimumSize: const Size(48, 48),
+                      padding: EdgeInsets.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      minimumSize: const Size(32, 32),
+                      fixedSize: const Size(32, 32),
                     ),
                   )
-                else ...<Widget>[
-                  const SizedBox(width: 6),
-                  Icon(
-                    Icons.north_west_rounded,
-                    size: 15,
-                    color: colors.inkSecondary,
+                else
+                  SizedBox(
+                    width: 32,
+                    height: 32,
+                    child: Center(
+                      child: Icon(
+                        Icons.north_west_rounded,
+                        size: 15,
+                        color: colors.inkSecondary,
+                      ),
+                    ),
                   ),
-                ],
               ],
             ),
           ),

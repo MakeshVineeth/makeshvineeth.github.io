@@ -1,7 +1,7 @@
 name: makesh_gitpage
 description: MakeshTech Hub — Software Engineering Portfolio & Projects.
 publish_to: 'none'
-version: 9.8.2+22
+version: 9.8.3+23
 
 environment:
   sdk: ^3.13.0
