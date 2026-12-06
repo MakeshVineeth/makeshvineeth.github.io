@@ -222,13 +222,13 @@ void main() {
         );
 
         shareGateway.nextOutcome = const ShareCopiedFallback(
-          'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',
+          'https://drive.google.com/file/d/1Si49D9aR2pH8hxyOLL2Ic5-xGac5wHsq/view?usp=drivesdk',
         );
         final ShareOutcome resumeOutcome = await viewModel.shareResume();
         expect(resumeOutcome, isA<ShareCopiedFallback>());
         expect(
           shareGateway.sharedPayloads.last.url,
-          'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',
+          'https://drive.google.com/file/d/1Si49D9aR2pH8hxyOLL2Ic5-xGac5wHsq/view?usp=drivesdk',
         );
       },
     );

@@ -80,7 +80,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('9 outcomes'), findsOneWidget);
         expect(find.text('6 certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 6, 2026 (v9.8.6)'), findsOneWidget);
+        expect(find.text('Site updated Dec 6, 2026 (v9.9.0)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(
@@ -88,7 +88,7 @@ void main() {
         );
         await tester.pump();
         expect(spyShare.shared.last.url, 'https://makeshvineeth.github.io/');
-        expect(find.text('Resume updated Nov 27, 2026'), findsOneWidget);
+        expect(find.text('Resume updated Dec 6, 2026'), findsOneWidget);
         expect(find.text('Our projects'), findsOneWidget);
         expect(
           tester
@@ -125,7 +125,7 @@ void main() {
         await tester.pump();
         expect(
           spyGateway.launched.last.toString(),
-          'https://drive.google.com/uc?export=download&id=1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7',
+          'https://drive.google.com/uc?export=download&id=1Si49D9aR2pH8hxyOLL2Ic5-xGac5wHsq',
         );
 
         // Verify View PDF CTA opens the fit-to-width popup ResumePreviewDialog with zoom & Download PDF
@@ -171,7 +171,7 @@ void main() {
         await tester.pump();
         expect(
           spyShare.shared.last.url,
-          'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',
+          'https://drive.google.com/file/d/1Si49D9aR2pH8hxyOLL2Ic5-xGac5wHsq/view?usp=drivesdk',
         );
         await tester.tap(
           find.byKey(const ValueKey<String>('resume-viewer-close')),
@@ -523,7 +523,7 @@ void main() {
         await tester.pump();
         expect(
           spyGateway.launched.last.toString(),
-          'https://drive.google.com/uc?export=download&id=1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7',
+          'https://drive.google.com/uc?export=download&id=1Si49D9aR2pH8hxyOLL2Ic5-xGac5wHsq',
         );
         await tester.tap(
           find.byKey(const ValueKey<String>('resume-viewer-close')),
@@ -536,7 +536,7 @@ void main() {
         await tester.pump();
         expect(
           spyShare.shared.last.url,
-          'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',
+          'https://drive.google.com/file/d/1Si49D9aR2pH8hxyOLL2Ic5-xGac5wHsq/view?usp=drivesdk',
         );
 
         await tester.ensureVisible(

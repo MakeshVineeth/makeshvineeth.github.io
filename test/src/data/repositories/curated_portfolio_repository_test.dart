@@ -48,7 +48,7 @@ void main() {
       expect(File('assets/logos/makeshtech-logo.png').existsSync(), isTrue);
       expect(File('assets/logos/tcs-ion.png').existsSync(), isTrue);
 
-      expect(snapshot.releaseMetadata.siteVersion, '9.8.6');
+      expect(snapshot.releaseMetadata.siteVersion, '9.9.0');
       expect(snapshot.currentRole?.organization, 'Saxo Bank');
       expect(snapshot.highestEducation?.organization, 'Amity University');
       expect(snapshot.recruiterPreferences.locations.first.label, 'Hyderabad');
@@ -145,6 +145,10 @@ void main() {
           'OWASP ZAP',
           'Nessus',
           'Spec-Driven Development',
+          'Agentic AI Workflows',
+          'ASP.NET Core',
+          'Microsoft Azure',
+          'TDD / BDD',
           'Custom MCP Servers',
           'MCP (Elasticsearch)',
           'MCP (Databricks)',
