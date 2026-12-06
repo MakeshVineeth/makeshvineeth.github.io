@@ -97,7 +97,10 @@ void main() {
                 : 'bottom-tab-quickFacts';
             await tester.tap(find.byKey(ValueKey<String>(quickFactsKey)));
             await tester.pumpAndSettle();
-            expect(find.text('Hiring preferences at a glance'), findsOneWidget);
+            expect(
+              find.text('Profile & preferences at a glance'),
+              findsOneWidget,
+            );
 
             expect(tester.takeException(), isNull);
           },

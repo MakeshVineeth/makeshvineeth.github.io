@@ -242,10 +242,10 @@ final class SearchSuggestionEngine {
       out.add(
         const _CandidateTerm(
           query: 'Notice period',
-          label: 'Notice period & joining timeline',
+          label: 'Availability & notice period',
           targetTab: PortfolioSectionTab.quickFacts,
           categoryLabel: 'Quick facts',
-          baseWeight: 2.35,
+          baseWeight: 1.85,
           recencyMultiplier: 1.25,
         ),
       );

@@ -32,8 +32,8 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         'Built for engineers, surveyors, and everyday utility.',
       ],
       releaseMetadata: ReleaseMetadata(
-        siteVersion: '9.8.5',
-        siteUpdatedLabel: 'Dec 5, 2026',
+        siteVersion: '9.8.6',
+        siteUpdatedLabel: 'Dec 6, 2026',
         resumeFileName: 'Vineeth_Makesh_Resume_Nov-2026.pdf',
         resumeUpdatedLabel: 'Nov 27, 2026',
         resumeViewUrl: 'https://drive.google.com/file/d/1PZhApkWV-UrkCDl6eCh3BGkMwxGG8nR7/view?usp=drivesdk',

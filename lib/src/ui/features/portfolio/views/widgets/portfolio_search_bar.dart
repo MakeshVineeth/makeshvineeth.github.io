@@ -561,7 +561,7 @@ class _SearchSuggestionDropdown extends StatelessWidget {
                         ),
                       ),
                     _DropdownGroupHeader(
-                      label: 'Suggested for recruiters',
+                      label: 'Suggested searches',
                       colors: colors,
                       styles: styles,
                       onClose: recent.isEmpty ? onClose : null,

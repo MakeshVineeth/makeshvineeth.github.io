@@ -47,7 +47,7 @@ class QuickFactsSection extends StatelessWidget {
           title: 'Work arrangement',
           icon: Icons.business_center_outlined,
           items: prefs.workArrangements,
-          footnoteLabel: 'Joining timeline',
+          footnoteLabel: 'Availability',
           footnote: prefs.joiningTimelineNote,
           colors: colors,
           styles: styles,
@@ -65,7 +65,7 @@ class QuickFactsSection extends StatelessWidget {
             Semantics(
               header: true,
               child: Text(
-                'Hiring preferences at a glance',
+                'Profile & preferences at a glance',
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
@@ -73,7 +73,7 @@ class QuickFactsSection extends StatelessWidget {
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 720),
               child: Text(
-                'Current role, preferred locations, work arrangements, and credentials in one place for recruiters and hiring managers.',
+                'Current role, location preferences, work modes, and verified credentials in one place.',
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),

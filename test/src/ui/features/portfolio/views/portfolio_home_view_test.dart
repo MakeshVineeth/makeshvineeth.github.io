@@ -80,7 +80,7 @@ void main() {
         expect(find.text('6 Open-Source'), findsOneWidget);
         expect(find.text('9 outcomes'), findsOneWidget);
         expect(find.text('6 certs'), findsOneWidget);
-        expect(find.text('Site updated Dec 5, 2026 (v9.8.5)'), findsOneWidget);
+        expect(find.text('Site updated Dec 6, 2026 (v9.8.6)'), findsOneWidget);
 
         // TopBar Share Portfolio button shares canonical portfolio URL cleanly
         await tester.tap(
@@ -758,7 +758,7 @@ void main() {
           find.byKey(const ValueKey<String>('nav-tab-quickFacts')),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Hiring preferences at a glance'), findsOneWidget);
+        expect(find.text('Profile & preferences at a glance'), findsOneWidget);
         expect(
           find.text('Senior Associate Software Developer · Saxo Bank'),
           findsOneWidget,
@@ -927,9 +927,7 @@ void main() {
           findsOneWidget,
         );
 
-        await tester.tap(
-          find.byKey(const ValueKey<String>('search-suggestion-0')),
-        );
+        await tester.tap(find.text('Hyderabad (1st choice)'));
         await tester.pumpAndSettle();
 
         expect(
@@ -940,7 +938,7 @@ void main() {
           find.byKey(const ValueKey<String>('portfolio-search-clear')),
           findsOneWidget,
         );
-        expect(find.text('Hiring preferences at a glance'), findsOneWidget);
+        expect(find.text('Profile & preferences at a glance'), findsOneWidget);
 
         await tester.tap(
           find.byKey(const ValueKey<String>('portfolio-search-clear')),
