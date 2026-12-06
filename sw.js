@@ -1,4 +1,4 @@
-const CACHE_NAME = 'makeshtech-hub-v9-8-5';
+const CACHE_NAME = 'makeshtech-hub-v9-8-6';
 const NAVIGATE_TIMEOUT_MS = 1800;
 const APP_SHELL_URLS = [
   './',

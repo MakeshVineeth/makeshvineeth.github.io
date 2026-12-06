@@ -85665,7 +85665,7 @@ g=h.a
 if(h.b===B.CX)g="\xa9 "+A.aKc(new A.j6(Date.now(),0,!1))+" "+g
 f=A.E(a).ok.z
 k.push(A.aj(g,e,e,e,e,f==null?e:f.ir(m,13),e,e))}j=A.E(a).ok.z
-k.push(A.aj("\xb7 Site updated Dec 5, 2026 (v9.8.5) \xb7 Resume Nov 27, 2026",e,e,e,e,j==null?e:j.ir(m,13),e,e))
+k.push(A.aj("\xb7 Site updated Dec 6, 2026 (v9.8.6) \xb7 Resume Nov 27, 2026",e,e,e,e,j==null?e:j.ir(m,13),e,e))
 k=A.cM(B.af,k,B.bK,6,12)
 j=A.E(a).ok.z
 return new A.eH(A.pr(new A.ix(new A.aE(B.IW,A.bJ(A.b([r,B.eY,s,B.eX,n,B.eX,l,B.da,k,B.k6,A.aj("All company, university, and product logos displayed are trademarks of their respective owners and are used solely for identification; MakeshTech claims no ownership or authorship of third-party marks.",e,e,e,e,j==null?e:j.ir(m,12),e,e)],q),B.S,B.n,B.x),e),e),d.as,!0),e)}}
@@ -85730,7 +85730,7 @@ h=c.w
 g=b.d
 f=c.r
 e=b.e
-return new A.eH(new A.ix(new A.aE(new A.a4(0,q,0,p),new A.zS(new A.cP(new A.b7(o,d,l,n,d,new A.km(B.cb,B.oF,B.dX,k,d,d),B.A),B.au,new A.aE(new A.a4(r,r,r,r),A.bJ(A.b([new A.V_("Software engineering portfolio",c,b.a,d),B.nO,s,B.cK,new A.c0(new A.a1(0,1/0,a,1/0),new A.dE(B.e3,d,d,new A.EC(B.MF,j,d),d),d),B.cK,new A.c0(B.EO,A.aj("Production Google Play releases, engineering calculators, and Open-Source Flutter & Windows apps built with clean architecture.",d,d,d,d,A.E(a3).ok.y,d,d),d),B.WJ,A.cM(B.af,A.b([A.A_(B.KI,d,B.a1x,this.c,d),A.aM(d,d,A.iA(B.iS,B.a3k,B.o0,new A.afK(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Downloads latest PDF resume",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KH,B.a3b,B.Dm,new A.afL(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Opens PDF resume viewer in popup modal",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KL,d,B.a1w,new A.afM(a3),d),!1,d,d,!1,d,!1,d,d,d,"Opens Google Play developer catalog",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d)],i),B.aY,12,12),B.da,A.cM(B.af,A.b([A.bP(B.K5,h,d,15),A.aj("Site updated Dec 5, 2026 (v9.8.5)",d,d,d,d,g.b_(f),d,d),A.aj("\xb7",d,d,d,d,g.b_(f),d,d),A.aj("Resume updated Nov 27, 2026",d,d,d,d,g.eC(h,B.ae),d,d)],i),B.bK,6,8),B.CS,A.u8(m,1,d),B.eX,A.cM(B.af,A.b([new A.rV(""+a0+" apps","Live on Google Play",e,d),new A.rV(A.l(a1)+" Open-Source","Public on GitHub",e,d),new A.rV("9 outcomes","Enterprise fintech impact",e,d),new A.rV("6 certs","Verified credentials",e,d)],i),B.aY,14,28)],i),B.S,B.n,B.x),d),d),d),d),d),d)}}
+return new A.eH(new A.ix(new A.aE(new A.a4(0,q,0,p),new A.zS(new A.cP(new A.b7(o,d,l,n,d,new A.km(B.cb,B.oF,B.dX,k,d,d),B.A),B.au,new A.aE(new A.a4(r,r,r,r),A.bJ(A.b([new A.V_("Software engineering portfolio",c,b.a,d),B.nO,s,B.cK,new A.c0(new A.a1(0,1/0,a,1/0),new A.dE(B.e3,d,d,new A.EC(B.MF,j,d),d),d),B.cK,new A.c0(B.EO,A.aj("Production Google Play releases, engineering calculators, and Open-Source Flutter & Windows apps built with clean architecture.",d,d,d,d,A.E(a3).ok.y,d,d),d),B.WJ,A.cM(B.af,A.b([A.A_(B.KI,d,B.a1x,this.c,d),A.aM(d,d,A.iA(B.iS,B.a3k,B.o0,new A.afK(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Downloads latest PDF resume",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KH,B.a3b,B.Dm,new A.afL(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Opens PDF resume viewer in popup modal",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KL,d,B.a1w,new A.afM(a3),d),!1,d,d,!1,d,!1,d,d,d,"Opens Google Play developer catalog",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d)],i),B.aY,12,12),B.da,A.cM(B.af,A.b([A.bP(B.K5,h,d,15),A.aj("Site updated Dec 6, 2026 (v9.8.6)",d,d,d,d,g.b_(f),d,d),A.aj("\xb7",d,d,d,d,g.b_(f),d,d),A.aj("Resume updated Nov 27, 2026",d,d,d,d,g.eC(h,B.ae),d,d)],i),B.bK,6,8),B.CS,A.u8(m,1,d),B.eX,A.cM(B.af,A.b([new A.rV(""+a0+" apps","Live on Google Play",e,d),new A.rV(A.l(a1)+" Open-Source","Public on GitHub",e,d),new A.rV("9 outcomes","Enterprise fintech impact",e,d),new A.rV("6 certs","Verified credentials",e,d)],i),B.aY,14,28)],i),B.S,B.n,B.x),d),d),d),d),d),d)}}
 A.afI.prototype={
 $1(a){return a.f},
 $S:81}
@@ -86119,7 +86119,7 @@ for(k=t.O,j=0;j<s.length;++j)l.push(new A.Iv(new A.at("search-recent-"+j,k),s[j]
 B.c.O(n,l)}if(r.length!==0){o=A.b([],o)
 if(s.length!==0)o.push(new A.aE(B.qg,A.u8(e,1,1),h))
 e=i.e
-o.push(new A.FK("Suggested for recruiters",g,e,s.length===0?i.w:h,h))
+o.push(new A.FK("Suggested searches",g,e,s.length===0?i.w:h,h))
 for(m=t.O,j=0;j<r.length;++j)o.push(new A.Iv(new A.at("search-suggestion-"+j,m),r[j],g,e,new A.ayg(i,r,j),h,h))
 B.c.O(n,o)}return new A.aE(B.IX,new A.cP(new A.b7(g.b,h,d,f,q,h,B.A),B.au,A.lg(p,A.aEG(new A.aE(B.qg,A.bJ(n,B.b5,B.n,B.av),h),h)),B.a3p),h)}}
 A.ayc.prototype={
@@ -86503,9 +86503,9 @@ n=A.ax(a,B.aL,t.w).w
 s=t.p
 r=A.b([new A.ZZ(l,p,o,q)],s)
 r.push(A.aM3(B.a2X,p,q,q,B.K1,B.j0,o,"Preferred locations"))
-r.push(A.aM3(B.a3_,p,"Standard notice period applies (details shared on request)","Joining timeline",B.JZ,B.j1,o,"Work arrangement"))
+r.push(A.aM3(B.a3_,p,"Standard notice period applies (details shared on request)","Availability",B.JZ,B.j1,o,"Work arrangement"))
 n=n.a.a<600?24:36
-return new A.ix(new A.aE(new A.a4(0,n,0,56),A.bJ(A.b([A.aj("Quick facts",q,q,q,q,o.b,q,q),B.bO,A.aM(q,q,A.aj("Hiring preferences at a glance",q,q,q,q,A.E(a).ok.e,q,q),!1,q,q,!1,q,!1,q,q,!0,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q),B.bO,new A.c0(B.oQ,A.aj("Current role, preferred locations, work arrangements, and credentials in one place for recruiters and hiring managers.",q,q,q,q,A.E(a).ok.y,q,q),q),B.k7,new A.YM(r,q),B.k7,new A.XK(l,m,q)],s),B.S,B.n,B.x),q),q)}}
+return new A.ix(new A.aE(new A.a4(0,n,0,56),A.bJ(A.b([A.aj("Quick facts",q,q,q,q,o.b,q,q),B.bO,A.aM(q,q,A.aj("Profile & preferences at a glance",q,q,q,q,A.E(a).ok.e,q,q),!1,q,q,!1,q,!1,q,q,!0,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q),B.bO,new A.c0(B.oQ,A.aj("Current role, location preferences, work modes, and verified credentials in one place.",q,q,q,q,A.E(a).ok.y,q,q),q),B.k7,new A.YM(r,q),B.k7,new A.XK(l,m,q)],s),B.S,B.n,B.x),q),q)}}
 A.agl.prototype={
 $1(a){return a.f},
 $S:81}
@@ -105186,7 +105186,7 @@ B.bK=new A.EQ(2,"center")
 B.a5z=new A.ao4(0,"material")
 B.aK=new A.wt(0,"forward")
 B.kl=new A.wt(1,"reverse")
-B.a3J=new A.kR("Notice period","Notice period & joining timeline",B.jm,"Quick facts",2.35,1.25)
+B.a3J=new A.kR("Notice period","Availability & notice period",B.jm,"Quick facts",1.85,1.25)
 B.DI=new A.Fc(0,"checkbox")
 B.a3K=new A.Fc(1,"radio")
 B.a3L=new A.Fc(2,"toggle")
