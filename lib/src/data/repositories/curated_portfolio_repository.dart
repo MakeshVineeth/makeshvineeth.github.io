@@ -32,7 +32,7 @@ class CuratedPortfolioRepository implements PortfolioCatalogRepository {
         'Built for engineers, surveyors, and everyday utility.',
       ],
       releaseMetadata: ReleaseMetadata(
-        siteVersion: '9.9.0',
+        siteVersion: '9.9.1',
         siteUpdatedLabel: 'Dec 6, 2026',
         resumeFileName: 'Vineeth_Makesh_Resume_Dec-2026.pdf',
         resumeUpdatedLabel: 'Dec 6, 2026',
