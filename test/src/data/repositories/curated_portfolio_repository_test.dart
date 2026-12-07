@@ -48,7 +48,7 @@ void main() {
       expect(File('assets/logos/makeshtech-logo.png').existsSync(), isTrue);
       expect(File('assets/logos/tcs-ion.png').existsSync(), isTrue);
 
-      expect(snapshot.releaseMetadata.siteVersion, '9.9.2');
+      expect(snapshot.releaseMetadata.siteVersion, '9.9.3');
       expect(snapshot.currentRole?.organization, 'Saxo Bank');
       expect(snapshot.highestEducation?.organization, 'Amity University');
       expect(snapshot.recruiterPreferences.locations.first.label, 'Hyderabad');
