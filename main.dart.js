@@ -84994,7 +84994,7 @@ break
 case 1:return A.O(q,r)}})
 return A.P($async$h9,r)},
 N3(){return this.uC(new A.QR("MakeshTech Hub \u2014 Vineeth Makesh","Vineeth Makesh \u2014 Software Engineering Portfolio","Explore Vineeth Makesh's engineering portfolio, FinTech impact, and production Flutter apps:","https://makeshvineeth.github.io/"))},
-N4(){return this.uC(new A.QR("Vineeth Makesh \u2014 Resume (PDF)","Vineeth Makesh \u2014 Resume (Dec 6, 2026)","View or download Vineeth Makesh's latest resume PDF:","https://drive.google.com/file/d/1Si49D9aR2pH8hxyOLL2Ic5-xGac5wHsq/view?usp=drivesdk"))},
+N4(){return this.uC(new A.QR("Vineeth Makesh \u2014 Resume (PDF)","Vineeth Makesh \u2014 Resume (Dec 7, 2026)","View or download Vineeth Makesh's latest resume PDF:","https://drive.google.com/file/d/1Si49D9aR2pH8hxyOLL2Ic5-xGac5wHsq/view?usp=drivesdk"))},
 uC(a){return this.amj(a)},
 amj(a){var s=0,r=A.Q(t.Mx),q,p=this,o,n
 var $async$uC=A.R(function(b,c){if(b===1)return A.N(c,r)
@@ -85352,7 +85352,7 @@ q=A.E(a).ok.b
 if(q==null)m=n
 else{m=m?30:40
 m=q.ir(j.f,m)}q=t.p
-return new A.cP(new A.b7(i,n,g,h,n,new A.km(B.cb,B.oF,B.dX,f,n,n),B.A),B.au,new A.aE(new A.a4(s,s,s,s),A.bJ(A.b([r,B.d9,A.aM(n,n,A.aj("Vineeth Makesh",n,n,n,n,m,n,n),!1,n,n,!1,n,!1,n,n,!0,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),B.bO,new A.c0(B.EP,A.aj("Software engineer with nearly 4 years at Saxo Bank shipping multi-region fintech systems across Europe, Asia, and Australia \u2014 from regulatory platforms built from scratch to real-time Kafka pipelines on Kubernetes. Daily stack spans .NET, SQL, Flutter, A2UI/AG-UI, Claude Code, MCP servers, spec-driven development, OpenTelemetry/Grafana, Veracode, and Helm, alongside 6 Flutter apps on Google Play.",n,n,n,n,A.E(a).ok.y,n,n),n),B.eX,A.cM(B.af,A.b([A.aM(n,n,A.A_(B.iS,B.a31,B.o0,new A.arq(l,B.hK),A.A0(n,n,B.a_,n,n,n)),!1,n,n,!1,n,!1,n,n,n,"Downloads latest PDF resume from Google Drive",n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),A.aM(n,n,A.iA(B.KQ,B.a3c,B.Dm,new A.arr(a,B.hK,l,k),A.iB(n,n,n,n,n,n,n,n,n,n,n,B.a_,n,n,n,n,n,n,n,n)),!1,n,n,!1,n,!1,n,n,n,"Opens PDF resume viewer in popup modal",n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),A.aM(n,n,A.iA(B.KN,B.a34,B.a1u,new A.ars(k),A.iB(n,n,n,n,n,n,n,n,n,n,n,B.a_,n,n,n,n,n,n,n,n)),!1,n,n,!1,n,!1,n,n,n,"Shares PDF resume link via native share sheet",n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),A.aj("Resume updated Dec 6, 2026 \xb7 "+p.ga1q()+" roles",n,n,n,n,o.d.b_(j.r),n,n)],q),B.bK,12,12)],q),B.S,B.n,B.x),n),n)}}
+return new A.cP(new A.b7(i,n,g,h,n,new A.km(B.cb,B.oF,B.dX,f,n,n),B.A),B.au,new A.aE(new A.a4(s,s,s,s),A.bJ(A.b([r,B.d9,A.aM(n,n,A.aj("Vineeth Makesh",n,n,n,n,m,n,n),!1,n,n,!1,n,!1,n,n,!0,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),B.bO,new A.c0(B.EP,A.aj("Software engineer with nearly 4 years at Saxo Bank shipping multi-region fintech systems across Europe, Asia, and Australia \u2014 from regulatory platforms built from scratch to real-time Kafka pipelines on Kubernetes. Daily stack spans .NET, SQL, Flutter, A2UI/AG-UI, Claude Code, MCP servers, spec-driven development, OpenTelemetry/Grafana, Veracode, and Helm, alongside 6 Flutter apps on Google Play.",n,n,n,n,A.E(a).ok.y,n,n),n),B.eX,A.cM(B.af,A.b([A.aM(n,n,A.A_(B.iS,B.a31,B.o0,new A.arq(l,B.hK),A.A0(n,n,B.a_,n,n,n)),!1,n,n,!1,n,!1,n,n,n,"Downloads latest PDF resume from Google Drive",n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),A.aM(n,n,A.iA(B.KQ,B.a3c,B.Dm,new A.arr(a,B.hK,l,k),A.iB(n,n,n,n,n,n,n,n,n,n,n,B.a_,n,n,n,n,n,n,n,n)),!1,n,n,!1,n,!1,n,n,n,"Opens PDF resume viewer in popup modal",n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),A.aM(n,n,A.iA(B.KN,B.a34,B.a1u,new A.ars(k),A.iB(n,n,n,n,n,n,n,n,n,n,n,B.a_,n,n,n,n,n,n,n,n)),!1,n,n,!1,n,!1,n,n,n,"Shares PDF resume link via native share sheet",n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n,n),A.aj("Resume updated Dec 7, 2026 \xb7 "+p.ga1q()+" roles",n,n,n,n,o.d.b_(j.r),n,n)],q),B.bK,12,12)],q),B.S,B.n,B.x),n),n)}}
 A.art.prototype={
 $0(){var s=0,r=A.Q(t.H),q=this,p,o
 var $async$$0=A.R(function(a,b){if(a===1)return A.N(b,r)
@@ -85516,7 +85516,7 @@ case 5:p=new A.ms("github","GitHub","github.com/MakeshVineeth",q.c,B.iP,!1)
 break
 default:p=null
 break}if(p!=null)s.push(p)}this.a.toString
-s.push(new A.ms("resume","Resume (PDF)","Download latest PDF \xb7 Dec 6, 2026",u.M,B.r9,!1))
+s.push(new A.ms("resume","Resume (PDF)","Download latest PDF \xb7 Dec 7, 2026",u.M,B.r9,!1))
 return s},
 D(a){var s,r,q=this,p=null,o="https://makeshvineeth.github.io/",n=A.fn(a),m=A.js(a),l=q.a95(),k=A.aK(22),j=A.aj("Get in touch",p,p,p,p,m.b,p,p),i=A.E(a).ok.r,h=t.p
 h=A.b([A.c2(A.b([A.d4(A.bJ(A.b([j,B.WM,A.aM(p,p,A.aj("Connect with Vineeth Makesh",p,p,p,p,i==null?p:i.b_(n.f),p,p),!1,p,p,!1,p,!1,p,p,!0,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p)],h),B.S,B.n,B.x),1),A.fj(p,p,p,A.bP(B.dA,n.f,p,p),p,B.a2W,new A.aqk(a),p,p,A.e6(p,p,p,p,p,p,p,p,p,p,p,p,p,p,B.a_,p,p,p,p,p),"Close contact options")],h),B.O,B.n,B.x,0),B.eY,A.aj("Choose a preferred channel to reach out or share this profile.",p,p,p,p,A.E(a).ok.z,p,p),B.da],h)
@@ -85665,7 +85665,7 @@ g=h.a
 if(h.b===B.CX)g="\xa9 "+A.aKc(new A.j6(Date.now(),0,!1))+" "+g
 f=A.E(a).ok.z
 k.push(A.aj(g,e,e,e,e,f==null?e:f.ir(m,13),e,e))}j=A.E(a).ok.z
-k.push(A.aj("\xb7 Site updated Dec 6, 2026 (v9.9.1) \xb7 Resume Dec 6, 2026",e,e,e,e,j==null?e:j.ir(m,13),e,e))
+k.push(A.aj("\xb7 Site updated Dec 7, 2026 (v9.9.2) \xb7 Resume Dec 7, 2026",e,e,e,e,j==null?e:j.ir(m,13),e,e))
 k=A.cM(B.af,k,B.bK,6,12)
 j=A.E(a).ok.z
 return new A.eH(A.pr(new A.ix(new A.aE(B.IW,A.bJ(A.b([r,B.eY,s,B.eX,n,B.eX,l,B.da,k,B.k6,A.aj("All company, university, and product logos displayed are trademarks of their respective owners and are used solely for identification; MakeshTech claims no ownership or authorship of third-party marks.",e,e,e,e,j==null?e:j.ir(m,12),e,e)],q),B.S,B.n,B.x),e),e),d.as,!0),e)}}
@@ -85730,7 +85730,7 @@ h=c.w
 g=b.d
 f=c.r
 e=b.e
-return new A.eH(new A.ix(new A.aE(new A.a4(0,q,0,p),new A.zS(new A.cP(new A.b7(o,d,l,n,d,new A.km(B.cb,B.oF,B.dX,k,d,d),B.A),B.au,new A.aE(new A.a4(r,r,r,r),A.bJ(A.b([new A.V_("Software engineering portfolio",c,b.a,d),B.nO,s,B.cK,new A.c0(new A.a1(0,1/0,a,1/0),new A.dE(B.e3,d,d,new A.EC(B.MG,j,d),d),d),B.cK,new A.c0(B.EO,A.aj("Production Google Play releases, engineering calculators, and Open-Source Flutter & Windows apps built with clean architecture.",d,d,d,d,A.E(a3).ok.y,d,d),d),B.WJ,A.cM(B.af,A.b([A.A_(B.KI,d,B.a1x,this.c,d),A.aM(d,d,A.iA(B.iS,B.a3k,B.o0,new A.afK(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Downloads latest PDF resume",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KH,B.a3b,B.Dm,new A.afL(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Opens PDF resume viewer in popup modal",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KL,d,B.a1w,new A.afM(a3),d),!1,d,d,!1,d,!1,d,d,d,"Opens Google Play developer catalog",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d)],i),B.aY,12,12),B.da,A.cM(B.af,A.b([A.bP(B.K5,h,d,15),A.aj("Site updated Dec 6, 2026 (v9.9.1)",d,d,d,d,g.b_(f),d,d),A.aj("\xb7",d,d,d,d,g.b_(f),d,d),A.aj("Resume updated Dec 6, 2026",d,d,d,d,g.eC(h,B.ae),d,d)],i),B.bK,6,8),B.CS,A.u8(m,1,d),B.eX,A.cM(B.af,A.b([new A.rV(""+a0+" apps","Live on Google Play",e,d),new A.rV(A.l(a1)+" Open-Source","Public on GitHub",e,d),new A.rV("9 outcomes","Enterprise fintech impact",e,d),new A.rV("6 certs","Verified credentials",e,d)],i),B.aY,14,28)],i),B.S,B.n,B.x),d),d),d),d),d),d)}}
+return new A.eH(new A.ix(new A.aE(new A.a4(0,q,0,p),new A.zS(new A.cP(new A.b7(o,d,l,n,d,new A.km(B.cb,B.oF,B.dX,k,d,d),B.A),B.au,new A.aE(new A.a4(r,r,r,r),A.bJ(A.b([new A.V_("Software engineering portfolio",c,b.a,d),B.nO,s,B.cK,new A.c0(new A.a1(0,1/0,a,1/0),new A.dE(B.e3,d,d,new A.EC(B.MG,j,d),d),d),B.cK,new A.c0(B.EO,A.aj("Production Google Play releases, engineering calculators, and Open-Source Flutter & Windows apps built with clean architecture.",d,d,d,d,A.E(a3).ok.y,d,d),d),B.WJ,A.cM(B.af,A.b([A.A_(B.KI,d,B.a1x,this.c,d),A.aM(d,d,A.iA(B.iS,B.a3k,B.o0,new A.afK(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Downloads latest PDF resume",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KH,B.a3b,B.Dm,new A.afL(a3,B.hK),d),!1,d,d,!1,d,!1,d,d,d,"Opens PDF resume viewer in popup modal",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d),A.aM(d,d,A.iA(B.KL,d,B.a1w,new A.afM(a3),d),!1,d,d,!1,d,!1,d,d,d,"Opens Google Play developer catalog",d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d,d)],i),B.aY,12,12),B.da,A.cM(B.af,A.b([A.bP(B.K5,h,d,15),A.aj("Site updated Dec 7, 2026 (v9.9.2)",d,d,d,d,g.b_(f),d,d),A.aj("\xb7",d,d,d,d,g.b_(f),d,d),A.aj("Resume updated Dec 7, 2026",d,d,d,d,g.eC(h,B.ae),d,d)],i),B.bK,6,8),B.CS,A.u8(m,1,d),B.eX,A.cM(B.af,A.b([new A.rV(""+a0+" apps","Live on Google Play",e,d),new A.rV(A.l(a1)+" Open-Source","Public on GitHub",e,d),new A.rV("9 outcomes","Enterprise fintech impact",e,d),new A.rV("6 certs","Verified credentials",e,d)],i),B.aY,14,28)],i),B.S,B.n,B.x),d),d),d),d),d),d)}}
 A.afI.prototype={
 $1(a){return a.f},
 $S:81}
@@ -86541,7 +86541,7 @@ if(q!=null)o.push(new A.bk("Education",q.x+" \xb7 "+q.e,t.mT))
 s=t.mT
 o.push(new A.bk("Credentials","6 verified certifications",s))
 o.push(new A.bk("Languages",new A.a2(B.mC,new A.ayW(),t.a4).bc(0,", "),s))
-o.push(new A.bk("Resume","Updated Dec 6, 2026",s))
+o.push(new A.bk("Resume","Updated Dec 7, 2026",s))
 return o},
 D(a){var s,r,q,p,o,n=this.d,m=A.b([],t.p)
 for(s=this.abX(),r=s.length,q=this.e,p=0;p<s.length;s.length===r||(0,A.t)(s),++p){o=s[p]
@@ -86609,7 +86609,7 @@ uw(a){var s=this.f
 A.aFb(this.d,a,new A.f(s.a/2,s.b*0.25),0.75)},
 al8(){this.d.sq(A.cC())
 return null},
-D(a0){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e="Dec 6, 2026",d=A.fn(a0),c=A.js(a0),b=A.ax(a0,B.aL,t.w).w.a,a=b.a<600
+D(a0){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e="Dec 7, 2026",d=A.fn(a0),c=A.js(a0),b=A.ax(a0,B.aL,t.w).w.a,a=b.a<600
 g.a.toString
 s=g.gal7()
 r=A.aD([B.hc,new A.axA(a0),B.nC,new A.axB(g),B.nB,new A.axC(g),B.nv,new A.axD(g),B.nw,s],t.Vz,t.M)
